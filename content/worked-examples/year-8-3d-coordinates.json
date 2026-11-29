@@ -1,0 +1,98 @@
+{
+ "examples": [
+  {
+   "title": "Reading and plotting a point in 3D",
+   "question": "Point $P$ has coordinates $(4, 2, 5)$. (a) Describe how to reach $P$ from the origin. (b) Which of $A(0, 3, 0)$, $B(2, 0, 5)$ and $C(6, 1, 0)$ lies on an axis, and which lie in a coordinate plane?",
+   "solution": "**Key idea:** A 3D point is always written $(x, y, z)$, in that order. A coordinate of $0$ means you don't move in that direction at all.\n\n1. (a) Start at $O(0, 0, 0)$. Move $4$ units along the positive $x$-axis.\n2. From there, move $2$ units in the positive $y$ direction (parallel to the $y$-axis).\n3. Finally move $5$ units up, in the positive $z$ direction. You are now at $P(4, 2, 5)$.\n4. (b) $A(0, 3, 0)$: the $x$- and $z$-coordinates are both $0$, so you only move along the $y$-axis. $A$ lies **on the $y$-axis**.\n5. $B(2, 0, 5)$: only $y = 0$, so $B$ is somewhere in the flat sheet containing the $x$- and $z$-axes. $B$ lies in the **$xz$-plane**.\n6. $C(6, 1, 0)$: only $z = 0$, so $C$ lies in the **$xy$-plane** (the floor).\n\n**Answer:** (a) $4$ along $x$, $2$ along $y$, $5$ up $z$ (b) $A$ is on the $y$-axis; $B$ is in the $xz$-plane; $C$ is in the $xy$-plane",
+   "answer": "(a) $4$ in the $x$ direction, $2$ in the $y$ direction, $5$ in the $z$ direction (b) $A$ on the $y$-axis, $B$ in the $xz$-plane, $C$ in the $xy$-plane"
+  },
+  {
+   "title": "The eight corners of a rectangular prism",
+   "question": "A rectangular prism has one vertex at the origin and three edges along the positive axes. It measures $6$ units in the $x$ direction, $4$ units in the $y$ direction and $3$ units in the $z$ direction. (a) List all eight vertices. (b) Find the coordinates of the centre of the prism.",
+   "solution": "**Key idea:** Every vertex uses either $0$ or the full length in each direction. Two choices for $x$, two for $y$ and two for $z$ give $2 \\times 2 \\times 2 = 8$ vertices.\n\n1. The $x$-coordinate is $0$ or $6$, the $y$-coordinate is $0$ or $4$, and the $z$-coordinate is $0$ or $3$.\n2. Bottom face ($z = 0$): $(0, 0, 0)$, $(6, 0, 0)$, $(6, 4, 0)$, $(0, 4, 0)$.\n3. Top face ($z = 3$): $(0, 0, 3)$, $(6, 0, 3)$, $(6, 4, 3)$, $(0, 4, 3)$.\n4. (b) The centre is halfway along each direction: $6 \\div 2 = 3$, $4 \\div 2 = 2$ and $3 \\div 2 = 1.5$.\n5. Check: the centre is also the midpoint of the long diagonal from $(0, 0, 0)$ to $(6, 4, 3)$, which gives $(3, 2, 1.5)$ ✓\n\n**Answer:** (a) $(0,0,0)$, $(6,0,0)$, $(6,4,0)$, $(0,4,0)$, $(0,0,3)$, $(6,0,3)$, $(6,4,3)$, $(0,4,3)$ (b) $(3, 2, 1.5)$",
+   "answer": "(a) $(0,0,0)$, $(6,0,0)$, $(6,4,0)$, $(0,4,0)$, $(0,0,3)$, $(6,0,3)$, $(6,4,3)$, $(0,4,3)$ (b) $(3, 2, 1.5)$"
+  },
+  {
+   "title": "Following a drone through 3D space",
+   "question": "In a warehouse, positions are given in metres with the $z$-axis pointing straight up from the floor. A delivery drone starts on a shelf at $(12, 5, 2)$. It rises $6$ m, flies $8$ m in the negative $x$ direction, then $3$ m in the positive $y$ direction, and finally drops $4$ m. Find where it ends up.",
+   "solution": "**Key idea:** Each movement changes only one coordinate. Up and down change $z$, and a negative direction means subtract.\n\n1. Start: $(12, 5, 2)$.\n2. Rise $6$ m: $z = 2 + 6 = 8$, giving $(12, 5, 8)$.\n3. $8$ m in the negative $x$ direction: $x = 12 - 8 = 4$, giving $(4, 5, 8)$.\n4. $3$ m in the positive $y$ direction: $y = 5 + 3 = 8$, giving $(4, 8, 8)$.\n5. Drop $4$ m: $z = 8 - 4 = 4$, giving $(4, 8, 4)$.\n6. Check with the totals: $x$ changed by $-8$, $y$ by $+3$ and $z$ by $+6 - 4 = +2$, so $(12 - 8, 5 + 3, 2 + 2) = (4, 8, 4)$ ✓\n\n**Answer:** $(4, 8, 4)$, which is $4$ m above the floor",
+   "answer": "$(4, 8, 4)$"
+  },
+  {
+   "title": "The midpoint of two points in 3D",
+   "question": "Find the midpoint $M$ of the segment joining $A(-2, 6, 1)$ and $B(4, 0, 9)$.",
+   "solution": "**Key idea:** The midpoint formula works just as in 2D, with a third coordinate. Average each coordinate separately.\n\n$$M = \\left(\\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2}, \\frac{z_1 + z_2}{2}\\right)$$\n\n1. $x$: $\\dfrac{-2 + 4}{2} = \\dfrac{2}{2} = 1$\n2. $y$: $\\dfrac{6 + 0}{2} = 3$\n3. $z$: $\\dfrac{1 + 9}{2} = 5$\n4. Check: from $A$ to $M$ the $x$-coordinate goes up by $3$, and from $M$ to $B$ it also goes up by $3$. The same happens for $y$ (down $3$, down $3$) and $z$ (up $4$, up $4$) ✓\n\n**Answer:** $M(1, 3, 5)$",
+   "answer": "$M(1, 3, 5)$"
+  },
+  {
+   "title": "A segment parallel to an axis",
+   "question": "Points $C(3, -1, 2)$ and $D(3, -1, -6)$ are joined. (a) Which axis is $CD$ parallel to? (b) How long is $CD$? (c) Where does $CD$ cross the $xy$-plane?",
+   "solution": "**Key idea:** If two of the three coordinates are the same, the segment only changes in the third direction, so it runs parallel to that axis.\n\n1. (a) The $x$-coordinates are both $3$ and the $y$-coordinates are both $-1$. Only $z$ changes, so $CD$ is parallel to the **$z$-axis**.\n2. (b) The length is the change in $z$: from $2$ down to $-6$ is $2 - (-6) = 8$ units.\n3. (c) The $xy$-plane is where $z = 0$. Since $z$ goes from $2$ to $-6$, it passes through $0$, at the point with $x = 3$ and $y = -1$.\n4. So $CD$ crosses the $xy$-plane at $(3, -1, 0)$.\n\n**Answer:** (a) the $z$-axis (b) $8$ units (c) $(3, -1, 0)$",
+   "answer": "(a) the $z$-axis (b) $8$ units (c) $(3, -1, 0)$"
+  },
+  {
+   "title": "Reflecting a point in a coordinate plane",
+   "question": "Reflect $Q(5, -2, 3)$ in (a) the $xz$-plane, (b) the $yz$-plane and (c) the $xy$-plane.",
+   "solution": "**Key idea:** A coordinate plane is a mirror. The coordinate that measures distance **from** that plane changes sign. The other two stay the same.\n\n1. (a) The $xz$-plane is where $y = 0$, so $y$ measures how far $Q$ is from it. Change the sign of $y$: $(5, 2, 3)$.\n2. (b) The $yz$-plane is where $x = 0$. Change the sign of $x$: $(-5, -2, 3)$.\n3. (c) The $xy$-plane is where $z = 0$. Change the sign of $z$: $(5, -2, -3)$.\n4. Check (c): $Q$ is $3$ units above the floor and its image is $3$ units below, directly underneath, so only $z$ should change ✓\n\n**Answer:** (a) $(5, 2, 3)$ (b) $(-5, -2, 3)$ (c) $(5, -2, -3)$",
+   "answer": "(a) $(5, 2, 3)$ (b) $(-5, -2, 3)$ (c) $(5, -2, -3)$"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Writing the coordinates in the wrong order",
+   "wrong": "Moving $2$ along $x$, $7$ along $y$ and $1$ up $z$, then writing the point as $(2, 1, 7)$.",
+   "fix": "The order is always $(x, y, z)$. The point is $(2, 7, 1)$. Swapping two coordinates gives a completely different point, just as $(2, 7)$ and $(7, 2)$ are different in 2D."
+  },
+  {
+   "title": "Mixing up which plane a point is in",
+   "wrong": "\"$(4, 0, 6)$ lies in the $xy$-plane because it has an $x$ and a $y$ in it.\"",
+   "fix": "Look for the zero. The $xy$-plane is where $z = 0$. Here $y = 0$, so $(4, 0, 6)$ lies in the $xz$-plane. The name of the plane uses the two letters that are **not** zero."
+  },
+  {
+   "title": "Putting a point on the wrong axis",
+   "wrong": "\"$(0, 0, 4)$ is on the $x$-axis because it has a $4$.\"",
+   "fix": "A point on the $x$-axis has $y = 0$ and $z = 0$, like $(4, 0, 0)$. In $(0, 0, 4)$ the only non-zero coordinate is $z$, so it is on the $z$-axis, $4$ units up."
+  },
+  {
+   "title": "Subtracting in the midpoint formula",
+   "wrong": "Midpoint of $(2, 8, 5)$ and $(6, 4, 1)$ as $\\left(\\frac{6 - 2}{2}, \\frac{8 - 4}{2}, \\frac{5 - 1}{2}\\right) = (2, 2, 2)$.",
+   "fix": "Add, then halve: $\\left(\\frac{2 + 6}{2}, \\frac{8 + 4}{2}, \\frac{5 + 1}{2}\\right) = (4, 6, 3)$. Halving the difference gives half the distance between the points, not the point in the middle."
+  },
+  {
+   "title": "Changing the wrong coordinate in a reflection",
+   "wrong": "Reflecting $(3, 4, 2)$ in the $xy$-plane to get $(-3, -4, 2)$.",
+   "fix": "Reflecting in the $xy$-plane flips the point from above the floor to below it, so only $z$ changes sign: $(3, 4, -2)$. The $x$- and $y$-coordinates are distances along the mirror and stay the same."
+  },
+  {
+   "title": "Missing vertices of a box",
+   "wrong": "Listing only four corners of a $5$ by $2$ by $3$ box: $(0,0,0)$, $(5,0,0)$, $(0,2,0)$, $(0,0,3)$.",
+   "fix": "A rectangular prism has $8$ vertices. Each coordinate can be $0$ or the full length, giving $2 \\times 2 \\times 2 = 8$ combinations. The missing four are $(5, 2, 0)$, $(5, 0, 3)$, $(0, 2, 3)$ and $(5, 2, 3)$."
+  }
+ ],
+ "practice": {
+  "question": "A cube of side length $4$ units has one vertex at the origin and three edges along the positive $x$, $y$ and $z$ axes. (a) Write the coordinates of the vertex furthest from the origin. (b) Find the coordinates of the centre of the top face. (c) Find the coordinates of the centre of the cube.",
+  "answer": "(a) $(4, 4, 4)$ (b) $(2, 2, 4)$ (c) $(2, 2, 2)$",
+  "solution": "**Key idea:** Each coordinate of a vertex is $0$ or $4$. A centre is halfway along every direction that the face or solid spans.\n\n1. (a) The furthest vertex uses the full length in all three directions: $(4, 4, 4)$.\n2. (b) The top face is where $z = 4$. It runs from $0$ to $4$ in both $x$ and $y$, so its centre has $x = 2$ and $y = 2$, giving $(2, 2, 4)$.\n3. (c) The centre of the cube is halfway in all three directions: $(2, 2, 2)$.\n4. Check (c): it is the midpoint of $(0, 0, 0)$ and $(4, 4, 4)$, which is $(2, 2, 2)$ ✓\n\n**Answer:** (a) $(4, 4, 4)$ (b) $(2, 2, 4)$ (c) $(2, 2, 2)$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do 3D coordinates work in Year 8?",
+  "a": "A point in three dimensions is written (x, y, z): how far along the x-axis, how far in the y direction, and how far up the z-axis, always in that order. A point with two zero coordinates lies on an axis, and a point with one zero coordinate lies in a coordinate plane: z = 0 is the xy-plane, y = 0 the xz-plane and x = 0 the yz-plane. Year 8 students use this to describe positions in rooms and boxes, list the vertices of prisms, follow movements, find midpoints and reflect points in the coordinate planes."
+ },
+ "turn": {
+  "question": "Find the $z$-coordinate of the midpoint of $A(1, 4, -3)$ and $B(5, 0, 9)$.",
+  "kind": "number",
+  "accept": {
+   "value": 3,
+   "tol": 0
+  },
+  "answer_display": "$3$",
+  "hint": "Add the two $z$-coordinates, then halve.",
+  "solution": "**Key idea:** Each coordinate of the midpoint is the average of the matching coordinates.\n\n1. $z = \\dfrac{-3 + 9}{2}$\n2. $= \\dfrac{6}{2}$\n3. $= 3$\n\n**Answer:** $3$ (the full midpoint is $(3, 2, 3)$)"
+ },
+ "turn_checked": {
+  "my_answer": "3",
+  "attempts": 1
+ }
+}
