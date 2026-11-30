@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HONEYPOT_FIELD } from "@/lib/public-form-guard";
 import { trackEvent } from "@/lib/analytics";
 
@@ -8,6 +8,35 @@ import { trackEvent } from "@/lib/analytics";
 // Australian site (one row per email), tagged placement "tuterly-app" so these
 // get their own confirmation email (no Australian prices) and can be counted
 // apart. It asks only whether a student or a parent is signing up, and an email.
+// The Golden Vault Key reward sits above the form; once someone is on the list it
+// tucks away and the "You're on the list" panel pops up in its place.
+
+// the early sign-up reward: Quinn wearing the key, which swings and glints
+// (a 3-second silent loop, tuterly-videos/quinn-vault-key-loop)
+function Reward() {
+  return (
+    <div className="tg-reward">
+      <video
+        className="tg-reward__img"
+        src="/global/quinn-vault-key.mp4"
+        poster="/global/quinn-vault-key.jpg"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-label="Quinn wearing the Golden Vault Key on a gold chain"
+      />
+      <div className="tg-reward__text">
+        <p className="tg-reward__tag">🎁 Early sign-up reward</p>
+        <p className="tg-reward__title">The Golden Vault Key 🔑</p>
+        <p className="tg-reward__body">
+          Sign up now and Quinn gets an exclusive gold key, only for early sign-ups. It unlocks in the app when it
+          launches.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 const ROLES = [
   { id: "student", label: "I'm a student" },
@@ -20,6 +49,13 @@ export default function GlobalWaitlist() {
   const [trap, setTrap] = useState("");
   const [state, setState] = useState("idle"); // idle | pending | done | already | error
   const [error, setError] = useState("");
+  const doneRef = useRef(null);
+  const isDone = state === "done" || state === "already";
+
+  // bring the confirmation into view when it replaces the form
+  useEffect(() => {
+    if (isDone) doneRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [isDone]);
 
   async function submit(e) {
     e.preventDefault();
@@ -49,9 +85,9 @@ export default function GlobalWaitlist() {
     }
   }
 
-  if (state === "done" || state === "already") {
+  if (isDone) {
     return (
-      <div className="tg-wl__done" role="status">
+      <div className="tg-wl__done" role="status" ref={doneRef}>
         {/* Quinn holding up the key: a 3-second silent loop (tuterly-videos/quinn-key-hold) */}
         <video
           className="tg-wl__done-video"
@@ -70,6 +106,8 @@ export default function GlobalWaitlist() {
   }
 
   return (
+    <>
+    <Reward />
     <form className="tg-wl" onSubmit={submit} noValidate>
       <fieldset className="tg-wl__who">
         <legend className="tg-wl__legend">Who&rsquo;s signing up?</legend>
@@ -109,5 +147,6 @@ export default function GlobalWaitlist() {
         <a href="https://tuterly.com.au/privacy">Privacy</a>
       </p>
     </form>
+    </>
   );
 }
