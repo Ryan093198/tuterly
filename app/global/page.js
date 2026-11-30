@@ -1,19 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { QuinnFigure } from "@/components/brand/QuinnArt";
-import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
+import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
 import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, FLOW_STEPS } from "@/lib/global-site";
 import "../../components/brand/brand.css";
 import "./global.css";
 
 // tuterly.app/ (proxy.js rewrites the root of tuterly.app here). The global
-// home for the TikTok audience: what Tuterly is, the latest lessons, how to
-// play along, and a peek at the Hack Vault. No forms, no prices (the app's
-// pricing is Australian and it's still on TestFlight).
+// home for the TikTok audience. Its job is the app waitlist, which sits in the
+// hero; then how it works, the solver, and a peek at the Hack Vault. No prices
+// (the app's pricing is Australian and it's still on TestFlight).
 
-const TITLE = "Tuterly: maths lessons that actually make sense";
-const DESCRIPTION = "Free maths lessons with Quinn. Short, fun lessons on TikTok (@tuterly) and Instagram (@tuterly.app). We'll make maths enjoyable for everyone.";
+const TITLE = "Tuterly: the maths app you'll actually want to open";
+const DESCRIPTION = "Snap a maths question and Quinn walks you through it, then practise until it sticks. Join the waitlist for the Tuterly app and get an exclusive reward for Quinn.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -48,18 +48,17 @@ export default function GlobalHome() {
         <section className="tg-hero">
           <div className="tb-wrap tg-hero__grid">
             <div>
-              <p className="tb-eyebrow">Free maths lessons</p>
+              <p className="tb-eyebrow">The Tuterly app · coming soon</p>
               <h1 className="tb-h1 tg-hero__title">
-                Maths lessons that <span className="tg-hl">actually make sense.</span>
+                The maths app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
               </h1>
               <p className="tb-lead">
-                Short, fun lessons with Quinn. Follow along on our TikTok or Instagram, and we&rsquo;ll make maths enjoyable
-                for everyone.
+                Snap a maths question and Quinn walks you through it, then practise until it sticks. Join the waitlist to be
+                first in.
               </p>
-              <p className="tg-follow">Follow along on</p>
-              <SocialLinks />
-              <div className="tg-actions tg-actions--tight">
-                <AppBadge />
+              {/* THE WAITLIST: the page's main call to action */}
+              <div className="tg-hero__wl" id="waitlist">
+                <GlobalWaitlist />
               </div>
             </div>
             <div className="tg-hero__art" aria-hidden="true">
@@ -134,21 +133,6 @@ export default function GlobalHome() {
                 preload="metadata"
                 aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental maths trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
               />
-            </div>
-          </div>
-        </section>
-
-        {/* THE WAITLIST */}
-        <section className="tb-section tg-wl-section" aria-labelledby="waitlist-title">
-          <div className="tb-wrap tb-wrap--narrow">
-            <div className="tg-wl-card" id="waitlist">
-              <QuinnFigure mood="celebrate" size={110} className="tg-wl-card__quinn" />
-              <p className="tb-eyebrow">The Tuterly app</p>
-              <h2 id="waitlist-title" className="tb-h2">Be first to try it 🎉</h2>
-              <p className="tb-lead">
-                The app is on its way. Join the waitlist and we&rsquo;ll email you the moment it&rsquo;s out.
-              </p>
-              <GlobalWaitlist />
             </div>
           </div>
         </section>

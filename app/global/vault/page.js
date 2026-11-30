@@ -11,7 +11,7 @@ import "../global.css";
 // home page, with the Golden Vault Key reward), tagged source_page "/vault".
 
 const TITLE = "The Hack Vault | Tuterly";
-const DESCRIPTION = "Coming soon to the Tuterly app: unlock the full endings of our maths tricks, quick quizzes and Quinn gear.";
+const DESCRIPTION = "Coming soon to the Tuterly app: the full videos of our best maths clips, unlimited quizzes, special items for Quinn and your notes.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -31,10 +31,10 @@ export const metadata = {
 };
 
 const INSIDE = [
-  ["🎬", "The full endings", "Some tricks will save the best bit for the vault."],
-  ["⚡", "Quick quizzes", "A few questions on each trick, so it actually sticks."],
-  ["🎓", "Quinn gear", "Unlock caps, glasses and more for Quinn as you go."],
-  ["📒", "Your hack notes", "Every trick you've unlocked, saved in one place."],
+  ["🎬", "The full videos", "Full access to all of our best maths clips."],
+  ["⚡", "Quick quizzes", "Unlimited questions on each topic, so you actually learn."],
+  ["🎁", "Special items", "In-app items for Quinn, with varying levels of rarity!"],
+  ["📒", "Your notes", "Every trick, hack and topic you've unlocked, all saved in one place."],
 ];
 
 export default function Vault() {
@@ -59,7 +59,7 @@ export default function Vault() {
                 latest TikTok.
               </p>
             </div>
-            <video className="tg-vault__img tg-vault__img--hero" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full endings, quizzes, Quinn gear, hack notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
+            <video className="tg-vault__img tg-vault__img--hero" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full videos, quizzes, special items for Quinn, notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
           </div>
         </section>
 
