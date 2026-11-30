@@ -55,6 +55,17 @@ export default function GlobalWaitlist() {
   if (state === "done" || state === "already") {
     return (
       <div className="tg-wl__done" role="status">
+        {/* Quinn holding up the key: a 3-second silent loop (tuterly-videos/quinn-key-hold) */}
+        <video
+          className="tg-wl__done-video"
+          src="/global/quinn-key-hold.mp4"
+          poster="/global/quinn-key-hold.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
         <p className="tg-wl__done-title">{state === "done" ? "You're on the list! 🎉" : "You're already on the list 🎉"}</p>
         <p>Your Golden Vault Key 🔑 is saved. We&rsquo;ll email you once, when the Tuterly app is ready, so you can claim it.</p>
       </div>
