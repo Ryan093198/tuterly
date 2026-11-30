@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 // A silent looping clip that actually plays inside in-app browsers.
 //
@@ -10,15 +10,21 @@ import { useEffect, useRef } from "react";
 // visitors arrive that way. So:
 // - set muted / playsinline as properties AND attributes, then call play();
 // - if the browser refuses, the first tap or key press anywhere on the page
-//   unlocks every clip at once (play() is allowed inside that gesture, and a
-//   clip played once stays unlocked); clips off screen are paused again
-//   straight away and start when scrolled to;
+//   starts the clips on screen (play() is allowed inside that gesture); the
+//   rest start when scrolled to;
 // - a tap on a frozen clip itself starts it without following its link.
 // Never fullscreen: some iPhone in-app browsers can't play video inside the
 // page at all, so any play() opens the fullscreen player. On iPhone in-app
 // browsers (no "Safari" in the user agent) we don't try, and if any browser
 // opens a clip fullscreen we close it at once and leave every clip on its poster.
-// Clips also pause while off screen and resume when scrolled back to.
+
+// In-app browsers (TikTok, Instagram, Facebook, on iPhone and Android) get an animated WebP of the same clip
+// instead of the video (public/global/<name>.webp, made from the same master): an image always plays, needs no
+// tap and can never open the fullscreen player. Normal browsers keep the sharper video.
+function inAppBrowser() {
+  const ua = navigator.userAgent || "";
+  return /musical_ly|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV|FB_IAB/i.test(ua) || iosInApp();
+}
 
 const blocked = new Set(); // clips the browser refused to start
 const onScreen = new WeakMap(); // clip -> currently visible?
@@ -46,10 +52,7 @@ function playAll() {
     if (noInline) return;
     const p = v.play();
     if (p && p.then) {
-      p.then(() => {
-        blocked.delete(v);
-        if (!onScreen.get(v)) v.pause();
-      }).catch(() => {});
+      p.then(() => blocked.delete(v)).catch(() => {});
     }
   }
 }
@@ -62,12 +65,15 @@ function listen() {
   }
 }
 
-export default function LoopVideo({ className, src, poster, preload = "metadata", ...rest }) {
+export default function LoopVideo({ className, src, poster, preload = "metadata", eager = false, ...rest }) {
   const ref = useRef(null);
+  const [asImage, setAsImage] = useState(false);
+  // before the first paint after hydration, so the video never gets a chance to start
+  useLayoutEffect(() => { if (inAppBrowser()) setAsImage(true); }, []);
 
   useEffect(() => {
     const v = ref.current;
-    if (!v) return;
+    if (!v || asImage) return;
     v.muted = true;
     v.defaultMuted = true;
     v.setAttribute("muted", "");
@@ -106,23 +112,27 @@ export default function LoopVideo({ className, src, poster, preload = "metadata"
       }
     };
 
-    // Register up front so the first tap unlocks clips further down the page too.
-    blocked.add(v);
-    listen();
+    // Never pause a clip that hasn't started: pausing cancels the browser's own autoplay for good, and
+    // TikTok's browser then refuses to restart it from script. So: when a clip comes on screen, give the
+    // browser's autoplay a moment, and only if it still hasn't started, call play() ourselves.
+    let timer;
     const io = new IntersectionObserver(([e]) => {
       onScreen.set(v, e.isIntersecting);
-      if (e.isIntersecting) tryPlay();
-      else if (!v.paused) v.pause();
+      clearTimeout(timer);
+      if (e.isIntersecting && v.paused) {
+        timer = setTimeout(() => { if (v.paused && onScreen.get(v)) tryPlay(); }, 700);
+      }
     }, { threshold: 0.1 });
     io.observe(v);
 
     return () => {
+      clearTimeout(timer);
       io.disconnect();
       blocked.delete(v);
       v.removeEventListener("webkitbeginfullscreen", onFull);
       document.removeEventListener("fullscreenchange", onDocFull);
     };
-  }, []);
+  }, [asImage]);
 
   function onClick(e) {
     const v = ref.current;
@@ -131,6 +141,21 @@ export default function LoopVideo({ className, src, poster, preload = "metadata"
       e.stopPropagation();
       playAll();
     }
+  }
+
+  if (asImage) {
+    const { "aria-label": label, "aria-hidden": hidden } = rest;
+    return (
+      <img
+        className={className}
+        src={src.replace(/\.mp4$/, ".webp")}
+        alt={hidden ? "" : label || ""}
+        aria-hidden={hidden}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        style={{ objectFit: "cover" }}
+      />
+    );
   }
 
   return (

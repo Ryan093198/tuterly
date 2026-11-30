@@ -25,6 +25,7 @@ function Reward() {
       <LoopVideo
         className="tg-reward__img"
         src="/global/key-spin.mp4"
+        eager
         poster="/global/key-spin.jpg"
         aria-label="The Golden Vault Key spinning and glinting, with Quinn peeking out from behind it"
       />
@@ -130,13 +131,9 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
   if (isDone) {
     return (
       <div className="tg-wl__done" role="status" ref={doneRef}>
-        {/* Quinn holding up the key: a 3-second silent loop (tuterly-videos/quinn-key-hold) */}
-        <LoopVideo
-          className="tg-wl__done-video"
-          src="/global/quinn-key-hold.mp4"
-          poster="/global/quinn-key-hold.jpg"
-          aria-hidden="true"
-        />
+        {/* Quinn holding up the key: a 3-second animated WebP (tuterly-videos/quinn-key-hold), not a video,
+            so no phone can ever open it in the fullscreen player */}
+        <img className="tg-wl__done-video" src="/global/quinn-key-hold.webp" alt="" aria-hidden="true" width="480" height="480" />
         <p className="tg-wl__done-title">{state === "done" ? "You're on the list! 🎉" : "You're already on the list 🎉"}</p>
         <p>Your Golden Vault Key 🔑 is saved for you. It&rsquo;ll be waiting in the app when it comes out, and we&rsquo;ll email you when it&rsquo;s ready.</p>
       </div>
@@ -171,7 +168,7 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
           required
         />
         <button className="tb-btn tb-btn--primary tg-wl__btn" type="submit" disabled={state === "pending"}>
-          {state === "pending" ? "Claiming…" : "Claim my key 🔑"}
+          {state === "pending" ? "Claiming…" : "Sign up and Claim 🔑"}
         </button>
       </div>
       {/* the honeypot: hidden from people, filled in by bots */}
