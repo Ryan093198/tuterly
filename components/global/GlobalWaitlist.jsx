@@ -35,8 +35,8 @@ function Reward() {
         <p className="tg-reward__tag"><span className="tg-legendary">✨ Legendary item</span></p>
         <p className="tg-reward__title">The Golden Vault Key 🔑</p>
         <p className="tg-reward__body">
-          Quinn&rsquo;s rarest item ever. Only kids who join before the app comes out get one. After that, it&rsquo;s
-          gone for good!
+          The rarest item available, only claimable for those who join before the Tuterly app is released. After that,
+          it&rsquo;s gone for good!
         </p>
       </div>
     </div>
