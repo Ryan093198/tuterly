@@ -174,6 +174,8 @@ function globalHostResponse(request, host, pathname, cleanPath, search) {
   if (isGlobalPagePath(cleanPath)) return NextResponse.redirect(`${GLOBAL_URL}${cleanPath.slice("/global".length) || "/"}${search}`, 308);
   // clips, posters, icons, robots.txt
   if (isStaticFile(pathname)) return NextResponse.next();
+  // the waitlist form on tuterly.app posts here (a redirect would break the request)
+  if (pathname === "/api/study-waitlist") return NextResponse.next();
   return NextResponse.redirect(`${MARKETING_URL}${pathname}${search}`, 308);
 }
 

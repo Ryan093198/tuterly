@@ -78,6 +78,7 @@ export async function POST(request) {
       to: row.email,
       appName: STUDY_APP.name,
       interest: row.interest,
+      placement: row.placement,
     });
     if (sent && !sent.skipped) {
       await admin
