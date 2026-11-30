@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { HONEYPOT_FIELD } from "@/lib/public-form-guard";
 import { trackEvent } from "@/lib/analytics";
 
-// The app waitlist on tuterly.app. Posts to the same /api/study-waitlist as the
-// Australian site (one row per email), tagged placement "tuterly-app" so these
-// get their own confirmation email (no Australian prices) and can be counted
-// apart. It asks only whether a student or a parent is signing up, and an email.
+// The early-access list on tuterly.app. Posts to /api/social-signup, which keeps
+// these sign-ups in their own table (social_signups), apart from the Australian
+// site's study_waitlist, and sends no email.
+// It asks only whether a student or a parent is signing up, and an email.
 // The Golden Vault Key reward sits above the form; once someone is on the list it
 // tucks away and the "You're on the list" panel pops up in its place.
 
@@ -63,15 +63,13 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
     setState("pending");
     setError("");
     try {
-      const res = await fetch("/api/study-waitlist", {
+      const res = await fetch("/api/social-signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
           role,
-          interest: "launch",
           source_page: sourcePage,
-          placement: "tuterly-app",
           [HONEYPOT_FIELD]: trap,
         }),
       });
