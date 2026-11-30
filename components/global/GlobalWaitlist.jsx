@@ -55,8 +55,8 @@ function Unlocking() {
           </linearGradient>
         </defs>
         <g className="tg-unlock__shackle">
-          <path d="M92 100 V68 a28 28 0 0 1 56 0 V100" fill="none" stroke="#9A6B00" strokeWidth="20" strokeLinecap="round" />
-          <path d="M92 100 V68 a28 28 0 0 1 56 0 V100" fill="none" stroke="#C9CED6" strokeWidth="12" strokeLinecap="round" />
+          <path d="M92 118 V68 a28 28 0 0 1 56 0 V118" fill="none" stroke="#9A6B00" strokeWidth="20" strokeLinecap="round" />
+          <path d="M92 118 V68 a28 28 0 0 1 56 0 V118" fill="none" stroke="#C9CED6" strokeWidth="12" strokeLinecap="round" />
         </g>
         <rect x="70" y="92" width="100" height="84" rx="18" fill="url(#tg-gold)" stroke="#9A6B00" strokeWidth="5" />
         <circle cx="120" cy="128" r="10" fill="#5C4A12" />
