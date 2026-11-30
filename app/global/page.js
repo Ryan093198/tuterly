@@ -50,7 +50,7 @@ export default function GlobalHome() {
             <div>
               <p className="tb-eyebrow">Free maths lessons</p>
               <h1 className="tb-h1 tg-hero__title">
-                Maths lessons that <span className="tg-hl">actually make sense.</span>
+                The maths app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
               </h1>
               <p className="tb-lead">
                 Short, fun lessons with Quinn. Follow along on our TikTok or Instagram, and we&rsquo;ll make maths enjoyable
