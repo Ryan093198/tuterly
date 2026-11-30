@@ -24,6 +24,7 @@ const TOPICS = [
   { href: "/maths/ratios", k: "Years 7 to 9", t: "Ratios", x: "Simplifying ratios with units, decimals and fractions, equivalent ratios and dividing an amount in a ratio." },
   { href: "/maths/rearranging-formulas", k: "Years 8 to 10", t: "Rearranging formulas", x: "Change the subject with inverse operations in reverse order, including fractions, square roots and a letter that appears twice." },
   { href: "/maths/interior-angles-of-polygons", k: "Years 7 to 10", t: "Interior angles of polygons", x: "The (n − 2) × 180° angle sum, regular polygons, missing angles and finding the number of sides." },
+  { href: "/maths/similar-triangles", k: "Years 8 to 10", t: "Similar triangles", x: "Matching sides, scale factors, parallel lines, hourglass shapes and shadow problems, with a calculator." },
   { href: "/maths/pythagoras-theorem", k: "Years 8 to 10", t: "Pythagoras’ theorem", x: "The formula, finding any side, word problems and practice." },
   { href: "/maths/sohcahtoa", k: "Years 9 and 10", t: "SOH CAH TOA (trigonometry)", x: "Labelling sides, choosing sin, cos or tan, finding sides and angles." },
   { href: "/maths/bearings", k: "Years 9 and 10", t: "Bearings", x: "Three-figure true bearings, compass bearings like S35°W, back bearings and bearings problems with trig, with a calculator." },
@@ -48,6 +49,7 @@ const TOPICS = [
 ];
 const CALCULATORS = [
   { href: "/maths/percentages#calculator", k: "Calculator", t: "Percentage calculator", x: "Percentage of a number, percentage change, increase and decrease, with the working." },
+  { href: "/maths/similar-triangles#calculator", k: "Calculator", t: "Similar triangles calculator", x: "Missing sides, heights from shadows, parallel-line triangles and an SSS similarity check, with the working." },
   { href: "/maths/area-of-a-circle#calculator", k: "Calculator", t: "Circle calculator", x: "Area, circumference, radius and diameter from any one of them, with the working." },
   { href: "/maths/simplifying-fractions#calculator", k: "Calculator", t: "Fraction simplifier", x: "Simplify any fraction, with the HCF and the working." },
   { href: "/maths/fractions-to-decimals#calculator", k: "Calculator", t: "Fraction to decimal converter", x: "Fractions, mixed numbers, decimals (including recurring) and percentages converted either way, with the working." },

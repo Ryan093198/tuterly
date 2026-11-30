@@ -1,0 +1,98 @@
+{
+ "examples": [
+  {
+   "title": "Average rate of change from a table",
+   "question": "A rainwater tank is being drained. The volume $V$ litres after $t$ minutes is shown below.\n\n| $t$ (min) | $0$ | $5$ | $9$ |\n|---|---|---|---|\n| $V$ (L) | $1200$ | $950$ | $770$ |\n\n(a) Find the average rate of change of $V$ from $t = 0$ to $t = 5$. (b) Find it from $t = 5$ to $t = 9$. (c) Over which interval did the tank drain faster?",
+   "solution": "**Key idea:** Average rate of change $= \\dfrac{\\text{change in output}}{\\text{change in input}}$. Subtract in the **same order** on the top and the bottom (later value minus earlier value).\n\n1. (a) Change in $V$: $950 - 1200 = -250$ L. Change in $t$: $5 - 0 = 5$ min.\n$$\\text{rate} = \\frac{-250}{5} = -50 \\text{ L/min}$$\n2. (b) Change in $V$: $770 - 950 = -180$ L. Change in $t$: $9 - 5 = 4$ min.\n$$\\text{rate} = \\frac{-180}{4} = -45 \\text{ L/min}$$\n3. The negative signs mean the volume is going down.\n4. (c) Compare the sizes: $50$ L per minute is more than $45$ L per minute, so the tank drained faster in the first $5$ minutes.\n\n**Answer:** (a) $-50$ L/min (b) $-45$ L/min (c) from $t = 0$ to $t = 5$",
+   "answer": "(a) $-50$ L/min (b) $-45$ L/min (c) the first interval, $t = 0$ to $t = 5$"
+  },
+  {
+   "title": "The gradient of a chord on y = x²",
+   "question": "For $f(x) = x^2$, find the average rate of change (a) from $x = 1$ to $x = 4$, (b) from $x = -2$ to $x = 1$. (c) Explain why the answers are different.",
+   "solution": "**Key idea:** The average rate of change from $x = a$ to $x = b$ is\n$$\\frac{f(b) - f(a)}{b - a},$$\nwhich is the gradient of the chord (straight line) joining the two points on the graph.\n\n1. (a) $f(4) = 16$ and $f(1) = 1$.\n$$\\frac{16 - 1}{4 - 1} = \\frac{15}{3} = 5$$\n2. (b) $f(1) = 1$ and $f(-2) = (-2)^2 = 4$.\n$$\\frac{1 - 4}{1 - (-2)} = \\frac{-3}{3} = -1$$\n3. (c) The graph of $y = x^2$ is a curve, not a straight line. Its steepness changes from point to point, so the chord from $x = -2$ to $x = 1$ slopes gently down while the chord from $x = 1$ to $x = 4$ slopes steeply up.\n\n**Answer:** (a) $5$ (b) $-1$ (c) the graph is curved, so the rate depends on the interval",
+   "answer": "(a) $5$ (b) $-1$ (c) the graph is curved, so the average rate depends on the interval"
+  },
+  {
+   "title": "Average speed of a rolling ball",
+   "question": "A ball rolls down a ramp. Its distance from the top after $t$ seconds is $s = 5t^2$ metres. Find the average speed of the ball (a) over the first $2$ seconds, (b) from $t = 2$ to $t = 4$.",
+   "solution": "**Key idea:** Average speed is the average rate of change of distance with respect to time, in metres per second.\n\n1. Work out the distances: $s(0) = 0$, $s(2) = 5 \\times 4 = 20$ m, $s(4) = 5 \\times 16 = 80$ m.\n2. (a) $$\\frac{s(2) - s(0)}{2 - 0} = \\frac{20 - 0}{2} = 10 \\text{ m/s}$$\n3. (b) $$\\frac{s(4) - s(2)}{4 - 2} = \\frac{80 - 20}{2} = 30 \\text{ m/s}$$\n4. The average speed is higher over the later interval, so the ball is speeding up as it rolls.\n\n**Answer:** (a) $10$ m/s (b) $30$ m/s",
+   "answer": "(a) $10$ m/s (b) $30$ m/s"
+  },
+  {
+   "title": "Comparing rates in context: temperature",
+   "question": "On a spring day in Melbourne the temperature was $8°$C at 6 am, $18°$C at 11 am and $21°$C at 3 pm. (a) Find the average rate of change of temperature from 6 am to 11 am and from 11 am to 3 pm. (b) Find the average rate over the whole period from 6 am to 3 pm, to 2 decimal places.",
+   "solution": "**Key idea:** Change the times into hours elapsed first. From 6 am to 11 am is $5$ hours, from 11 am to 3 pm is $4$ hours, and from 6 am to 3 pm is $9$ hours.\n\n1. (a) Morning: $$\\frac{18 - 8}{5} = \\frac{10}{5} = 2 \\text{ °C per hour}$$\n2. Afternoon: $$\\frac{21 - 18}{4} = \\frac{3}{4} = 0.75 \\text{ °C per hour}$$\n3. The temperature rose faster in the morning.\n4. (b) Whole period: $$\\frac{21 - 8}{9} = \\frac{13}{9} = 1.444\\ldots \\approx 1.44 \\text{ °C per hour}$$\n5. Notice that the overall rate is not the average of $2$ and $0.75$ (which would be $1.375$), because the two intervals are different lengths.\n\n**Answer:** (a) $2$ °C/h and $0.75$ °C/h (b) about $1.44$ °C/h",
+   "answer": "(a) $2$ °C per hour, then $0.75$ °C per hour (b) $\\dfrac{13}{9} \\approx 1.44$ °C per hour"
+  },
+  {
+   "title": "Shrinking the interval to find a limiting value",
+   "question": "For $f(x) = x^2$, find the average rate of change from $x = 3$ to $x = 3 + h$ for $h = 1, 0.1, 0.01$ and $0.001$. Then show that the average rate is $6 + h$ and state the limiting value as $h$ gets closer to $0$.",
+   "solution": "**Key idea:** As the interval gets shorter, the chord gets closer to the tangent at $x = 3$, and the average rate settles on one value.\n\n1. $f(3) = 9$.\n2. $h = 1$: $\\dfrac{f(4) - 9}{1} = \\dfrac{16 - 9}{1} = 7$\n3. $h = 0.1$: $\\dfrac{f(3.1) - 9}{0.1} = \\dfrac{9.61 - 9}{0.1} = 6.1$\n4. $h = 0.01$: $\\dfrac{f(3.01) - 9}{0.01} = \\dfrac{9.0601 - 9}{0.01} = 6.01$\n5. $h = 0.001$: $\\dfrac{f(3.001) - 9}{0.001} = \\dfrac{9.006001 - 9}{0.001} = 6.001$\n6. In general, expand $(3 + h)^2 = 9 + 6h + h^2$:\n$$\\frac{(3 + h)^2 - 9}{h} = \\frac{6h + h^2}{h} = 6 + h \\quad (h \\ne 0)$$\n7. As $h$ gets closer to $0$, $6 + h$ gets closer to $6$.\n\n**Answer:** $7, 6.1, 6.01, 6.001$; the average rate is $6 + h$, and its limiting value is $6$",
+   "answer": "$7$, $6.1$, $6.01$, $6.001$; average rate $= 6 + h$, limiting value $6$"
+  },
+  {
+   "title": "Growth that speeds up: bacteria",
+   "question": "A bacteria culture has $N = 200 \\times 2^t$ cells after $t$ hours. Find the average rate of change of $N$ (a) from $t = 0$ to $t = 3$, to the nearest whole number, (b) from $t = 3$ to $t = 4$. (c) What does this show about exponential growth?",
+   "solution": "**Key idea:** The rule is exponential, so the rate of change is not constant. Work out $N$ at each end of the interval, then divide.\n\n1. $N(0) = 200 \\times 1 = 200$, $N(3) = 200 \\times 8 = 1600$, $N(4) = 200 \\times 16 = 3200$.\n2. (a) $$\\frac{1600 - 200}{3 - 0} = \\frac{1400}{3} = 466.66\\ldots \\approx 467 \\text{ cells per hour}$$\n3. (b) $$\\frac{3200 - 1600}{4 - 3} = \\frac{1600}{1} = 1600 \\text{ cells per hour}$$\n4. (c) In one hour (from $t = 3$ to $t = 4$) the culture grows by more than it did in the first three hours combined. The bigger $N$ gets, the faster it grows.\n\n**Answer:** (a) about $467$ cells per hour (b) $1600$ cells per hour (c) the rate of change keeps increasing",
+   "answer": "(a) $\\dfrac{1400}{3} \\approx 467$ cells per hour (b) $1600$ cells per hour (c) the rate of growth keeps increasing"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Subtracting in a different order on the top and bottom",
+   "wrong": "\\\"From the table, the rate is $\\dfrac{950 - 1200}{0 - 5} = \\dfrac{-250}{-5} = 50$ L/min.\\\"",
+   "fix": "Use the same order both times: later minus earlier on top **and** on the bottom. $\\dfrac{950 - 1200}{5 - 0} = -50$ L/min. The tank is emptying, so the rate must be negative."
+  },
+  {
+   "title": "Dividing the wrong way round",
+   "wrong": "\\\"The average rate of change of $f(x) = x^2$ from $x = 1$ to $x = 4$ is $\\dfrac{3}{15} = 0.2$.\\\"",
+   "fix": "The change in the **output** goes on top: $\\dfrac{f(4) - f(1)}{4 - 1} = \\dfrac{15}{3} = 5$. Think “rise over run”, or “litres **per** minute”: the thing measured per unit goes on top."
+  },
+  {
+   "title": "Writing f(3 + h) as f(3) + h",
+   "wrong": "\\\"For $f(x) = x^2$, $f(3 + h) = 9 + h$, so the average rate is $\\dfrac{9 + h - 9}{h} = 1$.\\\"",
+   "fix": "Substitute $3 + h$ for **every** $x$ and expand: $f(3 + h) = (3 + h)^2 = 9 + 6h + h^2$. Then $\\dfrac{6h + h^2}{h} = 6 + h$."
+  },
+  {
+   "title": "Treating the average rate as the speed at every moment",
+   "wrong": "\\\"The ball's average speed from $t = 2$ to $t = 4$ is $30$ m/s, so it was travelling at $30$ m/s at $t = 2$.\\\"",
+   "fix": "An average rate describes the whole interval, not one instant. The ball speeds up the whole time, so at $t = 2$ it is slower than $30$ m/s and at $t = 4$ it is faster. To get the rate at one instant, shrink the interval and look for the limiting value."
+  },
+  {
+   "title": "Averaging the rates of two unequal intervals",
+   "wrong": "\\\"The temperature rose at $2$ °C/h, then $0.75$ °C/h, so the overall rate was $\\dfrac{2 + 0.75}{2} = 1.375$ °C/h.\\\"",
+   "fix": "Go back to the end points: the temperature rose $21 - 8 = 13$ °C in $9$ hours, so the overall rate is $\\dfrac{13}{9} \\approx 1.44$ °C/h. Averaging the two rates only works when the intervals are the same length."
+  },
+  {
+   "title": "Leaving out the units",
+   "wrong": "\\\"The average rate of change of the volume is $-50$.\\\"",
+   "fix": "Units are part of the answer: $-50$ **litres per minute**. Write the output unit over the input unit, such as m/s, °C per hour or cells per hour."
+  }
+ ],
+ "practice": {
+  "question": "For $f(x) = x^3$, find the average rate of change from $x = 2$ to $x = 2 + h$ when (a) $h = 0.1$ and (b) $h = 0.01$. (c) Show that the average rate is $12 + 6h + h^2$ and state its limiting value as $h$ approaches $0$.",
+  "answer": "(a) $12.61$ (b) $12.0601$ (c) limiting value $12$",
+  "solution": "**Key idea:** Average rate $= \\dfrac{f(2 + h) - f(2)}{h}$, with $f(2) = 8$.\n\n1. (a) $f(2.1) = 2.1^3 = 9.261$, so the rate is $\\dfrac{9.261 - 8}{0.1} = \\dfrac{1.261}{0.1} = 12.61$\n2. (b) $f(2.01) = 2.01^3 = 8.120601$, so the rate is $\\dfrac{8.120601 - 8}{0.01} = \\dfrac{0.120601}{0.01} = 12.0601$\n3. (c) Expand: $(2 + h)^3 = 8 + 12h + 6h^2 + h^3$.\n4. $\\dfrac{(2 + h)^3 - 8}{h} = \\dfrac{12h + 6h^2 + h^3}{h} = 12 + 6h + h^2$\n5. As $h$ approaches $0$, both $6h$ and $h^2$ approach $0$, so the average rate approaches $12$.\n\n**Answer:** (a) $12.61$ (b) $12.0601$ (c) $12 + 6h + h^2$, limiting value $12$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What is the average rate of change in Year 10A maths?",
+  "a": "The average rate of change is how much a quantity changes per unit of another quantity over an interval: the change in the output divided by the change in the input, (f(b) − f(a)) ÷ (b − a). On a graph it is the gradient of the chord joining two points. In Year 10A, students find it from tables, graphs and rules, compare it over different intervals, and shrink the interval to find the limiting value it approaches."
+ },
+ "turn": {
+  "question": "Find the average rate of change of $f(x) = x^2 + 2x$ from $x = 1$ to $x = 3$.",
+  "kind": "number",
+  "accept": {
+   "value": 6,
+   "tol": 0
+  },
+  "answer_display": "$6$",
+  "hint": "Work out $f(3)$ and $f(1)$ first, then divide the difference by $3 - 1$.",
+  "solution": "**Key idea:** Average rate $= \\dfrac{f(3) - f(1)}{3 - 1}$.\n\n1. $f(3) = 9 + 6 = 15$\n2. $f(1) = 1 + 2 = 3$\n3. $\\dfrac{15 - 3}{3 - 1} = \\dfrac{12}{2} = 6$\n\n**Answer:** $6$"
+ },
+ "turn_checked": {
+  "my_answer": "6",
+  "attempts": 1
+ }
+}
