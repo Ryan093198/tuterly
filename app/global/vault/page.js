@@ -1,5 +1,6 @@
 import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
+import LoopVideo from "@/components/global/LoopVideo";
 import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GLOBAL_URL } from "@/lib/global-site";
 import "../../../components/brand/brand.css";
@@ -59,7 +60,7 @@ export default function Vault() {
                 latest TikTok.
               </p>
             </div>
-            <video className="tg-vault__img tg-vault__img--hero" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full videos, quizzes, special items for Quinn, notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
+            <LoopVideo className="tg-vault__img tg-vault__img--hero" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full videos, quizzes, special items for Quinn, notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
           </div>
         </section>
 

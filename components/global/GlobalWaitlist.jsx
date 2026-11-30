@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { HONEYPOT_FIELD } from "@/lib/public-form-guard";
 import { trackEvent } from "@/lib/analytics";
+import LoopVideo from "./LoopVideo";
 
 // The early-access list on tuterly.app. Posts to /api/social-signup, which keeps
 // these sign-ups in their own table (social_signups), apart from the Australian
@@ -21,14 +22,10 @@ function Reward() {
     <div className="tg-reward tg-reward--legendary">
       <span className="tg-reward__stamp" aria-hidden="true">Only before launch</span>
       {[1, 2, 3, 4].map((i) => <span key={i} className={`tg-reward__spark tg-reward__spark--${i}`} aria-hidden="true" />)}
-      <video
+      <LoopVideo
         className="tg-reward__img"
         src="/global/key-spin.mp4"
         poster="/global/key-spin.jpg"
-        autoPlay
-        muted
-        loop
-        playsInline
         aria-label="The Golden Vault Key spinning and glinting, with Quinn peeking out from behind it"
       />
       <div className="tg-reward__text">
@@ -134,14 +131,10 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
     return (
       <div className="tg-wl__done" role="status" ref={doneRef}>
         {/* Quinn holding up the key: a 3-second silent loop (tuterly-videos/quinn-key-hold) */}
-        <video
+        <LoopVideo
           className="tg-wl__done-video"
           src="/global/quinn-key-hold.mp4"
           poster="/global/quinn-key-hold.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
           aria-hidden="true"
         />
         <p className="tg-wl__done-title">{state === "done" ? "You're on the list! 🎉" : "You're already on the list 🎉"}</p>

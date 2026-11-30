@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
+import LoopVideo from "@/components/global/LoopVideo";
 import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, FLOW_STEPS } from "@/lib/global-site";
 import "../../components/brand/brand.css";
 import "./global.css";
@@ -63,14 +64,10 @@ export default function GlobalHome() {
             {/* the whole flow on one iPhone: watch a lesson, try a question, win a reward for Quinn
                 (an 18.5-second silent loop, tuterly-videos/quinn-flow-hero) */}
             <div className="tg-hero__flow">
-              <video
+              <LoopVideo
                 className="tg-hero__flow-video"
                 src="/global/hero-flow.mp4"
                 poster="/global/hero-flow.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
                 preload="auto"
                 aria-label="Animation of the Tuterly app on an iPhone: 1, watch a lesson on dividing by 5; 2, try a question and get it right; 3, score 8 out of 8 and win a bow tie for Quinn."
               />
@@ -89,14 +86,10 @@ export default function GlobalHome() {
               {FLOW_STEPS.map((l) => (
                 <li key={l.slug} className="tg-lesson">
                   <a href={l.href === "tiktok" ? TIKTOK_URL : l.href} {...(l.href === "tiktok" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="tg-lesson__link">
-                    <video
+                    <LoopVideo
                       className="tg-lesson__clip"
                       src={`/global/${l.slug}.mp4`}
                       poster={`/global/${l.slug}.jpg`}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
                       preload="metadata"
                       aria-hidden="true"
                     />
@@ -129,14 +122,10 @@ export default function GlobalHome() {
               </div>
             </div>
             <div className="tg-demo">
-              <video
+              <LoopVideo
                 className="tg-demo__video"
                 src="/global/quinn-solver-demo.mp4"
                 poster="/global/quinn-solver-demo.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
                 preload="metadata"
                 aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental maths trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
               />
@@ -148,7 +137,7 @@ export default function GlobalHome() {
         <section className="tb-section" aria-labelledby="vault">
           <div className="tb-wrap">
             <div className="tg-vault">
-              <video className="tg-vault__img" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full endings, quizzes, Quinn gear, hack notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
+              <LoopVideo className="tg-vault__img" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full endings, quizzes, Quinn gear, hack notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
               <div>
                 <p className="tb-eyebrow">Coming soon</p>
                 <h2 id="vault" className="tb-h2">The Hack Vault 🔒</h2>
