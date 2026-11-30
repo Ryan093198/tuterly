@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
 import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, FLOW_STEPS } from "@/lib/global-site";
@@ -61,12 +60,20 @@ export default function GlobalHome() {
                 <GlobalWaitlist />
               </div>
             </div>
-            <div className="tg-hero__art" aria-hidden="true">
-              <span className="tg-sym tg-sym--1">×</span>
-              <span className="tg-sym tg-sym--2">÷</span>
-              <span className="tg-sym tg-sym--3">%</span>
-              <span className="tg-sym tg-sym--4">+</span>
-              <QuinnFigure mood="celebrate" size={260} className="tg-hero__quinn" />
+            {/* the whole flow on one iPhone: watch a lesson, try a question, win a reward for Quinn
+                (an 18.5-second silent loop, tuterly-videos/quinn-flow-hero) */}
+            <div className="tg-hero__flow">
+              <video
+                className="tg-hero__flow-video"
+                src="/global/hero-flow.mp4"
+                poster="/global/hero-flow.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label="Animation of the Tuterly app on an iPhone: 1, watch a lesson on dividing by 5; 2, try a question and get it right; 3, score 8 out of 8 and win a bow tie for Quinn."
+              />
             </div>
           </div>
         </section>
