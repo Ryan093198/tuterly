@@ -1,9 +1,9 @@
 import Link from "next/link";
 import TuterlyMark from "@/components/brand/TuterlyMark";
-import { TIKTOK_URL, TIKTOK_HANDLE } from "@/lib/global-site";
+import { TIKTOK_URL, TIKTOK_HANDLE, INSTAGRAM_URL, INSTAGRAM_HANDLE } from "@/lib/global-site";
 
 // Header and footer for tuterly.app (app/global/*). Deliberately small: a
-// logo, one TikTok button, and honest footer links to the Australian site's
+// logo, the TikTok and Instagram links, and honest footer links to the Australian site's
 // Privacy and Terms (the same company runs both).
 
 export function TikTokIcon({ size = 18 }) {
@@ -14,6 +14,38 @@ export function TikTokIcon({ size = 18 }) {
   );
 }
 
+export function InstagramIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+      <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" strokeWidth="2.2" />
+      <circle cx="17.4" cy="6.6" r="1.4" fill="currentColor" />
+    </svg>
+  );
+}
+
+// Both accounts, as a pair of buttons (the hero and the vault page) or round icons (the header).
+export function SocialLinks({ variant = "buttons" }) {
+  if (variant === "icons") {
+    return (
+      <div className="tg-socials tg-socials--icons">
+        <a className="tg-icon-btn" href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" aria-label={`Tuterly on TikTok, ${TIKTOK_HANDLE}`}><TikTokIcon size={18} /></a>
+        <a className="tg-icon-btn" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Tuterly on Instagram, ${INSTAGRAM_HANDLE}`}><InstagramIcon size={18} /></a>
+      </div>
+    );
+  }
+  return (
+    <div className="tg-socials">
+      <a className="tb-btn tb-btn--primary tg-btn-social" href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
+        <TikTokIcon size={20} /> <span>TikTok <span className="tg-handle">{TIKTOK_HANDLE}</span></span>
+      </a>
+      <a className="tb-btn tb-btn--secondary tg-btn-social" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+        <InstagramIcon size={20} /> <span>Instagram <span className="tg-handle">{INSTAGRAM_HANDLE}</span></span>
+      </a>
+    </div>
+  );
+}
+
 export function GlobalHeader() {
   return (
     <header className="tg-header">
@@ -21,9 +53,7 @@ export function GlobalHeader() {
         <Link href="/" aria-label="Tuterly home" className="tg-header__logo">
           <TuterlyMark height={30} />
         </Link>
-        <a className="tg-pill tg-pill--dark" href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
-          <TikTokIcon size={16} /> Follow {TIKTOK_HANDLE}
-        </a>
+        <SocialLinks variant="icons" />
       </div>
     </header>
   );
@@ -37,6 +67,8 @@ export function GlobalFooter() {
         <nav aria-label="Footer" className="tg-footer__links">
           <a href="https://tuterly.com.au/privacy">Privacy</a>
           <a href="https://tuterly.com.au/terms">Terms</a>
+          <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href="https://tuterly.com.au">tuterly.com.au</a>
         </nav>
       </div>

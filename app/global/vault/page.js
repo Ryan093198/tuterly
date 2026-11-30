@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { GlobalHeader, GlobalFooter, TikTokIcon } from "@/components/global/GlobalChrome";
-import { GLOBAL_URL, TIKTOK_URL, TIKTOK_HANDLE } from "@/lib/global-site";
+import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
+import { GLOBAL_URL } from "@/lib/global-site";
 import "../../../components/brand/brand.css";
 import "../global.css";
 
@@ -51,9 +51,7 @@ export default function Vault() {
                 unlock what&rsquo;s inside.
               </p>
               <div className="tg-actions">
-                <a className="tb-btn tb-btn--primary tg-btn-tiktok" href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
-                  <TikTokIcon size={20} /> Follow {TIKTOK_HANDLE}
-                </a>
+                <SocialLinks />
               </div>
               <p className="tg-note">Want in first? Comment <strong>VAULT</strong> on our latest TikTok.</p>
             </div>

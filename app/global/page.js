@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { QuinnFigure } from "@/components/brand/QuinnArt";
-import { GlobalHeader, GlobalFooter, TikTokIcon } from "@/components/global/GlobalChrome";
-import { GLOBAL_URL, TIKTOK_URL, TIKTOK_HANDLE, GLOBAL_APP_STORE_URL, LESSONS } from "@/lib/global-site";
+import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
+import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, LESSONS } from "@/lib/global-site";
 import "../../components/brand/brand.css";
 import "./global.css";
 
@@ -12,7 +12,7 @@ import "./global.css";
 // pricing is Australian and it's still on TestFlight).
 
 const TITLE = "Tuterly: maths tricks that actually make sense";
-const DESCRIPTION = "Short, fun maths lessons with Quinn. Watch a trick, try it yourself and comment your answer. Follow @tuterly on TikTok.";
+const DESCRIPTION = "Short, fun maths lessons with Quinn. Watch a trick, try it yourself and comment your answer. Follow @tuterly on TikTok and @tuterly.app on Instagram.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -55,10 +55,9 @@ export default function GlobalHome() {
                 Short, fun lessons with Quinn. Watch a trick, try the &ldquo;your turn&rdquo; and comment your answer.
                 Follow along, even just one video a day.
               </p>
-              <div className="tg-actions">
-                <a className="tb-btn tb-btn--primary tg-btn-tiktok" href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">
-                  <TikTokIcon size={20} /> Follow {TIKTOK_HANDLE}
-                </a>
+              <p className="tg-follow">Follow along on</p>
+              <SocialLinks />
+              <div className="tg-actions tg-actions--tight">
                 <AppBadge />
               </div>
             </div>
@@ -108,30 +107,35 @@ export default function GlobalHome() {
           </div>
         </section>
 
-        {/* HOW IT WORKS */}
-        <section className="tb-section tb-section--card" aria-labelledby="how">
-          <div className="tb-wrap">
-            <div className="tb-head tb-head--center">
-              <p className="tb-eyebrow">How it works</p>
-              <h2 id="how" className="tb-h2">Watch. Try. Comment.</h2>
+        {/* THE SOLVER, in the app */}
+        <section className="tb-section tb-section--card" aria-labelledby="solver">
+          <div className="tb-wrap tg-solver">
+            <div>
+              <p className="tb-eyebrow">In the Tuterly app · coming soon</p>
+              <h2 id="solver" className="tb-h2">Stuck on a question? Snap it. Quinn explains.</h2>
+              <p className="tb-lead">
+                Take a photo of a maths question and Quinn walks you through the working, one step at a time, in plain words.
+                There&rsquo;s a free version to try (with some limits).
+              </p>
+              <div className="tg-actions">
+                <AppBadge />
+              </div>
             </div>
-            <ol className="tg-steps">
-              <li className="tg-step">
-                <span className="tg-step__n">1</span>
-                <h3>Watch</h3>
-                <p>A quick lesson with Quinn, shown with pictures, not just numbers.</p>
-              </li>
-              <li className="tg-step">
-                <span className="tg-step__n">2</span>
-                <h3>Try</h3>
-                <p>Every video ends with a &ldquo;your turn&rdquo; and a countdown. Beat the clock!</p>
-              </li>
-              <li className="tg-step">
-                <span className="tg-step__n">3</span>
-                <h3>Comment</h3>
-                <p>Post your answer. The first right answer might just get Quinn&rsquo;s medal 🥇</p>
-              </li>
-            </ol>
+            <div className="tg-chat" aria-label="An example of Quinn explaining a question">
+              <p className="tg-chat__label">Example</p>
+              <div className="tg-chat__snap">
+                <span className="tg-chat__cam" aria-hidden="true">📷</span>
+                <span>Solve <strong>3x + 5 = 20</strong></span>
+              </div>
+              <div className="tg-chat__row">
+                <QuinnFigure mood="happy" size={44} className="tg-chat__quinn" />
+                <p className="tg-chat__bubble">Ooh, a good one! Let&rsquo;s get <strong>x</strong> on its own. First, take 5 from both sides: <strong>3x = 15</strong></p>
+              </div>
+              <div className="tg-chat__row">
+                <QuinnFigure mood="happy" size={44} className="tg-chat__quinn" />
+                <p className="tg-chat__bubble">Now 15 shared into 3 groups is 5, so <strong>x = 5</strong> 🎉 Check it: 3 × 5 + 5 = 20 ✓</p>
+              </div>
+            </div>
           </div>
         </section>
 
