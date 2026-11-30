@@ -11,29 +11,68 @@ import { trackEvent } from "@/lib/analytics";
 // The Golden Vault Key reward sits above the form; once someone is on the list it
 // tucks away and the "You're on the list" panel pops up in its place.
 
-// the early sign-up reward: Quinn wearing the key, which swings and glints
-// (a 3-second silent loop, tuterly-videos/quinn-vault-key-loop)
+// the early sign-up reward, as a legendary item: a shimmering LEGENDARY badge,
+// an "Only before launch" stamp, sparkles round the edge, and the key itself
+// spinning and glinting with Quinn peeking out (a 4-second silent loop,
+// tuterly-videos/quinn-key-spin). "Gone for good" holds because the app only
+// grants the key to waitlist emails (tuterly-study golden-vault-key).
 function Reward() {
   return (
-    <div className="tg-reward">
+    <div className="tg-reward tg-reward--legendary">
+      <span className="tg-reward__stamp" aria-hidden="true">Only before launch</span>
+      {[1, 2, 3, 4].map((i) => <span key={i} className={`tg-reward__spark tg-reward__spark--${i}`} aria-hidden="true" />)}
       <video
         className="tg-reward__img"
-        src="/global/quinn-vault-key.mp4"
-        poster="/global/quinn-vault-key.jpg"
+        src="/global/key-spin.mp4"
+        poster="/global/key-spin.jpg"
         autoPlay
         muted
         loop
         playsInline
-        aria-label="Quinn wearing the Golden Vault Key on a gold chain"
+        aria-label="The Golden Vault Key spinning and glinting, with Quinn peeking out from behind it"
       />
       <div className="tg-reward__text">
-        <p className="tg-reward__tag">🎁 Early sign-up reward</p>
-        <p className="tg-reward__title">The Golden Vault Key 🔑</p>
+        <p className="tg-reward__tag"><span className="tg-legendary">✨ Legendary item</span> Early sign-ups only</p>
+        <p className="tg-reward__title">Claim the Golden Vault Key 🔑</p>
         <p className="tg-reward__body">
-          Sign up now and Quinn gets an exclusive gold key, only for early sign-ups. It unlocks in the app when it
-          launches.
+          Quinn&rsquo;s rarest item ever. Only kids who join before the app comes out can get one. Once the app is out,
+          it&rsquo;s gone for good!
         </p>
       </div>
+    </div>
+  );
+}
+
+// after a sign-up: the key slides into a padlock, turns, and the lock pops open
+// ("Click! 🔓"), then the "You're on the list" panel takes over
+function Unlocking() {
+  return (
+    <div className="tg-unlock" role="status" aria-live="polite">
+      <svg className="tg-unlock__svg" viewBox="0 0 240 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="tg-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#FFF1A8" /><stop offset="0.5" stopColor="#FFD34D" /><stop offset="1" stopColor="#D99A00" />
+          </linearGradient>
+        </defs>
+        <g className="tg-unlock__shackle">
+          <path d="M92 100 V68 a28 28 0 0 1 56 0 V100" fill="none" stroke="#9A6B00" strokeWidth="20" strokeLinecap="round" />
+          <path d="M92 100 V68 a28 28 0 0 1 56 0 V100" fill="none" stroke="#C9CED6" strokeWidth="12" strokeLinecap="round" />
+        </g>
+        <rect x="70" y="92" width="100" height="84" rx="18" fill="url(#tg-gold)" stroke="#9A6B00" strokeWidth="5" />
+        <circle cx="120" cy="128" r="10" fill="#5C4A12" />
+        <rect x="116" y="130" width="8" height="22" rx="3" fill="#5C4A12" />
+        <g className="tg-unlock__key">
+          <rect x="62" y="132" width="60" height="9" rx="3" fill="url(#tg-gold)" stroke="#9A6B00" strokeWidth="3" />
+          <rect x="88" y="139" width="8" height="10" rx="2" fill="url(#tg-gold)" stroke="#9A6B00" strokeWidth="3" />
+          <circle cx="50" cy="136" r="17" fill="url(#tg-gold)" stroke="#9A6B00" strokeWidth="4" />
+          <circle cx="50" cy="136" r="6" fill="#FFF8DA" stroke="#9A6B00" strokeWidth="3" />
+        </g>
+        {[[40, 60], [200, 70], [30, 170], [210, 160], [120, 22]].map(([x, y], i) => (
+          <path key={i} className="tg-unlock__star" style={{ transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 12} Q${x} ${y} ${x + 12} ${y} Q${x} ${y} ${x} ${y + 12} Q${x} ${y} ${x - 12} ${y} Q${x} ${y} ${x} ${y - 12}Z`} fill="#F5B301" />
+        ))}
+      </svg>
+      <p className="tg-unlock__click">Click! 🔓</p>
+      <span className="tg-sr">Unlocking your Golden Vault Key</span>
     </div>
   );
 }
@@ -47,7 +86,7 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
   const [role, setRole] = useState("student");
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
-  const [state, setState] = useState("idle"); // idle | pending | done | already | error
+  const [state, setState] = useState("idle"); // idle | pending | unlocking | done | already | error
   const [error, setError] = useState("");
   const doneRef = useRef(null);
   const isDone = state === "done" || state === "already";
@@ -75,13 +114,21 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || "Something went wrong. Please try again.");
-      setState(data?.already ? "already" : "done");
+      const final = data?.already ? "already" : "done";
+      const calm = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (calm) setState(final);
+      else {
+        setState("unlocking");
+        setTimeout(() => setState(final), 1900);
+      }
       if (!data?.already) trackEvent("generate_lead", { lead_type: "app_launch", source: "tuterly-app" });
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
       setState("error");
     }
   }
+
+  if (state === "unlocking") return <Unlocking />;
 
   if (isDone) {
     return (
@@ -98,7 +145,7 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
           aria-hidden="true"
         />
         <p className="tg-wl__done-title">{state === "done" ? "You're on the list! 🎉" : "You're already on the list 🎉"}</p>
-        <p>Your Golden Vault Key 🔑 is saved. We&rsquo;ll email you once, when the Tuterly app is ready, so you can claim it.</p>
+        <p>Your Golden Vault Key 🔑 is saved for you. It&rsquo;ll be waiting in the app when it comes out, and we&rsquo;ll email you when it&rsquo;s ready.</p>
       </div>
     );
   }
@@ -131,7 +178,7 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
           required
         />
         <button className="tb-btn tb-btn--primary tg-wl__btn" type="submit" disabled={state === "pending"}>
-          {state === "pending" ? "Joining…" : "Join the waitlist"}
+          {state === "pending" ? "Claiming…" : "Claim my key 🔑"}
         </button>
       </div>
       {/* the honeypot: hidden from people, filled in by bots */}
@@ -140,7 +187,7 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
       </div>
       {error && <p className="tg-wl__error" role="alert">{error}</p>}
       <p className="tg-wl__small">
-        One email when the app launches, nothing else. The key goes to the app account that uses this email
+        Claiming your key adds you to the app waitlist: one email when the app launches, nothing else. The key goes to the app account that uses this email
         {role === "parent" ? " (or your child's account linked to it)" : ""}. No spam, unsubscribe any time.{" "}
         <a href="https://tuterly.com.au/privacy">Privacy</a>
       </p>
