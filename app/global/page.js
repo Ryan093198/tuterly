@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
+import GlobalWaitlist from "@/components/global/GlobalWaitlist";
 import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, LESSONS } from "@/lib/global-site";
 import "../../components/brand/brand.css";
 import "./global.css";
@@ -11,8 +12,8 @@ import "./global.css";
 // play along, and a peek at the Hack Vault. No forms, no prices (the app's
 // pricing is Australian and it's still on TestFlight).
 
-const TITLE = "Tuterly: maths tricks that actually make sense";
-const DESCRIPTION = "Short, fun maths lessons with Quinn. Watch a trick, try it yourself and comment your answer. Follow @tuterly on TikTok and @tuterly.app on Instagram.";
+const TITLE = "Tuterly: maths lessons that actually make sense";
+const DESCRIPTION = "Free maths lessons with Quinn. Short, fun lessons on TikTok (@tuterly) and Instagram (@tuterly.app). We'll make maths enjoyable for everyone.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -26,7 +27,7 @@ export const metadata = {
     url: GLOBAL_URL,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: `${GLOBAL_URL}/global/og-tuterly-app.jpg`, width: 1200, height: 630, alt: "Quinn the quokka: maths tricks that actually make sense" }],
+    images: [{ url: `${GLOBAL_URL}/global/og-tuterly-app.jpg`, width: 1200, height: 630, alt: "Quinn the quokka: maths lessons that actually make sense" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${GLOBAL_URL}/global/og-tuterly-app.jpg`] },
 };
@@ -35,7 +36,7 @@ function AppBadge() {
   if (GLOBAL_APP_STORE_URL) {
     return <a className="tb-btn tb-btn--secondary" href={GLOBAL_APP_STORE_URL}>Get the app</a>;
   }
-  return <span className="tg-soon">📱 App coming soon to the App Store</span>;
+  return <a className="tg-soon" href="#waitlist">📱 App coming soon · <strong>join the waitlist ↓</strong></a>;
 }
 
 export default function GlobalHome() {
@@ -47,13 +48,13 @@ export default function GlobalHome() {
         <section className="tg-hero">
           <div className="tb-wrap tg-hero__grid">
             <div>
-              <p className="tb-eyebrow">Free maths lessons on TikTok</p>
+              <p className="tb-eyebrow">Free maths lessons</p>
               <h1 className="tb-h1 tg-hero__title">
-                Maths tricks that <span className="tg-hl">actually make sense.</span>
+                Maths lessons that <span className="tg-hl">actually make sense.</span>
               </h1>
               <p className="tb-lead">
-                Short, fun lessons with Quinn. Watch a trick, try the &ldquo;your turn&rdquo; and comment your answer.
-                Follow along, even just one video a day.
+                Short, fun lessons with Quinn. Follow along on our TikTok or Instagram, and we&rsquo;ll make maths enjoyable
+                for everyone.
               </p>
               <p className="tg-follow">Follow along on</p>
               <SocialLinks />
@@ -114,27 +115,40 @@ export default function GlobalHome() {
               <p className="tb-eyebrow">In the Tuterly app · coming soon</p>
               <h2 id="solver" className="tb-h2">Stuck on a question? Snap it. Quinn explains.</h2>
               <p className="tb-lead">
-                Take a photo of a maths question and Quinn walks you through the working, one step at a time, in plain words.
-                There&rsquo;s a free version to try (with some limits).
+                Take a photo of a maths question and Quinn walks you through the working. Explained in an easy to understand
+                way, along with visual examples, just like our social media videos!
               </p>
               <div className="tg-actions">
                 <AppBadge />
               </div>
             </div>
-            <div className="tg-chat" aria-label="An example of Quinn explaining a question">
-              <p className="tg-chat__label">Example</p>
-              <div className="tg-chat__snap">
-                <span className="tg-chat__cam" aria-hidden="true">📷</span>
-                <span>Solve <strong>3x + 5 = 20</strong></span>
-              </div>
-              <div className="tg-chat__row">
-                <QuinnFigure mood="happy" size={44} className="tg-chat__quinn" />
-                <p className="tg-chat__bubble">Ooh, a good one! Let&rsquo;s get <strong>x</strong> on its own. First, take 5 from both sides: <strong>3x = 15</strong></p>
-              </div>
-              <div className="tg-chat__row">
-                <QuinnFigure mood="happy" size={44} className="tg-chat__quinn" />
-                <p className="tg-chat__bubble">Now 15 shared into 3 groups is 5, so <strong>x = 5</strong> 🎉 Check it: 3 × 5 + 5 = 20 ✓</p>
-              </div>
+            <div className="tg-demo">
+              <video
+                className="tg-demo__video"
+                src="/global/quinn-solver-demo.mp4"
+                poster="/global/quinn-solver-demo.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Demo: snap a photo of 4 × 14, then Quinn explains it step by step, snapping 14 into 10 and 4 like a chocolate bar: 40 + 16 = 56."
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* THE WAITLIST */}
+        <section className="tb-section tg-wl-section" aria-labelledby="waitlist-title">
+          <div className="tb-wrap tb-wrap--narrow">
+            <div className="tg-wl-card" id="waitlist">
+              <QuinnFigure mood="celebrate" size={110} className="tg-wl-card__quinn" />
+              <p className="tb-eyebrow">The Tuterly app</p>
+              <h2 id="waitlist-title" className="tb-h2">Be first to try it 🎉</h2>
+              <p className="tb-lead">
+                The app is on its way. Join the waitlist and we&rsquo;ll email you the moment it&rsquo;s out.
+              </p>
+              <GlobalWaitlist />
             </div>
           </div>
         </section>
@@ -159,17 +173,6 @@ export default function GlobalHome() {
           </div>
         </section>
 
-        {/* FOR PARENTS */}
-        <section className="tb-section tb-section--soft" aria-labelledby="parents">
-          <div className="tb-wrap tb-wrap--narrow">
-            <h2 id="parents" className="tb-h2 tg-parents__title">For parents</h2>
-            <p className="tb-lead">
-              Tuterly is made by Tuterly Pty Ltd in Melbourne, Australia. Our TikTok lessons are free to watch, and this site
-              doesn&rsquo;t ask your child for any details. Our Years 7 to 10 maths app is in testing now.
-              For school maths support in Australia, visit <a href="https://tuterly.com.au">tuterly.com.au</a>.
-            </p>
-          </div>
-        </section>
       </main>
       <GlobalFooter />
     </div>

@@ -58,16 +58,39 @@
 .tg-lesson__working { font-family: var(--font-display); font-weight: 800; color: var(--brand-text); background: var(--brand-soft); border-radius: 10px; padding: 6px 10px; justify-self: start; }
 .tg-lesson__cta { margin-top: 4px; font-family: var(--font-display); font-weight: 900; color: var(--brand-text); }
 
-/* the solver: a little example chat with Quinn */
+/* the solver, with its demo video */
 .tg-solver { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 900px) { .tg-solver { grid-template-columns: 1.1fr 1fr; gap: 48px; } }
-.tg-chat { background: var(--background); border-radius: 26px; padding: 18px; display: grid; gap: 12px; box-shadow: 0 5px 0 var(--edge); border: 2px solid var(--border); }
-.tg-chat__label { font-family: var(--font-display); font-weight: 900; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 0; }
-.tg-chat__snap { justify-self: end; display: flex; align-items: center; gap: 10px; background: var(--brand); color: #fff; border-radius: 18px 18px 4px 18px; padding: 12px 16px; font-weight: 700; }
-.tg-chat__cam { font-size: 22px; }
-.tg-chat__row { display: flex; align-items: flex-end; gap: 8px; }
-.tg-chat__quinn { flex: 0 0 auto; }
-.tg-chat__bubble { margin: 0; background: var(--card); border: 2px solid var(--border); border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-weight: 600; line-height: 1.5; }
+.tg-demo { justify-self: center; width: min(340px, 86vw); }
+.tg-demo__video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 28px; background: #e3f6fa; box-shadow: 0 6px 0 var(--edge); }
+
+/* the waitlist */
+.tg-wl-section { background: linear-gradient(180deg, var(--background), var(--brand-pale)); }
+.tg-wl-card { position: relative; scroll-margin-top: 80px; text-align: center; display: grid; justify-items: center; background: var(--card); border: 3px solid var(--brand); border-radius: 30px; padding: 34px 20px 28px; box-shadow: 0 6px 0 var(--brand-edge); }
+@media (min-width: 700px) { .tg-wl-card { padding: 44px 48px 36px; } }
+.tg-wl-card__quinn { margin-top: -96px; margin-bottom: 6px; }
+.tg-wl-card .tb-lead { margin: 12px auto 22px; }
+.tg-wl { width: 100%; max-width: 560px; display: grid; gap: 14px; }
+.tg-wl__who { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tg-wl__legend { width: 100%; margin-bottom: 8px; font-weight: 800; color: var(--muted); }
+.tg-wl__chip { cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 2px solid var(--border); background: var(--background); font-weight: 800; font-size: 15px; }
+.tg-wl__chip input { position: absolute; opacity: 0; pointer-events: none; }
+.tg-wl__chip.is-on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-foreground); }
+.tg-wl__chip:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
+.tg-wl__row { display: flex; flex-wrap: wrap; gap: 10px; }
+.tg-wl__input { flex: 1 1 220px; min-width: 0; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--background); font-size: 17px; font-weight: 700; color: var(--foreground); }
+.tg-wl__input:focus { outline: none; border-color: var(--brand); }
+.tg-wl__btn { flex: 1 1 auto; }
+.tg-wl__small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.tg-wl__small a { color: var(--brand-text); font-weight: 800; }
+.tg-wl__note { font-weight: 800; color: var(--brand-foreground); background: var(--brand-soft); border-radius: 14px; padding: 14px 16px; }
+.tg-wl__error { color: var(--danger-text); font-weight: 800; }
+.tg-wl__done { display: grid; gap: 6px; background: var(--success-soft); border-radius: 18px; padding: 18px 20px; font-weight: 700; color: var(--success-text); }
+.tg-wl__done-title { font-family: var(--font-display); font-weight: 900; font-size: 22px; }
+.tg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tg-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+a.tg-soon { text-decoration: none; }
+a.tg-soon strong { color: var(--brand-text); }
 
 /* the vault */
 .tg-vault { display: grid; gap: 24px; align-items: center; background: var(--card); border: 2px solid var(--border); border-radius: 28px; padding: 18px; box-shadow: 0 5px 0 var(--edge); }
