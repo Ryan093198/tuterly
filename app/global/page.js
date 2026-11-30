@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
@@ -132,7 +131,7 @@ export default function GlobalHome() {
                 loop
                 playsInline
                 preload="metadata"
-                aria-label="Demo: snap a photo of 4 × 14, then Quinn explains it step by step, snapping 14 into 10 and 4 like a chocolate bar: 40 + 16 = 56."
+                aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental maths trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9."
               />
             </div>
           </div>
@@ -157,7 +156,7 @@ export default function GlobalHome() {
         <section className="tb-section" aria-labelledby="vault">
           <div className="tb-wrap">
             <div className="tg-vault">
-              <Image className="tg-vault__img" src="/global/quinn-vault.jpg" alt="Quinn guarding a locked vault with Coming Soon tape across it" width={720} height={720} sizes="(min-width: 900px) 360px, 92vw" />
+              <video className="tg-vault__img" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full endings, quizzes, Quinn gear, hack notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
               <div>
                 <p className="tb-eyebrow">Coming soon</p>
                 <h2 id="vault" className="tb-h2">The Hack Vault 🔒</h2>
