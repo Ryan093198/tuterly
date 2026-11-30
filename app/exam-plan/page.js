@@ -1,4 +1,4 @@
-import { Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import MarketingNav from "@/components/marketing/MarketingNav";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
 import ExamPlanFlow from "@/components/exam-plan/ExamPlanFlow";
@@ -21,7 +21,8 @@ const DESCRIPTION =
 const URL = `${SITE_URL}/exam-plan`;
 
 // Handwriting for the pen marks and the arrow into the app.
-const hand = Caveat({ subsets: ["latin"], weight: ["700"], variable: "--font-hand", display: "swap" });
+// Caveat (SIL OFL), in the repo like the site fonts (see app/layout.js).
+const hand = localFont({ src: "../fonts/caveat-latin.woff2", weight: "400 700", variable: "--font-hand", display: "swap" });
 
 export const metadata = {
   title: { absolute: TITLE },

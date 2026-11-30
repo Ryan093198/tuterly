@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Script from "next/script";
-import { Inter, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import NavProgress from "../components/NavProgress";
 import MetaPixel from "@/components/analytics/MetaPixel";
@@ -10,17 +10,22 @@ import { STUDY_APP } from "@/lib/study-app";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-const inter = Inter({
+// The fonts are in the repo (app/fonts, the Latin files from Google Fonts,
+// SIL Open Font License) rather than fetched from Google at build time:
+// that download failed on Vercel now and then and took the whole build down
+// with it (30 Nov 2026). Inter and Nunito are variable fonts, one file each.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
 // The Tuterly app's typeface, for the marketing site.
-const nunito = Nunito({
+const nunito = localFont({
+  src: "./fonts/nunito-latin.woff2",
   variable: "--font-nunito",
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
+  weight: "200 1000",
   display: "swap",
 });
 
