@@ -7,18 +7,15 @@ import { trackEvent } from "@/lib/analytics";
 // The app waitlist on tuterly.app. Posts to the same /api/study-waitlist as the
 // Australian site (one row per email), tagged placement "tuterly-app" so these
 // get their own confirmation email (no Australian prices) and can be counted
-// apart. The audience is young, so the form asks who's signing up and only
-// takes an email from a parent or a student who is 13 or older; a younger
-// student is asked to get a parent to sign up instead.
+// apart. It asks only whether a student or a parent is signing up, and an email.
 
 const ROLES = [
+  { id: "student", label: "I'm a student" },
   { id: "parent", label: "I'm a parent" },
-  { id: "student13", label: "I'm a student, 13+" },
-  { id: "under13", label: "I'm under 13" },
 ];
 
 export default function GlobalWaitlist() {
-  const [role, setRole] = useState("parent");
+  const [role, setRole] = useState("student");
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
   const [state, setState] = useState("idle"); // idle | pending | done | already | error
@@ -26,7 +23,7 @@ export default function GlobalWaitlist() {
 
   async function submit(e) {
     e.preventDefault();
-    if (state === "pending" || role === "under13") return;
+    if (state === "pending") return;
     setState("pending");
     setError("");
     try {
@@ -35,7 +32,7 @@ export default function GlobalWaitlist() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
-          role: role === "parent" ? "parent" : "student",
+          role,
           interest: "launch",
           source_page: "/global",
           placement: "tuterly-app",
@@ -84,41 +81,33 @@ export default function GlobalWaitlist() {
         ))}
       </fieldset>
 
-      {role === "under13" ? (
-        <p className="tg-wl__note" role="status">
-          Ask a parent or carer to sign up for you here. Quinn will save you a spot! 🧡
-        </p>
-      ) : (
-        <>
-          <div className="tg-wl__row">
-            <label htmlFor="tg-wl-email" className="tg-sr">Email address</label>
-            <input
-              id="tg-wl-email"
-              className="tg-wl__input"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="Your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            <button className="tb-btn tb-btn--primary tg-wl__btn" type="submit" disabled={state === "pending"}>
-              {state === "pending" ? "Joining…" : "Join the waitlist"}
-            </button>
-          </div>
-          {/* the honeypot: hidden from people, filled in by bots */}
-          <div className="tg-hp" aria-hidden="true">
-            <label>Company website<input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
-          </div>
-          {error && <p className="tg-wl__error" role="alert">{error}</p>}
-          <p className="tg-wl__small">
-            One email when the app launches, nothing else. The key goes to the app account that uses this email
-            {role === "parent" ? " (or your child's account linked to it)" : ""}. No spam, unsubscribe any time.{" "}
-            <a href="https://tuterly.com.au/privacy">Privacy</a>
-          </p>
-        </>
-      )}
+      <div className="tg-wl__row">
+        <label htmlFor="tg-wl-email" className="tg-sr">Email address</label>
+        <input
+          id="tg-wl-email"
+          className="tg-wl__input"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="Your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+        <button className="tb-btn tb-btn--primary tg-wl__btn" type="submit" disabled={state === "pending"}>
+          {state === "pending" ? "Joining…" : "Join the waitlist"}
+        </button>
+      </div>
+      {/* the honeypot: hidden from people, filled in by bots */}
+      <div className="tg-hp" aria-hidden="true">
+        <label>Company website<input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
+      </div>
+      {error && <p className="tg-wl__error" role="alert">{error}</p>}
+      <p className="tg-wl__small">
+        One email when the app launches, nothing else. The key goes to the app account that uses this email
+        {role === "parent" ? " (or your child's account linked to it)" : ""}. No spam, unsubscribe any time.{" "}
+        <a href="https://tuterly.com.au/privacy">Privacy</a>
+      </p>
     </form>
   );
 }
