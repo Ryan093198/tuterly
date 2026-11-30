@@ -14,14 +14,36 @@ import { useEffect, useRef } from "react";
 //   clip played once stays unlocked); clips off screen are paused again
 //   straight away and start when scrolled to;
 // - a tap on a frozen clip itself starts it without following its link.
+// Never fullscreen: some iPhone in-app browsers can't play video inside the
+// page at all, so any play() opens the fullscreen player. On iPhone in-app
+// browsers (no "Safari" in the user agent) we don't try, and if any browser
+// opens a clip fullscreen we close it at once and leave every clip on its poster.
 // Clips also pause while off screen and resume when scrolled back to.
 
 const blocked = new Set(); // clips the browser refused to start
 const onScreen = new WeakMap(); // clip -> currently visible?
 let listening = false;
+let noInline = false; // set once a browser shows it would play fullscreen
+
+const EVENTS = ["click", "keydown"]; // real taps only: a scroll's touchend must not start anything
+
+function stopAll() {
+  noInline = true;
+  blocked.clear();
+  for (const ev of EVENTS) document.removeEventListener(ev, playAll, { capture: true });
+}
+
+// iPhone/iPad in-app browsers (TikTok, Instagram, Facebook): WKWebView without the "Safari" token
+function iosInApp() {
+  const ua = navigator.userAgent || "";
+  return /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua);
+}
 
 function playAll() {
+  if (noInline) return;
   for (const v of blocked) {
+    if (!onScreen.get(v)) continue; // only what's on screen; the rest start on a later tap or by scrolling
+    if (noInline) return;
     const p = v.play();
     if (p && p.then) {
       p.then(() => {
@@ -35,7 +57,7 @@ function playAll() {
 function listen() {
   if (listening) return;
   listening = true;
-  for (const ev of ["touchend", "pointerup", "click", "keydown"]) {
+  for (const ev of EVENTS) {
     document.addEventListener(ev, playAll, { capture: true, passive: true });
   }
 }
@@ -53,7 +75,26 @@ export default function LoopVideo({ className, src, poster, preload = "metadata"
     v.setAttribute("webkit-playsinline", "");
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
+    // If a browser takes a clip fullscreen anyway, close it straight away and stop trying everywhere.
+    const onFull = () => {
+      try { if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); } catch {}
+      if (document.fullscreenElement === v) document.exitFullscreen?.().catch(() => {});
+      v.pause();
+      stopAll();
+    };
+    const onDocFull = () => { if (document.fullscreenElement === v) onFull(); };
+    v.addEventListener("webkitbeginfullscreen", onFull);
+    document.addEventListener("fullscreenchange", onDocFull);
+    if (iosInApp()) {
+      noInline = true;
+      return () => {
+        v.removeEventListener("webkitbeginfullscreen", onFull);
+        document.removeEventListener("fullscreenchange", onDocFull);
+      };
+    }
+
     const tryPlay = () => {
+      if (noInline) return;
       const p = v.play();
       if (p && p.then) {
         p.then(() => blocked.delete(v), (err) => {
@@ -78,12 +119,14 @@ export default function LoopVideo({ className, src, poster, preload = "metadata"
     return () => {
       io.disconnect();
       blocked.delete(v);
+      v.removeEventListener("webkitbeginfullscreen", onFull);
+      document.removeEventListener("fullscreenchange", onDocFull);
     };
   }, []);
 
   function onClick(e) {
     const v = ref.current;
-    if (v && v.paused && blocked.has(v)) {
+    if (v && v.paused && !noInline && blocked.has(v)) {
       e.preventDefault();
       e.stopPropagation();
       playAll();
