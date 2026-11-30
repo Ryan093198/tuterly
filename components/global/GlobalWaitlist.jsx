@@ -56,7 +56,7 @@ export default function GlobalWaitlist() {
     return (
       <div className="tg-wl__done" role="status">
         <p className="tg-wl__done-title">{state === "done" ? "You're on the list! 🎉" : "You're already on the list 🎉"}</p>
-        <p>We&rsquo;ll email you once, when the Tuterly app is ready. Quinn can&rsquo;t wait.</p>
+        <p>Your Golden Vault Key 🔑 is saved. We&rsquo;ll email you once, when the Tuterly app is ready, so you can claim it.</p>
       </div>
     );
   }
@@ -102,7 +102,8 @@ export default function GlobalWaitlist() {
           </div>
           {error && <p className="tg-wl__error" role="alert">{error}</p>}
           <p className="tg-wl__small">
-            One email when the app launches, nothing else. No spam, unsubscribe any time.{" "}
+            One email when the app launches, nothing else. The key goes to the app account that uses this email
+            {role === "parent" ? " (or your child's account linked to it)" : ""}. No spam, unsubscribe any time.{" "}
             <a href="https://tuterly.com.au/privacy">Privacy</a>
           </p>
         </>
