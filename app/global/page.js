@@ -115,7 +115,7 @@ export default function GlobalHome() {
               <h2 id="solver" className="tb-h2">Stuck on a question? Snap it. Quinn explains.</h2>
               <p className="tb-lead">
                 Take a photo of a maths question and Quinn walks you through the working, one step at a time, in plain words.
-                Free to use.
+                There&rsquo;s a free version to try, with a daily limit.
               </p>
               <div className="tg-actions">
                 <AppBadge />
