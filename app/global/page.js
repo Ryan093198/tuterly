@@ -148,17 +148,6 @@ export default function GlobalHome() {
               <p className="tb-lead">
                 The app is on its way. Join the waitlist and we&rsquo;ll email you the moment it&rsquo;s out.
               </p>
-              <div className="tg-reward">
-                <Image className="tg-reward__img" src="/global/quinn-vault-key.jpg" alt="Quinn wearing the Golden Vault Key on a gold chain" width={480} height={480} sizes="128px" />
-                <div className="tg-reward__text">
-                  <p className="tg-reward__tag">🎁 Early sign-up reward</p>
-                  <p className="tg-reward__title">The Golden Vault Key 🔑</p>
-                  <p className="tg-reward__body">
-                    Sign up now and Quinn gets an exclusive gold key, only for early sign-ups. It unlocks in the app when it
-                    launches.
-                  </p>
-                </div>
-              </div>
               <GlobalWaitlist />
             </div>
           </div>
