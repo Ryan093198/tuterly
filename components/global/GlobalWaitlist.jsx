@@ -32,11 +32,11 @@ function Reward() {
         aria-label="The Golden Vault Key spinning and glinting, with Quinn peeking out from behind it"
       />
       <div className="tg-reward__text">
-        <p className="tg-reward__tag"><span className="tg-legendary">✨ Legendary item</span> Early sign-ups only</p>
-        <p className="tg-reward__title">Claim the Golden Vault Key 🔑</p>
+        <p className="tg-reward__tag"><span className="tg-legendary">✨ Legendary item</span></p>
+        <p className="tg-reward__title">The Golden Vault Key 🔑</p>
         <p className="tg-reward__body">
-          Quinn&rsquo;s rarest item ever. Only kids who join before the app comes out can get one. Once the app is out,
-          it&rsquo;s gone for good!
+          Quinn&rsquo;s rarest item ever. Only kids who join before the app comes out get one. After that, it&rsquo;s
+          gone for good!
         </p>
       </div>
     </div>
