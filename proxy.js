@@ -4,6 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 // Domain split:
 //   tuterly.com.au + www.tuterly.com.au    marketing surface
 //   app.tuterly.com.au                     login + dashboards + API
+//   tuterly.app                            the global home (app/global), see GLOBAL_HOSTS
 //
 // The single Next.js project serves both. This middleware looks at the
 // incoming Host header and either rewrites or 308-redirects so each
@@ -150,6 +151,32 @@ function goneResponse() {
 const APP_URL = "https://app.tuterly.com.au";
 const MARKETING_URL = "https://tuterly.com.au";
 
+// tuterly.app: the global home for the TikTok audience (lib/global-site.js).
+// Its two pages live at app/global and app/global/vault and are served at the
+// root of tuterly.app. Their clips and posters (public/global/*) pass through.
+// Anything else on tuterly.app goes to the same path on tuterly.com.au, so the
+// two domains never show the same page twice. www.tuterly.app goes to the bare
+// domain. On the .com.au hosts, /global and /global/vault go to tuterly.app.
+const GLOBAL_HOSTS = new Set(["tuterly.app", "www.tuterly.app"]);
+const GLOBAL_URL = "https://tuterly.app";
+const GLOBAL_PAGES = { "/": "/global", "/vault": "/global/vault" };
+const isStaticFile = (pathname) => /\.[a-z0-9]+$/i.test(pathname);
+const isGlobalPagePath = (cleanPath) => cleanPath === "/global" || (cleanPath.startsWith("/global/") && !isStaticFile(cleanPath));
+
+function globalHostResponse(request, host, pathname, cleanPath, search) {
+  if (host !== "tuterly.app") return NextResponse.redirect(`${GLOBAL_URL}${pathname}${search}`, 308);
+  if (GLOBAL_PAGES[cleanPath]) {
+    const url = request.nextUrl.clone();
+    url.pathname = GLOBAL_PAGES[cleanPath];
+    return NextResponse.rewrite(url);
+  }
+  // /global and /global/vault typed directly: the public address is / and /vault
+  if (isGlobalPagePath(cleanPath)) return NextResponse.redirect(`${GLOBAL_URL}${cleanPath.slice("/global".length) || "/"}${search}`, 308);
+  // clips, posters, icons, robots.txt
+  if (isStaticFile(pathname)) return NextResponse.next();
+  return NextResponse.redirect(`${MARKETING_URL}${pathname}${search}`, 308);
+}
+
 function pathMatchesPrefix(pathname, prefixes) {
   return prefixes.some(
     (p) => pathname === p || pathname.startsWith(p + "/")
@@ -161,8 +188,15 @@ export async function proxy(request) {
   const host = rawHost.split(":")[0]; // strip :3000 in dev
   const { pathname, search } = request.nextUrl;
 
-  // Removed and moved pages, on every host.
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
+
+  // tuterly.app is its own small site; nothing below applies to it.
+  if (GLOBAL_HOSTS.has(host)) return globalHostResponse(request, host, pathname, cleanPath, search);
+  if ((MARKETING_HOSTS.has(host) || host === APP_HOST) && isGlobalPagePath(cleanPath)) {
+    return NextResponse.redirect(`${GLOBAL_URL}${cleanPath.slice("/global".length) || "/"}${search}`, 308);
+  }
+
+  // Removed and moved pages, on every host.
   if (MOVED[cleanPath]) return NextResponse.redirect(new URL(MOVED[cleanPath], request.url), 308);
   if (GONE_EXACT.has(cleanPath)) return goneResponse();
 

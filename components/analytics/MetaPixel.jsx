@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 
@@ -11,13 +11,19 @@ import { usePathname } from "next/navigation";
 // email or other personal details are sent, only the event and its type.
 //
 // Not loaded on the signed-in app, auth, onboarding, private test links or
-// the unsubscribe page.
+// the unsubscribe page. Never loaded on tuterly.app (app/global), whose
+// audience is mostly under 16: the host is only known in the browser (the
+// page there is served at "/"), so the pixel waits for that check.
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-const SKIP = /^\/(dashboard|auth|onboarding|invite|topic-test|unsubscribed)(\/|$)/;
+const SKIP = /^\/(dashboard|auth|onboarding|invite|topic-test|unsubscribed|global)(\/|$)/;
+const SKIP_HOSTS = /(^|\.)tuterly\.app$/;
+const noSubscribe = () => () => {};
 
 export default function MetaPixel() {
   const pathname = usePathname() || "/";
-  const skip = SKIP.test(pathname);
+  // null on the server and during hydration, the real hostname after it
+  const host = useSyncExternalStore(noSubscribe, () => window.location.hostname, () => null);
+  const skip = host === null || SKIP_HOSTS.test(host) || SKIP.test(pathname);
   const first = useRef(true);
 
   // The snippet sends the first PageView; later client-side page changes send their own.

@@ -1,0 +1,84 @@
+/* tuterly.app (app/global/*): the global home for the TikTok audience.
+ * Builds on components/brand/brand.css (tb- classes and the site tokens);
+ * everything here is tg- and scoped under .tg. Phone first: almost every
+ * visitor arrives from TikTok on a phone. */
+
+.tg { background: var(--background); color: var(--foreground); min-height: 100vh; display: flex; flex-direction: column; }
+.tg main { flex: 1; }
+.tg a { color: inherit; }
+
+/* header */
+.tg-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.tg-header__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+.tg-header__logo { display: inline-flex; align-items: center; }
+.tg-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-family: var(--font-display); font-weight: 800; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.tg-pill--dark { background: #0b1a2c; color: #fff !important; }
+
+/* hero */
+.tg-hero { padding-block: 40px 48px; background:
+  radial-gradient(1200px 400px at 85% 0%, var(--brand-soft), transparent 70%),
+  linear-gradient(180deg, var(--brand-pale), var(--background)); }
+.tg-hero__grid { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .tg-hero { padding-block: 72px 80px; } .tg-hero__grid { grid-template-columns: 1.2fr 1fr; gap: 48px; } }
+.tg-hero__title { margin-bottom: 18px; }
+.tg-hl { color: var(--brand); }
+.tg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
+.tg-btn-tiktok { display: inline-flex; align-items: center; gap: 10px; }
+.tg-soon { display: inline-flex; align-items: center; padding: 12px 16px; border-radius: 14px; border: 2px dashed var(--border); color: var(--muted); font-weight: 800; font-size: 15px; background: var(--card); }
+.tg-note { margin-top: 16px; font-weight: 700; color: var(--muted); }
+.tg-hero__art { position: relative; display: grid; place-items: center; min-height: 260px; }
+.tg-hero__quinn { width: min(260px, 62vw); height: auto; position: relative; z-index: 1; }
+.tg-sym { position: absolute; font-family: var(--font-display); font-weight: 900; color: var(--brand); opacity: 0.22; line-height: 1; }
+.tg-sym--1 { top: 4%; left: 14%; font-size: 72px; transform: rotate(-12deg); }
+.tg-sym--2 { top: 10%; right: 12%; font-size: 60px; transform: rotate(10deg); }
+.tg-sym--3 { bottom: 10%; left: 8%; font-size: 56px; transform: rotate(8deg); }
+.tg-sym--4 { bottom: 4%; right: 16%; font-size: 70px; transform: rotate(-6deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .tg-sym { animation: tg-float 6s ease-in-out infinite; }
+  .tg-sym--2 { animation-delay: -1.5s; } .tg-sym--3 { animation-delay: -3s; } .tg-sym--4 { animation-delay: -4.5s; }
+}
+@keyframes tg-float { 50% { translate: 0 -10px; } }
+
+/* lesson cards: a swipeable row on phones, a grid on wider screens */
+.tg-lessons { list-style: none; margin: 0; padding: 0 0 6px; display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+@media (min-width: 900px) { .tg-lessons { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; } }
+.tg-lesson { scroll-snap-align: start; }
+.tg-lesson__link { display: flex; flex-direction: column; height: 100%; position: relative; text-decoration: none; background: var(--card); border: 2px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: 0 4px 0 var(--edge); }
+@media (hover: hover) { .tg-lesson__link:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge); } }
+.tg-lesson__clip { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 28%; background: #2e4a3d; }
+.tg-lesson__tag { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; background: var(--star); color: #0b1a2c; font-family: var(--font-display); font-weight: 900; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.tg-lesson__body { display: grid; gap: 6px; padding: 16px 18px 18px; }
+.tg-lesson__title { font-family: var(--font-display); font-weight: 900; font-size: 21px; line-height: 1.2; }
+.tg-lesson__hook { font-weight: 700; color: var(--muted); line-height: 1.45; }
+.tg-lesson__working { font-family: var(--font-display); font-weight: 800; color: var(--brand-text); background: var(--brand-soft); border-radius: 10px; padding: 6px 10px; justify-self: start; }
+.tg-lesson__cta { margin-top: 4px; font-family: var(--font-display); font-weight: 900; color: var(--brand-text); }
+
+/* how it works */
+.tg-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 760px) { .tg-steps { grid-template-columns: repeat(3, 1fr); } }
+.tg-step { background: var(--background); border-radius: 20px; padding: 22px; text-align: center; }
+.tg-step__n { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--brand); color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 22px; box-shadow: 0 4px 0 var(--brand-edge); }
+.tg-step h3 { margin: 12px 0 6px; font-family: var(--font-display); font-weight: 900; font-size: 22px; }
+.tg-step p { color: var(--muted); font-weight: 600; line-height: 1.5; }
+
+/* the vault */
+.tg-vault { display: grid; gap: 24px; align-items: center; background: var(--card); border: 2px solid var(--border); border-radius: 28px; padding: 18px; box-shadow: 0 5px 0 var(--edge); }
+@media (min-width: 900px) { .tg-vault { grid-template-columns: 360px 1fr; gap: 40px; padding: 28px; } }
+.tg-vault__img { width: 100%; height: auto; border-radius: 20px; display: block; }
+.tg-vault__img--hero { max-width: 460px; justify-self: center; box-shadow: 0 6px 0 var(--edge); }
+.tg-inside { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 760px) { .tg-inside { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .tg-inside { grid-template-columns: repeat(4, 1fr); } }
+.tg-inside__item { background: var(--background); border-radius: 20px; padding: 22px; }
+.tg-inside__icon { font-size: 34px; }
+.tg-inside__item h3 { margin: 10px 0 6px; font-family: var(--font-display); font-weight: 900; font-size: 20px; }
+.tg-inside__item p { color: var(--muted); font-weight: 600; line-height: 1.5; }
+
+/* parents + footer */
+.tg-parents__title { margin-bottom: 14px; }
+.tg .tb-lead a { color: var(--brand-text); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.tg-footer { border-top: 1px solid var(--border); background: var(--card); }
+.tg-footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 22px; color: var(--muted); font-weight: 600; font-size: 14px; }
+.tg-footer__links { display: flex; gap: 18px; }
+.tg-footer__links a { text-decoration: none; font-weight: 800; }
+.tg-footer__links a:hover { color: var(--brand-text); }
