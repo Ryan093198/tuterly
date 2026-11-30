@@ -1,8 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
-import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, LESSONS } from "@/lib/global-site";
+import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, FLOW_STEPS } from "@/lib/global-site";
 import "../../components/brand/brand.css";
 import "./global.css";
 
@@ -75,13 +76,13 @@ export default function GlobalHome() {
         <section className="tb-section" aria-labelledby="lessons">
           <div className="tb-wrap">
             <div className="tb-head">
-              <p className="tb-eyebrow">The lessons</p>
+              <p className="tb-eyebrow">How it works</p>
               <h2 id="lessons" className="tb-h2">Watch a trick. Then try it yourself.</h2>
             </div>
             <ul className="tg-lessons">
-              {LESSONS.map((l) => (
+              {FLOW_STEPS.map((l) => (
                 <li key={l.slug} className="tg-lesson">
-                  <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="tg-lesson__link">
+                  <a href={l.href === "tiktok" ? TIKTOK_URL : l.href} {...(l.href === "tiktok" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="tg-lesson__link">
                     <video
                       className="tg-lesson__clip"
                       src={`/global/${l.slug}.mp4`}
@@ -98,7 +99,7 @@ export default function GlobalHome() {
                       <span className="tg-lesson__title">{l.title}</span>
                       <span className="tg-lesson__hook">{l.hook}</span>
                       <span className="tg-lesson__working">{l.working}</span>
-                      <span className="tg-lesson__cta">Watch on TikTok →</span>
+                      <span className="tg-lesson__cta">{l.cta}</span>
                     </span>
                   </a>
                 </li>
@@ -131,7 +132,7 @@ export default function GlobalHome() {
                 loop
                 playsInline
                 preload="metadata"
-                aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental maths trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9."
+                aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental maths trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
               />
             </div>
           </div>
@@ -147,6 +148,17 @@ export default function GlobalHome() {
               <p className="tb-lead">
                 The app is on its way. Join the waitlist and we&rsquo;ll email you the moment it&rsquo;s out.
               </p>
+              <div className="tg-reward">
+                <Image className="tg-reward__img" src="/global/quinn-vault-key.jpg" alt="Quinn wearing the Golden Vault Key on a gold chain" width={480} height={480} sizes="128px" />
+                <div className="tg-reward__text">
+                  <p className="tg-reward__tag">🎁 Early sign-up reward</p>
+                  <p className="tg-reward__title">The Golden Vault Key 🔑</p>
+                  <p className="tg-reward__body">
+                    Sign up now and Quinn gets an exclusive gold key, only for early sign-ups. It unlocks in the app when it
+                    launches.
+                  </p>
+                </div>
+              </div>
               <GlobalWaitlist />
             </div>
           </div>
