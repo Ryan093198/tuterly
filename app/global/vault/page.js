@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
 import { GLOBAL_URL } from "@/lib/global-site";
 import "../../../components/brand/brand.css";
@@ -55,7 +54,7 @@ export default function Vault() {
               </div>
               <p className="tg-note">Want in first? Comment <strong>VAULT</strong> on our latest TikTok.</p>
             </div>
-            <Image className="tg-vault__img tg-vault__img--hero" src="/global/quinn-vault.jpg" alt="Quinn guarding a locked vault with Coming Soon tape across it" width={720} height={720} priority sizes="(min-width: 900px) 460px, 92vw" />
+            <video className="tg-vault__img tg-vault__img--hero" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full endings, quizzes, Quinn gear, hack notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
           </div>
         </section>
 

@@ -95,7 +95,7 @@ a.tg-soon strong { color: var(--brand-text); }
 /* the vault */
 .tg-vault { display: grid; gap: 24px; align-items: center; background: var(--card); border: 2px solid var(--border); border-radius: 28px; padding: 18px; box-shadow: 0 5px 0 var(--edge); }
 @media (min-width: 900px) { .tg-vault { grid-template-columns: 360px 1fr; gap: 40px; padding: 28px; } }
-.tg-vault__img { width: 100%; height: auto; border-radius: 20px; display: block; }
+.tg-vault__img { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 20px; display: block; background: #0b8bb0; }
 .tg-vault__img--hero { max-width: 460px; justify-self: center; box-shadow: 0 6px 0 var(--edge); }
 .tg-inside { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 760px) { .tg-inside { grid-template-columns: repeat(2, 1fr); } }
