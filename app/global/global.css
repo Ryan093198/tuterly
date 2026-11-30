@@ -118,7 +118,7 @@
 .tg-wl__small a { color: var(--brand-text); font-weight: 800; }
 .tg-wl__error { color: var(--danger-text); font-weight: 800; }
 .tg-wl__done { display: grid; justify-items: center; gap: 6px; background: linear-gradient(135deg, #FFF8DA, #FFE9A8); border: 2px solid #F5B301; box-shadow: 0 4px 0 #D99A00; border-radius: 22px; padding: 18px 20px 22px; font-weight: 700; color: #5C4A12; }
-.tg-wl__done-video { width: min(240px, 70vw); aspect-ratio: 1 / 1; border-radius: 20px; display: block; }
+.tg-wl__done-video { width: min(240px, 70vw); height: auto; aspect-ratio: 1 / 1; border-radius: 20px; display: block; }
 @media (prefers-reduced-motion: no-preference) { .tg-wl__done { animation: tg-pop 0.45s cubic-bezier(.3, 1.5, .5, 1) both; } .tg-wl__done-video { animation: tg-pop 0.5s 0.15s cubic-bezier(.3, 1.6, .5, 1) both; } }
 @keyframes tg-pop { from { transform: scale(0.6); opacity: 0; } }
 .tg-wl__done-title { font-family: var(--font-display); font-weight: 900; font-size: 24px; color: var(--foreground); margin-top: 6px; }

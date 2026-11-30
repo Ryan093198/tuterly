@@ -67,6 +67,7 @@ export default function GlobalHome() {
               <LoopVideo
                 className="tg-hero__flow-video"
                 src="/global/hero-flow.mp4"
+                eager
                 poster="/global/hero-flow.jpg"
                 preload="auto"
                 aria-label="Animation of the Tuterly app on an iPhone: 1, watch a lesson on dividing by 5; 2, try a question and get it right; 3, score 8 out of 8 and win a bow tie for Quinn."
