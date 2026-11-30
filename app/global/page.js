@@ -46,7 +46,7 @@ export default function GlobalHome() {
         {/* HERO */}
         <section className="tg-hero">
           <div className="tb-wrap tg-hero__grid">
-            <div>
+            <div className="tg-hero__copy">
               <p className="tb-eyebrow">The Tuterly app · coming soon</p>
               <h1 className="tb-h1 tg-hero__title">
                 The maths app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
