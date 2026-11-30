@@ -43,7 +43,7 @@ const ROLES = [
   { id: "parent", label: "I'm a parent" },
 ];
 
-export default function GlobalWaitlist() {
+export default function GlobalWaitlist({ sourcePage = "/global" }) {
   const [role, setRole] = useState("student");
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
@@ -70,7 +70,7 @@ export default function GlobalWaitlist() {
           email,
           role,
           interest: "launch",
-          source_page: "/global",
+          source_page: sourcePage,
           placement: "tuterly-app",
           [HONEYPOT_FIELD]: trap,
         }),

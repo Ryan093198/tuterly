@@ -1,12 +1,14 @@
 import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
+import GlobalWaitlist from "@/components/global/GlobalWaitlist";
+import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GLOBAL_URL } from "@/lib/global-site";
 import "../../../components/brand/brand.css";
 import "../global.css";
 
 // tuterly.app/vault (proxy.js rewrites it here). A teaser for the Hack Vault,
 // the part of the app where sharing a Tuterly video in unlocks its full ending,
-// a quiz and Quinn gear. Nothing to fill in: the way to "sign up" is to follow
-// on TikTok and comment VAULT.
+// a quiz and Quinn gear. Early access is the app waitlist (the same form as the
+// home page, with the Golden Vault Key reward), tagged source_page "/vault".
 
 const TITLE = "The Hack Vault | Tuterly";
 const DESCRIPTION = "Coming soon to the Tuterly app: unlock the full endings of our maths tricks, quick quizzes and Quinn gear.";
@@ -52,7 +54,10 @@ export default function Vault() {
               <div className="tg-actions">
                 <SocialLinks />
               </div>
-              <p className="tg-note">Want in first? Comment <strong>VAULT</strong> on our latest TikTok.</p>
+              <p className="tg-note">
+                Want in first? <a href="#early-access">Sign up for early access ↓</a> or comment <strong>VAULT</strong> on our
+                latest TikTok.
+              </p>
             </div>
             <video className="tg-vault__img tg-vault__img--hero" src="/global/quinn-vault.mp4" poster="/global/quinn-vault.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Animation: the Hack Vault opens on golden light and four treasures float out (full endings, quizzes, Quinn gear, hack notes), then Quinn says not yet, the door slams and the Coming Soon tape goes back on." />
           </div>
@@ -73,6 +78,21 @@ export default function Vault() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* EARLY ACCESS: the app waitlist */}
+        <section className="tb-section tg-wl-section" aria-labelledby="early-access-title">
+          <div className="tb-wrap tb-wrap--narrow">
+            <div className="tg-wl-card" id="early-access">
+              <QuinnFigure mood="celebrate" size={110} className="tg-wl-card__quinn" />
+              <p className="tb-eyebrow">Early access</p>
+              <h2 id="early-access-title" className="tb-h2">Be first into the vault 🔓</h2>
+              <p className="tb-lead">
+                Join the waitlist and we&rsquo;ll email you the moment the Tuterly app and the Hack Vault open.
+              </p>
+              <GlobalWaitlist sourcePage="/vault" />
+            </div>
           </div>
         </section>
       </main>
