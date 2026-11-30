@@ -3,7 +3,7 @@ import Link from "next/link";
 import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
-import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, LESSONS } from "@/lib/global-site";
+import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, FLOW_STEPS } from "@/lib/global-site";
 import "../../components/brand/brand.css";
 import "./global.css";
 
@@ -76,13 +76,13 @@ export default function GlobalHome() {
         <section className="tb-section" aria-labelledby="lessons">
           <div className="tb-wrap">
             <div className="tb-head">
-              <p className="tb-eyebrow">The lessons</p>
+              <p className="tb-eyebrow">How it works</p>
               <h2 id="lessons" className="tb-h2">Watch a trick. Then try it yourself.</h2>
             </div>
             <ul className="tg-lessons">
-              {LESSONS.map((l) => (
+              {FLOW_STEPS.map((l) => (
                 <li key={l.slug} className="tg-lesson">
-                  <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer" className="tg-lesson__link">
+                  <a href={l.href === "tiktok" ? TIKTOK_URL : l.href} {...(l.href === "tiktok" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="tg-lesson__link">
                     <video
                       className="tg-lesson__clip"
                       src={`/global/${l.slug}.mp4`}
@@ -99,7 +99,7 @@ export default function GlobalHome() {
                       <span className="tg-lesson__title">{l.title}</span>
                       <span className="tg-lesson__hook">{l.hook}</span>
                       <span className="tg-lesson__working">{l.working}</span>
-                      <span className="tg-lesson__cta">Watch on TikTok →</span>
+                      <span className="tg-lesson__cta">{l.cta}</span>
                     </span>
                   </a>
                 </li>
