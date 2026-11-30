@@ -17,7 +17,7 @@
   radial-gradient(1200px 400px at 85% 0%, var(--brand-soft), transparent 70%),
   linear-gradient(180deg, var(--brand-pale), var(--background)); }
 .tg-hero__grid { display: grid; gap: 28px; align-items: center; }
-@media (min-width: 900px) { .tg-hero { padding-block: 72px 80px; } .tg-hero__grid { grid-template-columns: 1.2fr 1fr; gap: 48px; } }
+@media (min-width: 900px) { .tg-hero { padding-block: 72px 80px; } }
 .tg-hero__title { margin-bottom: 18px; }
 .tg-hl { color: var(--brand); }
 .tg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
@@ -35,6 +35,31 @@
 .tg-hero__quinn { width: min(260px, 62vw); height: auto; position: relative; z-index: 1; }
 .tg-hero__flow { display: grid; place-items: center; }
 .tg-hero__flow-video { display: block; width: 100%; max-width: 460px; aspect-ratio: 4 / 5; height: auto; border-radius: 30px; background: #5AA8F0; box-shadow: 0 8px 0 rgba(11, 26, 44, 0.12), 0 18px 40px rgba(90, 120, 240, 0.25); }
+/* desktop (1100px and up; narrower screens stack the form above the phone):
+   the copy and the showcase share one height. Two equal columns; the
+   showcase fills its column (4:5), and the copy runs from the top of the phone
+   card to its bottom, title at the top, the waitlist card flush with the bottom. */
+@media (min-width: 1100px) {
+  .tg-hero { padding-block: 56px 64px; }
+  .tg-hero__grid { grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: stretch; }
+  .tg-hero__copy { display: flex; flex-direction: column; justify-content: space-between; }
+  .tg-hero__copy .tg-hero__title { font-size: clamp(44px, 2.6vw + 14px, 60px); margin-bottom: 14px; }
+  .tg-hero__copy .tb-lead { margin: 0; }
+  .tg-hero__copy .tg-hero__wl { margin-top: 22px; max-width: none; }
+  .tg-hero__flow { align-content: center; }
+  .tg-hero__flow-video { max-width: none; }
+  .tg-hero__wl { padding: 18px 20px; }
+  .tg-hero__wl .tg-reward { margin-bottom: 14px; padding: 12px; }
+  .tg-hero__wl .tg-reward__img { width: 96px; height: 96px; }
+  .tg-hero__wl .tg-wl { gap: 12px; }
+  /* "Who's signing up?" beside its two chips, and the email and button on one row */
+  .tg-hero__wl .tg-wl__who { align-items: center; flex-wrap: nowrap; }
+  .tg-hero__wl .tg-wl__legend { float: left; width: auto; margin: 0 8px 0 0; padding: 0; }
+  .tg-hero__wl .tg-wl__row { flex-wrap: nowrap; }
+  .tg-hero__wl .tg-wl__input { flex: 1 1 auto; }
+  .tg-hero__wl .tg-wl__btn { flex: 0 0 auto; }
+  .tg-hero__wl .tg-wl__small { font-size: 12px; }
+}
 .tg-sym { position: absolute; font-family: var(--font-display); font-weight: 900; color: var(--brand); opacity: 0.22; line-height: 1; }
 .tg-sym--1 { top: 4%; left: 14%; font-size: 72px; transform: rotate(-12deg); }
 .tg-sym--2 { top: 10%; right: 12%; font-size: 60px; transform: rotate(10deg); }
