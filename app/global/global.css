@@ -111,7 +111,7 @@
 .tg-wl__chip.is-on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-foreground); }
 .tg-wl__chip:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
 .tg-wl__row { display: flex; flex-wrap: wrap; gap: 10px; }
-.tg-wl__input { flex: 1 1 220px; min-width: 0; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--background); font-size: 17px; font-weight: 700; color: var(--foreground); }
+.tg-wl__input { flex: 1 1 220px; min-width: 0; min-height: 64px; padding: 18px 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--background); font-size: 20px; font-weight: 700; color: var(--foreground); }
 .tg-wl__input:focus { outline: none; border-color: var(--brand); }
 .tg-wl__btn { flex: 1 1 auto; }
 .tg-wl__small { font-size: 13px; color: var(--muted); font-weight: 600; }
