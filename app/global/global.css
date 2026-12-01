@@ -52,12 +52,11 @@
   .tg-hero__wl .tg-reward { margin-bottom: 14px; padding: 12px; }
   .tg-hero__wl .tg-reward__img { width: 96px; height: 96px; }
   .tg-hero__wl .tg-wl { gap: 12px; }
-  /* "Who's signing up?" beside its two chips, and the email and button on one row */
+  /* "Who's signing up?" beside its two chips; the email gets the full width, the button sits underneath */
   .tg-hero__wl .tg-wl__who { align-items: center; flex-wrap: nowrap; }
   .tg-hero__wl .tg-wl__legend { float: left; width: auto; margin: 0 8px 0 0; padding: 0; }
-  .tg-hero__wl .tg-wl__row { flex-wrap: nowrap; }
-  .tg-hero__wl .tg-wl__input { flex: 1 1 auto; }
-  .tg-hero__wl .tg-wl__btn { flex: 0 0 auto; }
+  .tg-hero__wl .tg-wl__input { flex: 1 1 100%; }
+  .tg-hero__wl .tg-wl__btn { flex: 1 1 100%; }
   .tg-hero__wl .tg-wl__small { font-size: 12px; }
 }
 .tg-sym { position: absolute; font-family: var(--font-display); font-weight: 900; color: var(--brand); opacity: 0.22; line-height: 1; }
@@ -111,7 +110,7 @@
 .tg-wl__chip.is-on { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-foreground); }
 .tg-wl__chip:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
 .tg-wl__row { display: flex; flex-wrap: wrap; gap: 10px; }
-.tg-wl__input { flex: 1 1 220px; min-width: 0; min-height: 64px; padding: 18px 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--background); font-size: 20px; font-weight: 700; color: var(--foreground); }
+.tg-wl__input { flex: 1 1 100%; min-width: 0; min-height: 64px; padding: 18px 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--background); font-size: 20px; font-weight: 700; color: var(--foreground); }
 .tg-wl__input:focus { outline: none; border-color: var(--brand); }
 .tg-wl__btn { flex: 1 1 auto; }
 .tg-wl__small { font-size: 13px; color: var(--muted); font-weight: 600; }
