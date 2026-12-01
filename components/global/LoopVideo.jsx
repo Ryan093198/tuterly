@@ -1,75 +1,60 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-// A silent looping clip that actually plays inside in-app browsers.
+// A silent looping clip that plays wherever tuterly.app is opened, most of all inside TikTok.
 //
-// TikTok's and Instagram's in-app browsers (and iOS Low Power Mode) refuse to
-// autoplay any video, muted or not, until the visitor has touched the page, so
-// a plain <video autoPlay muted> stays frozen on its poster. Most tuterly.app
-// visitors arrive that way. So:
-// - set muted / playsinline as properties AND attributes, then call play();
-// - if the browser refuses, the first tap or key press anywhere on the page
-//   starts the clips on screen (play() is allowed inside that gesture); the
-//   rest start when scrolled to;
-// - a tap on a frozen clip itself starts it without following its link.
-// Never fullscreen: some iPhone in-app browsers can't play video inside the
-// page at all, so any play() opens the fullscreen player. On iPhone in-app
-// browsers (no "Safari" in the user agent) we don't try, and if any browser
-// opens a clip fullscreen we close it at once and leave every clip on its poster.
+// Real video is the smooth option, so every browser gets the video first:
+// - Normal browsers: set muted / playsinline as properties AND attributes; when a clip comes on screen and the
+//   browser's own autoplay hasn't started it, call play(). If the browser refuses (Low Power Mode and the like),
+//   the first real tap starts the clips on screen, and a tap on a frozen clip starts it without following its link.
+// - In-app browsers (TikTok, Instagram, Facebook): hands off. No play() and no pause() from script, because
+//   pausing a clip before it starts cancels autoplay for good and a play() there can open the fullscreen player.
+//   The browser's own autoplay runs it. If a clip sits on screen and still won't start, that one clip swaps to
+//   an animated WebP of the same footage (public/global/<name>.webp), which always moves.
+// - Never fullscreen: if any browser opens a clip in the fullscreen player, it is closed at once and every clip
+//   on the page swaps to its animated image.
 
-// In-app browsers (TikTok, Instagram, Facebook, on iPhone and Android) get an animated WebP of the same clip
-// instead of the video (public/global/<name>.webp, made from the same master): an image always plays, needs no
-// tap and can never open the fullscreen player. Normal browsers keep the sharper video.
-function inAppBrowser() {
-  const ua = navigator.userAgent || "";
-  return /musical_ly|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV|FB_IAB/i.test(ua) || iosInApp();
-}
-
-const blocked = new Set(); // clips the browser refused to start
+const blocked = new Set(); // clips the browser refused to start (normal browsers)
 const onScreen = new WeakMap(); // clip -> currently visible?
+const swappers = new Set(); // setters that turn a clip into its animated image
 let listening = false;
-let noInline = false; // set once a browser shows it would play fullscreen
-
 const EVENTS = ["click", "keydown"]; // real taps only: a scroll's touchend must not start anything
 
-function stopAll() {
-  noInline = true;
-  blocked.clear();
-  for (const ev of EVENTS) document.removeEventListener(ev, playAll, { capture: true });
-}
-
-// iPhone/iPad in-app browsers (TikTok, Instagram, Facebook): WKWebView without the "Safari" token
-function iosInApp() {
+function inAppBrowser() {
   const ua = navigator.userAgent || "";
-  return /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua);
+  const iosWebView = /iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua);
+  return iosWebView || /musical_ly|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV|FB_IAB/i.test(ua);
 }
 
 function playAll() {
-  if (noInline) return;
   for (const v of blocked) {
-    if (!onScreen.get(v)) continue; // only what's on screen; the rest start on a later tap or by scrolling
-    if (noInline) return;
+    if (!onScreen.get(v)) continue; // only what's on screen; the rest start when scrolled to
     const p = v.play();
-    if (p && p.then) {
-      p.then(() => blocked.delete(v)).catch(() => {});
-    }
+    if (p && p.then) p.then(() => blocked.delete(v)).catch(() => {});
   }
 }
 
 function listen() {
   if (listening) return;
   listening = true;
-  for (const ev of EVENTS) {
-    document.addEventListener(ev, playAll, { capture: true, passive: true });
-  }
+  for (const ev of EVENTS) document.addEventListener(ev, playAll, { capture: true, passive: true });
+}
+
+function swapEverything() {
+  for (const ev of EVENTS) document.removeEventListener(ev, playAll, { capture: true });
+  blocked.clear();
+  for (const s of swappers) s(true);
 }
 
 export default function LoopVideo({ className, src, poster, preload = "metadata", eager = false, ...rest }) {
   const ref = useRef(null);
   const [asImage, setAsImage] = useState(false);
-  // before the first paint after hydration, so the video never gets a chance to start
-  useLayoutEffect(() => { if (inAppBrowser()) setAsImage(true); }, []);
+
+  useEffect(() => {
+    swappers.add(setAsImage);
+    return () => swappers.delete(setAsImage);
+  }, []);
 
   useEffect(() => {
     const v = ref.current;
@@ -81,47 +66,44 @@ export default function LoopVideo({ className, src, poster, preload = "metadata"
     v.setAttribute("webkit-playsinline", "");
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
-    // If a browser takes a clip fullscreen anyway, close it straight away and stop trying everywhere.
     const onFull = () => {
       try { if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); } catch {}
       if (document.fullscreenElement === v) document.exitFullscreen?.().catch(() => {});
-      v.pause();
-      stopAll();
+      swapEverything();
     };
     const onDocFull = () => { if (document.fullscreenElement === v) onFull(); };
     v.addEventListener("webkitbeginfullscreen", onFull);
     document.addEventListener("fullscreenchange", onDocFull);
-    if (iosInApp()) {
-      noInline = true;
-      return () => {
-        v.removeEventListener("webkitbeginfullscreen", onFull);
-        document.removeEventListener("fullscreenchange", onDocFull);
-      };
-    }
 
+    const inApp = inAppBrowser();
+    const started = () => !v.paused || v.currentTime > 0;
     const tryPlay = () => {
-      if (noInline) return;
       const p = v.play();
       if (p && p.then) {
         p.then(() => blocked.delete(v), (err) => {
-          if (err?.name === "NotAllowedError") {
-            blocked.add(v);
-            listen();
-          }
+          if (err?.name === "NotAllowedError") { blocked.add(v); listen(); }
         });
       }
     };
 
-    // Never pause a clip that hasn't started: pausing cancels the browser's own autoplay for good, and
-    // TikTok's browser then refuses to restart it from script. So: when a clip comes on screen, give the
-    // browser's autoplay a moment, and only if it still hasn't started, call play() ourselves.
-    let timer;
+    // In-app: once a clip has been on screen a while, check it is actually moving (its time advancing; a
+    // frozen clip can still claim to be playing). One that has loaded but isn't moving is blocked, so it
+    // becomes its animated image; one still loading gets a few more checks first.
+    let timer, checks = 0, t0 = 0;
+    const check = () => {
+      if (!onScreen.get(v)) return;
+      if (Math.abs(v.currentTime - t0) > 0.05) return; // moving
+      checks += 1;
+      if (v.readyState >= 2 || checks >= 4) setAsImage(true);
+      else timer = setTimeout(check, 1500);
+    };
+
     const io = new IntersectionObserver(([e]) => {
       onScreen.set(v, e.isIntersecting);
       clearTimeout(timer);
-      if (e.isIntersecting && v.paused) {
-        timer = setTimeout(() => { if (v.paused && onScreen.get(v)) tryPlay(); }, 700);
-      }
+      if (!e.isIntersecting) return;
+      if (inApp) { t0 = v.currentTime; timer = setTimeout(check, 1500); }
+      else if (!started()) timer = setTimeout(() => { if (v.paused && onScreen.get(v)) tryPlay(); }, 700);
     }, { threshold: 0.1 });
     io.observe(v);
 
@@ -136,7 +118,7 @@ export default function LoopVideo({ className, src, poster, preload = "metadata"
 
   function onClick(e) {
     const v = ref.current;
-    if (v && v.paused && !noInline && blocked.has(v)) {
+    if (v && v.paused && blocked.has(v)) {
       e.preventDefault();
       e.stopPropagation();
       playAll();
