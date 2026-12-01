@@ -225,3 +225,23 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-sheet__sub { font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-text); }
 .tg-hero--short { padding-bottom: 8px; }
 @media (max-width: 899px) { .tg-sheets__quinn { display: none; } }
+
+/* header tabs */
+.tg-tabs { display: flex; gap: 6px; margin-right: auto; margin-left: 18px; }
+.tg-tab { padding: 8px 14px; border-radius: 999px; font-family: var(--font-display); font-weight: 900; font-size: 15px; text-decoration: none; color: var(--foreground); }
+.tg-tab:hover { background: var(--brand-soft); }
+.tg-tab.is-on { background: var(--brand-soft); color: var(--brand-foreground); }
+@media (max-width: 420px) { .tg-tabs { margin-left: 8px; } .tg-tab { padding: 7px 11px; font-size: 14px; } }
+
+/* the cheat-sheet sign-up box */
+.tg-gate { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); overflow: auto; width: min(460px, calc(100vw - 32px)); border: 3px solid var(--brand); border-radius: 26px; padding: 30px 22px 22px; background: var(--card); color: var(--foreground); box-shadow: 0 6px 0 var(--brand-edge); text-align: center; }
+.tg-gate::backdrop { background: rgba(10, 20, 30, 0.55); }
+.tg-gate form, .tg-gate__done { display: grid; gap: 14px; justify-items: center; }
+.tg-gate__x { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
+.tg-gate__x:hover { background: var(--brand-soft); }
+.tg-gate__title { font-family: var(--font-display); font-weight: 900; font-size: 26px; line-height: 1.15; margin: 0; }
+.tg-gate__lead { margin: 0; color: var(--muted); font-weight: 600; line-height: 1.5; }
+.tg-gate__lead strong { color: var(--foreground); }
+.tg-gate .tg-wl__who { justify-content: center; }
+.tg-gate__input, .tg-gate__btn, .tg-gate__open { width: 100%; }
+.tg-gate .tg-wl__small { margin: 0; }

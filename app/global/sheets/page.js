@@ -2,14 +2,16 @@ import { GlobalHeader, GlobalFooter, SocialLinks } from "@/components/global/Glo
 import { QuinnFigure } from "@/components/brand/QuinnArt";
 import { GLOBAL_URL } from "@/lib/global-site";
 import { SHEET_GROUPS, SHEETS } from "@/lib/global-sheets";
+import SheetGate from "@/components/global/SheetGate";
 import "../../../components/brand/brand.css";
 import "../global.css";
 
 // tuterly.app/sheets (proxy.js rewrites it here). Free one-page cheat sheets, one per topic from our
-// videos, as printable A4 PDFs. Grouped into Maths hacks and Topics, then by subtopic. No sign-up.
+// videos, as printable A4 PDFs. Grouped into Topics and Maths hacks, then by subtopic. Opening one
+// asks for an email once (SheetGate), then every sheet opens straight away on that device.
 
-const TITLE = "Free maths cheat sheets | Tuterly";
-const DESCRIPTION = "Free one-page maths cheat sheets from Quinn's videos: maths hacks like × 11 and ÷ 5, and topics like short division, long division and dividing by fractions. Printable PDFs with practice questions and answers.";
+const TITLE = "Maths Cheat Sheets | Tuterly";
+const DESCRIPTION = "Free one-page maths cheat sheets from Quinn's videos: maths hacks like × 11 and ÷ 5, and topics like short division, long division and dividing by fractions. Printable PDFs with practice questions and answers, free with your email.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -43,16 +45,16 @@ function bySub(group) {
 export default function Sheets() {
   return (
     <div className="tg">
-      <GlobalHeader />
+      <GlobalHeader active="sheets" />
       <main>
         <section className="tg-hero tg-hero--short">
           <div className="tb-wrap tg-sheets__hero">
             <div>
-              <p className="tb-eyebrow">Free · no sign-up</p>
-              <h1 className="tb-h1 tg-hero__title">Maths cheat sheets</h1>
+              <p className="tb-eyebrow">Free cheat sheets</p>
+              <h1 className="tb-h1 tg-hero__title">Cheat Sheets</h1>
               <p className="tb-lead">
                 Every trick and topic from our videos on one page: the steps, a worked example, the common mistake, and six
-                questions to try (answers at the bottom, upside down). Print it or keep it on your phone.
+                questions to try (answers at the bottom, upside down). Free with your email: sign up once and they&rsquo;re all yours.
               </p>
               <nav className="tg-sheets__jump" aria-label="Jump to">
                 {SHEET_GROUPS.map((g) => (
@@ -80,7 +82,7 @@ export default function Sheets() {
                 {bySub(g.id).flatMap(([sub, list]) =>
                   list.map((s, i) => (
                     <li key={s.slug} id={i === 0 ? `${g.id}-${slugify(sub)}` : undefined}>
-                      <a className="tg-sheet" href={`/global/sheets/${s.slug}.pdf`} target="_blank" rel="noopener">
+                      <a className="tg-sheet" href={`/global/sheets/${s.slug}.pdf`} target="_blank" rel="noopener" data-name={s.name}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img className="tg-sheet__thumb" src={`/global/sheets/${s.slug}-thumb.jpg`} alt="" loading="lazy" width="600" height="849" />
                         <span className="tg-sheet__body">
@@ -106,6 +108,7 @@ export default function Sheets() {
           </div>
         </section>
       </main>
+      <SheetGate />
       <GlobalFooter />
     </div>
   );

@@ -3,7 +3,6 @@ import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
 import LoopVideo from "@/components/global/LoopVideo";
 import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, FLOW_STEPS } from "@/lib/global-site";
-import { SHEETS } from "@/lib/global-sheets";
 import "../../components/brand/brand.css";
 import "./global.css";
 
@@ -130,33 +129,6 @@ export default function GlobalHome() {
                 preload="metadata"
                 aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental maths trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
               />
-            </div>
-          </div>
-        </section>
-
-        {/* FREE CHEAT SHEETS: a peek, the full list is on /sheets */}
-        <section className="tb-section" aria-labelledby="sheets">
-          <div className="tb-wrap">
-            <div className="tb-head">
-              <p className="tb-eyebrow">Free · no sign-up</p>
-              <h2 id="sheets" className="tb-h2">One-page cheat sheets</h2>
-              <p className="tb-lead">Every trick from our videos on one printable page, with questions to try. {SHEETS.length} so far.</p>
-            </div>
-            <ul className="tg-sheets">
-              {["times-11", "divide-by-5", "short-division", "percent-flip"].map((slug) => SHEETS.find((s) => s.slug === slug)).map((s) => (
-                <li key={s.slug}>
-                  <a className="tg-sheet" href={`/global/sheets/${s.slug}.pdf`} target="_blank" rel="noopener">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="tg-sheet__thumb" src={`/global/sheets/${s.slug}-thumb.jpg`} alt="" loading="lazy" width="600" height="849" />
-                    <span className="tg-sheet__body">
-                      <span className="tg-sheet__name">{s.name}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <div className="tg-actions">
-              <a className="tb-btn tb-btn--secondary" href="/sheets">See all the cheat sheets →</a>
             </div>
           </div>
         </section>

@@ -45,13 +45,16 @@ export function SocialLinks({ variant = "buttons" }) {
   );
 }
 
-export function GlobalHeader() {
+export function GlobalHeader({ active }) {
   return (
     <header className="tg-header">
       <div className="tb-wrap tg-header__row">
         <a href="/" aria-label="Tuterly home" className="tg-header__logo">
           <TuterlyMark height={30} />
         </a>
+        <nav className="tg-tabs" aria-label="Site">
+          <a href="/sheets" className={`tg-tab${active === "sheets" ? " is-on" : ""}`} aria-current={active === "sheets" ? "page" : undefined}>Cheat Sheets</a>
+        </nav>
         <SocialLinks variant="icons" />
       </div>
     </header>
@@ -64,7 +67,7 @@ export function GlobalFooter() {
       <div className="tb-wrap tg-footer__row">
         <p>© {new Date().getFullYear()} Tuterly Pty Ltd · Melbourne, Australia</p>
         <nav aria-label="Footer" className="tg-footer__links">
-          <a href="/sheets">Cheat sheets</a>
+          <a href="/sheets">Cheat Sheets</a>
           <a href="https://tuterly.com.au/privacy">Privacy</a>
           <a href="https://tuterly.com.au/terms">Terms</a>
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">TikTok</a>
