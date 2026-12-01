@@ -49,9 +49,13 @@ function swapEverything() {
 
 export default function LoopVideo({ className, src, poster, preload = "metadata", eager = false, ...rest }) {
   const ref = useRef(null);
-  const [asImage, setAsImage] = useState(false);
+  // A clip that appears after the page has loaded (a page switch, a panel opening) gets its animated image
+  // straight away in in-app browsers: TikTok opens a video added after a tap in its fullscreen player.
+  // Clips that arrive with the page render as video (matching the server HTML) and are handled below.
+  const [asImage, setAsImage] = useState(() => typeof window !== "undefined" && window.__tgLoaded === true && inAppBrowser());
 
   useEffect(() => {
+    window.__tgLoaded = true;
     swappers.add(setAsImage);
     return () => swappers.delete(setAsImage);
   }, []);

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
 import LoopVideo from "@/components/global/LoopVideo";
@@ -147,7 +146,7 @@ export default function GlobalHome() {
                   Quinn&rsquo;s keeping it locked for now.
                 </p>
                 <div className="tg-actions">
-                  <Link className="tb-btn tb-btn--secondary" href="/vault">Peek inside →</Link>
+                  <a className="tb-btn tb-btn--secondary" href="/vault">Peek inside →</a>
                 </div>
               </div>
             </div>
