@@ -1,4 +1,3 @@
-import Link from "next/link";
 import TuterlyMark from "@/components/brand/TuterlyMark";
 import { TIKTOK_URL, TIKTOK_HANDLE, INSTAGRAM_URL, INSTAGRAM_HANDLE } from "@/lib/global-site";
 
@@ -50,9 +49,9 @@ export function GlobalHeader() {
   return (
     <header className="tg-header">
       <div className="tb-wrap tg-header__row">
-        <Link href="/" aria-label="Tuterly home" className="tg-header__logo">
+        <a href="/" aria-label="Tuterly home" className="tg-header__logo">
           <TuterlyMark height={30} />
-        </Link>
+        </a>
         <SocialLinks variant="icons" />
       </div>
     </header>
