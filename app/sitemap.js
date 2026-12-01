@@ -139,6 +139,7 @@ const STATIC_PAGES = [
   { path: "/maths/probability", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/fractions-to-decimals", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/similar-triangles", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/quadratic-equations", priority: 0.8, changeFrequency: "monthly" },
   { path: "/calculators/standard-deviation", priority: 0.9, changeFrequency: "monthly" },
   { path: "/calculators/quadratic-formula", priority: 0.9, changeFrequency: "monthly" },
   { path: "/parents/kumon-cost-australia", priority: 0.8, changeFrequency: "monthly" },

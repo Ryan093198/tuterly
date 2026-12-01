@@ -1,0 +1,98 @@
+{
+ "examples": [
+  {
+   "title": "Building a grouped frequency table",
+   "question": "Twenty Year 9 students recorded how many minutes they took to get to school:\n\n$12, 25, 8, 31, 17, 22, 5, 14, 19, 27, 11, 36, 23, 16, 9, 28, 20, 13, 18, 24$\n\nOrganise the data into a frequency table using the class intervals 0 to <10, 10 to <20, 20 to <30 and 30 to <40, then describe what the histogram would look like.",
+   "solution": "**Key idea:** The class 10 to <20 means “at least $10$ but less than $20$”. A value on a boundary, like $20$, goes in the class that **starts** with it.\n\n1. Sort the data first so it is easy to count: $5, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 20, 22, 23, 24, 25, 27, 28, 31, 36$.\n2. Count each class:\n\n| Time (min) | Values | Freq. |\n|---|---|---|\n| 0 to <10 | $5, 8, 9$ | $3$ |\n| 10 to <20 | $11, 12, 13, 14, 16, 17, 18, 19$ | $8$ |\n| 20 to <30 | $20, 22, 23, 24, 25, 27, 28$ | $7$ |\n| 30 to <40 | $31, 36$ | $2$ |\n\n3. Check the total: $3 + 8 + 7 + 2 = 20$ ✓\n4. The histogram has time on the horizontal axis and frequency on the vertical axis, with four bars of heights $3, 8, 7$ and $2$ touching each other and no gaps, because time is continuous.\n\n**Answer:** frequencies $3, 8, 7, 2$; the tallest bar is 10 to <20 minutes",
+   "answer": "Frequencies $3, 8, 7, 2$ (total $20$); the modal class is 10 to <20 minutes"
+  },
+  {
+   "title": "Reading information from a histogram",
+   "question": "A farmer weighs $40$ newborn lambs. The heights of the bars on the histogram are:\n\n| Mass (kg) | Frequency |\n|---|---|\n| 3 to <4 | $4$ |\n| 4 to <5 | $9$ |\n| 5 to <6 | $15$ |\n| 6 to <7 | $8$ |\n| 7 to <8 | $4$ |\n\n(a) How many lambs weighed at least $6$ kg? (b) What percentage of the lambs weighed less than $5$ kg? (c) Can you tell from the histogram how many lambs weighed exactly $5.5$ kg?",
+   "solution": "**Key idea:** Each bar's height is the number of values in that class. Add the bars you need, and use the total of $40$ for percentages.\n\n1. (a) “At least $6$ kg” means the 6 to <7 and 7 to <8 bars: $8 + 4 = 12$ lambs.\n2. (b) “Less than $5$ kg” means the 3 to <4 and 4 to <5 bars: $4 + 9 = 13$ lambs.\n$$\\frac{13}{40} \\times 100\\% = 32.5\\%$$\n3. (c) No. A histogram groups the data, so all we know is that $15$ lambs were somewhere from $5$ kg up to (but not including) $6$ kg. The individual masses are lost.\n\n**Answer:** (a) $12$ lambs (b) $32.5\\%$ (c) no, the exact values are not shown",
+   "answer": "(a) $12$ (b) $32.5\\%$ (c) No: grouped data doesn't show individual values"
+  },
+  {
+   "title": "Drawing a frequency polygon",
+   "question": "Thirty students sat a test marked out of $50$.\n\n| Score | Frequency |\n|---|---|\n| 0 to <10 | $2$ |\n| 10 to <20 | $5$ |\n| 20 to <30 | $11$ |\n| 30 to <40 | $8$ |\n| 40 to <50 | $4$ |\n\nList the points you would plot to draw a frequency polygon for this data.",
+   "solution": "**Key idea:** A frequency polygon joins the **midpoints of the tops of the histogram bars**. Each point is (class centre, frequency).\n\n1. Find each class centre by averaging the ends of the interval. For 0 to <10: $\\dfrac{0 + 10}{2} = 5$. The others are $15, 25, 35$ and $45$.\n2. Pair each centre with its frequency: $(5, 2)$, $(15, 5)$, $(25, 11)$, $(35, 8)$, $(45, 4)$.\n3. Close the polygon by joining it to the horizontal axis at the centre of the empty class on each side: $(-5, 0)$ on the left and $(55, 0)$ on the right. (Some teachers stop at the first and last bars instead, so follow your class's convention.)\n4. Join the points with straight lines, in order from left to right.\n\n**Answer:** $(-5, 0)$, $(5, 2)$, $(15, 5)$, $(25, 11)$, $(35, 8)$, $(45, 4)$, $(55, 0)$",
+   "answer": "$(5, 2)$, $(15, 5)$, $(25, 11)$, $(35, 8)$, $(45, 4)$, closed at $(-5, 0)$ and $(55, 0)$"
+  },
+  {
+   "title": "Estimating the mean from grouped data",
+   "question": "Use the test score data from the previous example ($30$ students) to estimate the mean score, correct to $1$ decimal place. Why is the answer only an estimate?",
+   "solution": "**Key idea:** We don't know the actual scores in each class, so assume every score sits at the class centre $x$. Then the mean is $\\dfrac{\\sum f \\times x}{\\sum f}$.\n\n1. Add an $f \\times x$ column:\n\n| Score | Centre $x$ | Frequency $f$ | $f \\times x$ |\n|---|---|---|---|\n| 0 to <10 | $5$ | $2$ | $10$ |\n| 10 to <20 | $15$ | $5$ | $75$ |\n| 20 to <30 | $25$ | $11$ | $275$ |\n| 30 to <40 | $35$ | $8$ | $280$ |\n| 40 to <50 | $45$ | $4$ | $180$ |\n| **Total** | | $30$ | $820$ |\n\n2. Divide by the total frequency (the number of students), not the number of classes:\n$$\\bar{x} \\approx \\frac{820}{30} = 27.33\\ldots \\approx 27.3$$\n3. It is an estimate because the real scores in each class could be anywhere in the interval, not all at the centre.\n\n**Answer:** about $27.3$",
+   "answer": "$\\bar{x} \\approx \\dfrac{820}{30} \\approx 27.3$ (an estimate, because each score is assumed to be at its class centre)"
+  },
+  {
+   "title": "Modal class and the class containing the median",
+   "question": "For the $40$ lambs in the second example, find (a) the modal class and (b) the class that contains the median.",
+   "solution": "**Key idea:** The modal class is the class with the tallest bar. For the median, find the position of the middle value with a running (cumulative) total.\n\n1. (a) The tallest bar is 5 to <6 kg, with a frequency of $15$, so that is the modal class.\n2. (b) There are $40$ values, an even number, so the median sits between the $20$th and $21$st values.\n3. Running totals: $4$ (up to $4$ kg), $4 + 9 = 13$ (up to $5$ kg), $13 + 15 = 28$ (up to $6$ kg).\n4. The $14$th to $28$th values are all in 5 to <6 kg, so the $20$th and $21$st values are there too.\n\n**Answer:** (a) 5 to <6 kg (b) 5 to <6 kg",
+   "answer": "(a) 5 to <6 kg (b) 5 to <6 kg"
+  },
+  {
+   "title": "Describing the shape of a histogram",
+   "question": "Describe the shape of each distribution from the heights of its histogram bars (classes in order from left to right).\n\n(a) Minutes spent on a phone call: $9, 7, 4, 2, 1$\n\n(b) Heights of Year 9 students: $2, 6, 10, 6, 2$\n\n(c) Ages of people at a family barbecue: $3, 8, 2, 7, 4$",
+   "solution": "**Key idea:** Look for where the data bunches up and which way the long tail points. The tail names the skew.\n\n1. (a) The bars are tallest on the left and trail off to the right. Most calls are short, with a few long ones forming a tail to the right. This is **positively skewed** (skewed to the right).\n2. (b) The tallest bar is in the middle and the bars fall away evenly on both sides ($2, 6$ on the left mirror $6, 2$ on the right). This is **symmetric**.\n3. (c) There are two separate peaks ($8$ and $7$) with a dip ($2$) between them. This is **bi-modal**, which makes sense at a barbecue with a group of children and a group of adults.\n\n**Answer:** (a) positively skewed (b) symmetric (c) bi-modal",
+   "answer": "(a) positively skewed (b) symmetric (c) bi-modal"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Leaving gaps between the bars",
+   "wrong": "\"I drew the histogram of commute times with a gap between each bar, like a column graph.\"",
+   "fix": "Histograms show **numerical** data in continuous classes, so the bars touch: one class ends exactly where the next begins. Gaps belong on column (bar) graphs for categories, such as favourite sports."
+  },
+  {
+   "title": "Putting a boundary value in the wrong class",
+   "wrong": "\"The student who took $20$ minutes goes in the 10 to <20 class.\"",
+   "fix": "10 to <20 means **less than** $20$, so $20$ belongs in 20 to <30. Each value goes in exactly one class. Check that your frequencies add up to the number of values."
+  },
+  {
+   "title": "Plotting the polygon at the class boundaries",
+   "wrong": "\"For the frequency polygon I plotted $(10, 2), (20, 5), (30, 11), \\ldots$\"",
+   "fix": "Use the class **centres**: $(5, 2)$, $(15, 5)$, $(25, 11)$, $(35, 8)$, $(45, 4)$. Each point sits in the middle of the top of its bar."
+  },
+  {
+   "title": "Dividing by the number of classes",
+   "wrong": "\"Estimated mean $= \\dfrac{820}{5} = 164$.\"",
+   "fix": "Divide by the **total frequency**, the number of data values: $\\dfrac{820}{30} \\approx 27.3$. A mean of $164$ for a test out of $50$ is impossible, which is a good warning sign."
+  },
+  {
+   "title": "Giving the frequency as the modal class",
+   "wrong": "\"The modal class of the lamb data is $15$.\"",
+   "fix": "$15$ is how many lambs are in the modal class. The modal class itself is the **interval**: 5 to <6 kg."
+  },
+  {
+   "title": "Naming the skew by the peak instead of the tail",
+   "wrong": "\"Most phone calls are short, so the peak is on the left. That makes it negatively skewed.\"",
+   "fix": "Name the skew after the direction of the **tail**. The long tail of the phone call data points right, towards the larger values, so it is positively skewed."
+  }
+ ],
+ "practice": {
+  "question": "The heights of $25$ tomato seedlings (in cm) are shown in this grouped frequency table.\n\n| Height (cm) | Frequency |\n|---|---|\n| 10 to <15 | $3$ |\n| 15 to <20 | $6$ |\n| 20 to <25 | $9$ |\n| 25 to <30 | $5$ |\n| 30 to <35 | $2$ |\n\n(a) Estimate the mean height. (b) Which class contains the median? (c) List the points for a frequency polygon.",
+  "answer": "(a) $21.9$ cm (b) 20 to <25 cm (c) $(12.5, 3)$, $(17.5, 6)$, $(22.5, 9)$, $(27.5, 5)$, $(32.5, 2)$",
+  "solution": "**Key idea:** Use the class centres for both the estimated mean and the frequency polygon.\n\n1. Class centres: $12.5, 17.5, 22.5, 27.5, 32.5$.\n2. (a) $\\sum f \\times x = 3 \\times 12.5 + 6 \\times 17.5 + 9 \\times 22.5 + 5 \\times 27.5 + 2 \\times 32.5 = 37.5 + 105 + 202.5 + 137.5 + 65 = 547.5$\n$$\\bar{x} \\approx \\frac{547.5}{25} = 21.9 \\text{ cm}$$\n3. (b) With $25$ values the median is the $13$th. Running totals: $3, 9, 18$, so the $10$th to $18$th values are in 20 to <25 cm.\n4. (c) Pair each centre with its frequency: $(12.5, 3)$, $(17.5, 6)$, $(22.5, 9)$, $(27.5, 5)$, $(32.5, 2)$, closed at $(7.5, 0)$ and $(37.5, 0)$ if your class joins it to the axis.\n\n**Answer:** (a) about $21.9$ cm (b) 20 to <25 cm (c) as listed"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What are histograms and frequency polygons in Year 9 maths?",
+  "a": "A histogram is a graph of grouped numerical data where each bar covers a class interval, such as 10 to less than 20, and the bars touch because the data is continuous. A frequency polygon joins the points (class centre, frequency) with straight lines. In Year 9, students group raw data into classes, draw and read both graphs, find the modal class and the class containing the median, estimate the mean using class centres, and describe the shape as symmetric, skewed or bi-modal."
+ },
+ "turn": {
+  "question": "A histogram has these bars: 0 to <4: frequency $3$, 4 to <8: frequency $7$, 8 to <12: frequency $6$, 12 to <16: frequency $4$. Estimate the mean.",
+  "kind": "number",
+  "accept": {
+   "value": 8.2,
+   "tol": 0
+  },
+  "answer_display": "$8.2$",
+  "hint": "Use the class centres $2, 6, 10$ and $14$, multiply each by its frequency, then divide by the total frequency.",
+  "solution": "**Key idea:** Estimated mean $= \\dfrac{\\sum f \\times x}{\\sum f}$, with $x$ the class centre.\n\n1. Centres: $2, 6, 10, 14$.\n2. $\\sum f \\times x = 3 \\times 2 + 7 \\times 6 + 6 \\times 10 + 4 \\times 14 = 6 + 42 + 60 + 56 = 164$\n3. $\\sum f = 3 + 7 + 6 + 4 = 20$\n4. $\\bar{x} \\approx \\dfrac{164}{20} = 8.2$\n\n**Answer:** $8.2$"
+ },
+ "turn_checked": {
+  "my_answer": "8.2",
+  "attempts": 1
+ }
+}
