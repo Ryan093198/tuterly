@@ -64,6 +64,7 @@ export function GlobalFooter() {
       <div className="tb-wrap tg-footer__row">
         <p>© {new Date().getFullYear()} Tuterly Pty Ltd · Melbourne, Australia</p>
         <nav aria-label="Footer" className="tg-footer__links">
+          <a href="/sheets">Cheat sheets</a>
           <a href="https://tuterly.com.au/privacy">Privacy</a>
           <a href="https://tuterly.com.au/terms">Terms</a>
           <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">TikTok</a>
