@@ -41,7 +41,7 @@ function AppBadge() {
 export default function GlobalHome() {
   return (
     <div className="tg">
-      <GlobalHeader />
+      <GlobalHeader active="home" />
       <main>
         {/* HERO */}
         <section className="tg-hero">
