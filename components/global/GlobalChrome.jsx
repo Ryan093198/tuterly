@@ -53,7 +53,9 @@ export function GlobalHeader({ active }) {
           <TuterlyMark height={30} />
         </a>
         <nav className="tg-tabs" aria-label="Site">
-          <a href="/sheets" className={`tg-tab${active === "sheets" ? " is-on" : ""}`} aria-current={active === "sheets" ? "page" : undefined}>Cheat Sheets</a>
+          {[["home", "/", "Home"], ["sheets", "/sheets", "Cheat Sheets"]].map(([id, href, label]) => (
+            <a key={id} href={href} className={`tg-tab${active === id ? " is-on" : ""}`} aria-current={active === id ? "page" : undefined}>{label}</a>
+          ))}
         </nav>
         <SocialLinks variant="icons" />
       </div>

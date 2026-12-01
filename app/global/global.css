@@ -231,7 +231,7 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-tab { padding: 8px 14px; border-radius: 999px; font-family: var(--font-display); font-weight: 900; font-size: 15px; text-decoration: none; color: var(--foreground); }
 .tg-tab:hover { background: var(--brand-soft); }
 .tg-tab.is-on { background: var(--brand-soft); color: var(--brand-foreground); }
-@media (max-width: 420px) { .tg-tabs { margin-left: 8px; } .tg-tab { padding: 7px 11px; font-size: 14px; } }
+@media (max-width: 420px) { .tg-tabs { margin-left: 6px; gap: 2px; } .tg-tab { padding: 7px 9px; font-size: 14px; } }
 
 /* the cheat-sheet sign-up box */
 .tg-gate { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); overflow: auto; width: min(460px, calc(100vw - 32px)); border: 3px solid var(--brand); border-radius: 26px; padding: 30px 22px 22px; background: var(--card); color: var(--foreground); box-shadow: 0 6px 0 var(--brand-edge); text-align: center; }
