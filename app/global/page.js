@@ -11,8 +11,8 @@ import "./global.css";
 // hero; then how it works, the solver, and a peek at the Hack Vault. No prices
 // (the app's pricing is Australian and it's still on TestFlight).
 
-const TITLE = "Tuterly: the maths app you'll actually want to open";
-const DESCRIPTION = "Snap a maths question and Quinn walks you through it, then practise until it sticks. Join the waitlist for the Tuterly app and get an exclusive reward for Quinn.";
+const TITLE = "Tuterly: the math app you'll actually want to open";
+const DESCRIPTION = "Snap a math question and Quinn walks you through it, then practise until it sticks. Join the waitlist for the Tuterly app and get an exclusive reward for Quinn.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -26,7 +26,7 @@ export const metadata = {
     url: GLOBAL_URL,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: `${GLOBAL_URL}/global/og-tuterly-app.jpg`, width: 1200, height: 630, alt: "Quinn the quokka: maths lessons that actually make sense" }],
+    images: [{ url: `${GLOBAL_URL}/global/og-tuterly-app.jpg`, width: 1200, height: 630, alt: "Quinn the quokka: math lessons that actually make sense" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${GLOBAL_URL}/global/og-tuterly-app.jpg`] },
 };
@@ -49,10 +49,10 @@ export default function GlobalHome() {
             <div className="tg-hero__copy">
               <p className="tb-eyebrow">The Tuterly app · coming soon</p>
               <h1 className="tb-h1 tg-hero__title">
-                The maths app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
+                The math app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
               </h1>
               <p className="tb-lead">
-                Snap a maths question and Quinn walks you through it, then practise until it sticks. Join the waitlist to be
+                Snap a math question and Quinn walks you through it, then practise until it sticks. Join the waitlist to be
                 first in.
               </p>
               {/* THE WAITLIST: the page's main call to action */}
@@ -114,7 +114,7 @@ export default function GlobalHome() {
               <p className="tb-eyebrow">In the Tuterly app · coming soon</p>
               <h2 id="solver" className="tb-h2">Stuck on a question? Snap it. Quinn explains.</h2>
               <p className="tb-lead">
-                Take a photo of a maths question and Quinn walks you through the working. Explained in an easy to understand
+                Take a photo of a math question and Quinn walks you through the working. Explained in an easy to understand
                 way, along with visual examples, just like our social media videos!
               </p>
               <div className="tg-actions">
@@ -127,7 +127,7 @@ export default function GlobalHome() {
                 src="/global/quinn-solver-demo.mp4"
                 poster="/global/quinn-solver-demo.jpg"
                 preload="metadata"
-                aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental maths trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
+                aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental math trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
               />
             </div>
           </div>
