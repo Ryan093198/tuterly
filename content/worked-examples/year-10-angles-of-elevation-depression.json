@@ -1,0 +1,99 @@
+{
+ "examples": [
+  {
+   "title": "Finding a height from an angle of elevation",
+   "question": "Noah stands on level ground $40$ m from the base of a river red gum. The angle of elevation from the ground where he stands to the top of the tree is $32°$. How tall is the tree, correct to $1$ decimal place?",
+   "solution": "**Key idea:** The angle of elevation is measured **up from the horizontal**. The tree and the ground make a right angle, so the tree, the ground and Noah's line of sight form a right-angled triangle.\n\n1. Sketch it: the horizontal side is $40$ m, the vertical side is the height $h$, and the $32°$ angle sits at Noah's end, between the ground and the line of sight.\n2. Label from the $32°$ angle: $h$ is **opposite**, $40$ m is **adjacent**. Opposite and adjacent means tan.\n$$\\tan 32° = \\frac{h}{40}$$\n3. Multiply both sides by $40$:\n$$h = 40 \\tan 32° = 24.99\\ldots$$\n\n**Answer:** about $25.0$ m",
+   "answer": "$h = 40 \\tan 32° \\approx 25.0$ m"
+  },
+  {
+   "title": "Finding the angle of elevation of the sun",
+   "question": "A $12$ m flagpole on flat ground casts a shadow $18$ m long. Find the angle of elevation of the sun, correct to $1$ decimal place.",
+   "solution": "**Key idea:** When both sides are known and the angle is missing, use the **inverse** trig function.\n\n1. The flagpole ($12$ m) is vertical, the shadow ($18$ m) is horizontal, and the sun's ray runs from the tip of the shadow to the top of the pole. The angle of elevation $\\theta$ is at the tip of the shadow.\n2. From $\\theta$: $12$ m is opposite and $18$ m is adjacent, so\n$$\\tan \\theta = \\frac{12}{18}$$\n3. Use $\\tan^{-1}$ (shift tan) with the calculator in **degrees** mode:\n$$\\theta = \\tan^{-1}\\left(\\frac{12}{18}\\right) = 33.69\\ldots°$$\n4. Sense check: the shadow is longer than the pole, so the sun is lower than $45°$ ✓\n\n**Answer:** about $33.7°$",
+   "answer": "$\\theta = \\tan^{-1}\\left(\\dfrac{12}{18}\\right) \\approx 33.7°$"
+  },
+  {
+   "title": "Angle of depression from a cliff",
+   "question": "From the top of a vertical cliff $75$ m above sea level, a lookout sees a boat at an angle of depression of $18°$. How far is the boat from the base of the cliff, correct to $1$ decimal place?",
+   "solution": "**Key idea:** The angle of depression is measured **down from the horizontal** at the observer's eye, so it sits **outside** the triangle at the top. The horizontal at the top is parallel to the sea, so by **alternate angles** the angle at the boat is also $18°$.\n\n1. Draw a horizontal line from the top of the cliff and mark $18°$ down from it to the line of sight.\n2. Move the angle into the triangle: the angle of elevation from the boat to the lookout is $18°$.\n3. From the boat's angle: the cliff ($75$ m) is opposite and the distance $d$ is adjacent.\n$$\\tan 18° = \\frac{75}{d}$$\n4. The unknown is on the bottom, so swap it with $\\tan 18°$:\n$$d = \\frac{75}{\\tan 18°} = 230.82\\ldots$$\n\n**Answer:** about $230.8$ m",
+   "answer": "$d = \\dfrac{75}{\\tan 18°} \\approx 230.8$ m"
+  },
+  {
+   "title": "When the hypotenuse is given",
+   "question": "Grace flies a kite on a straight, tight string $60$ m long. The angle of elevation of the string is $38°$. How high is the kite above her hand, correct to $1$ decimal place?",
+   "solution": "**Key idea:** Not every elevation question uses tan. The string is the **hypotenuse**, so choose the ratio that links it to the side you want.\n\n1. Right-angled triangle: hypotenuse $60$ m (the string), the height $h$ is opposite the $38°$ angle at Grace's hand.\n2. Opposite and hypotenuse means sin:\n$$\\sin 38° = \\frac{h}{60}$$\n3. Solve:\n$$h = 60 \\sin 38° = 36.93\\ldots$$\n4. Sense check: the height must be less than the $60$ m string ✓\n\n**Answer:** about $36.9$ m above her hand",
+   "answer": "$h = 60 \\sin 38° \\approx 36.9$ m"
+  },
+  {
+   "title": "Allowing for eye height",
+   "question": "Sam's eyes are $1.6$ m above the ground. Standing $25$ m from the base of an office building, he measures the angle of elevation to the top of the building as $54°$. How tall is the building, correct to $1$ decimal place?",
+   "solution": "**Key idea:** The angle is measured from Sam's **eye level**, not from the ground. The triangle only reaches from his eyes up to the top, so add his eye height at the end.\n\n1. Draw a horizontal line from Sam's eyes to the building. That line is $25$ m and is $1.6$ m above the ground.\n2. The part of the building above eye level, $x$, is opposite $54°$, and $25$ m is adjacent:\n$$x = 25 \\tan 54° = 34.40\\ldots \\text{ m}$$\n3. Add the eye height:\n$$\\text{height} = 34.40\\ldots + 1.6 = 36.00\\ldots \\text{ m}$$\n\n**Answer:** about $36.0$ m",
+   "answer": "$25 \\tan 54° + 1.6 \\approx 36.0$ m"
+  },
+  {
+   "title": "Two boats in line with a lighthouse",
+   "question": "A lighthouse stands $60$ m above sea level. From the top, the keeper sees two boats directly in line with the base of the lighthouse. The angles of depression are $25°$ to the nearer boat and $15°$ to the further boat. How far apart are the boats, correct to $2$ decimal places?",
+   "solution": "**Key idea:** Two angles means **two right-angled triangles** sharing the $60$ m side. Find each boat's distance from the base, then subtract. Keep full calculator values until the end.\n\n1. By alternate angles, the angle at the nearer boat is $25°$ and at the further boat is $15°$.\n2. Nearer boat:\n$$d_1 = \\frac{60}{\\tan 25°} = 128.67\\ldots \\text{ m}$$\n3. Further boat (the smaller angle means further away):\n$$d_2 = \\frac{60}{\\tan 15°} = 223.92\\ldots \\text{ m}$$\n4. Distance between the boats:\n$$d_2 - d_1 = 223.923\\ldots - 128.670\\ldots = 95.25\\ldots \\text{ m}$$\n\n**Answer:** about $95.25$ m",
+   "answer": "$\\dfrac{60}{\\tan 15°} - \\dfrac{60}{\\tan 25°} \\approx 95.25$ m"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Measuring the angle from the vertical",
+   "wrong": "\"The angle of elevation is $32°$, so I marked it between the tree and my line of sight.\"",
+   "fix": "Angles of elevation and depression are always measured from the **horizontal**. Mark the $32°$ between the ground and the line of sight. If you measure from the vertical you are really using $90° - 32° = 58°$, and every answer after that is wrong."
+  },
+  {
+   "title": "Putting the angle of depression inside the triangle at the top",
+   "wrong": "\"The angle at the top of the cliff is $18°$, so $d = 75 \\tan 18° \\approx 24.4$ m.\"",
+   "fix": "The $18°$ is between the **horizontal** and the line of sight, outside the triangle. By alternate angles, the angle **at the boat** is $18°$, which gives $d = \\dfrac{75}{\\tan 18°} \\approx 230.8$ m. A boat only $24$ m from a $75$ m cliff would be seen at a steep angle, not a gentle $18°$."
+  },
+  {
+   "title": "Leaving the calculator in radians",
+   "wrong": "\"$h = 40 \\tan 32 = 26.44$ m.\"",
+   "fix": "$26.44$ is what you get in radians mode. Switch to **degrees** (a small D on the screen) and $40 \\tan 32° \\approx 25.0$ m. A quick test: $\\tan 45$ should give exactly $1$."
+  },
+  {
+   "title": "Forgetting the eye height",
+   "wrong": "\"The building is $25 \\tan 54° \\approx 34.4$ m tall.\"",
+   "fix": "$34.4$ m is only the part of the building **above Sam's eyes**. Add the $1.6$ m below eye level: $34.4 + 1.6 = 36.0$ m."
+  },
+  {
+   "title": "Rounding halfway through a two-step problem",
+   "wrong": "\"$\\tan 15° \\approx 0.27$ and $\\tan 25° \\approx 0.47$, so the boats are $\\dfrac{60}{0.27} - \\dfrac{60}{0.47} \\approx 94.56$ m apart.\"",
+   "fix": "Rounding the tan values threw the answer out by almost $0.7$ m. Keep the full values (or store them in the calculator's memory) and round once at the end: $95.25$ m."
+  },
+  {
+   "title": "Picking tan out of habit",
+   "wrong": "\"For the kite, $h = 60 \\tan 38° \\approx 46.9$ m.\"",
+   "fix": "The $60$ m string is the **hypotenuse**, not the adjacent side, so use sin: $h = 60 \\sin 38° \\approx 36.9$ m. Label O, A and H on the diagram before choosing a ratio."
+  }
+ ],
+ "practice": {
+  "question": "From a point $A$ on level ground, the angle of elevation to the top of a communications tower is $30°$. After walking $50$ m straight towards the tower to point $B$, the angle of elevation is $45°$. Find the height of the tower, correct to $1$ decimal place.",
+  "answer": "about $68.3$ m",
+  "solution": "**Key idea:** Neither triangle has two known sides, so write each distance in terms of the height $h$ and use the $50$ m gap between them.\n\n1. Let $x$ be the distance from $B$ to the base of the tower. From $B$: $\\tan 45° = \\dfrac{h}{x}$, and $\\tan 45° = 1$, so $x = h$.\n2. From $A$, the distance to the base is $x + 50 = h + 50$:\n$$\\tan 30° = \\frac{h}{h + 50}$$\n3. Multiply out: $h = (h + 50)\\tan 30°$, so $h - h\\tan 30° = 50 \\tan 30°$ and\n$$h = \\frac{50 \\tan 30°}{1 - \\tan 30°} = 68.30\\ldots \\text{ m}$$\n4. Check: from $B$, $\\tan^{-1}\\left(\\dfrac{68.30}{68.30}\\right) = 45°$ ✓ and from $A$, $\\tan^{-1}\\left(\\dfrac{68.30}{118.30}\\right) \\approx 30.0°$ ✓\n\n**Answer:** about $68.3$ m"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What are angles of elevation and depression in Year 10 maths?",
+  "a": "An angle of elevation is measured up from the horizontal to an object above you, and an angle of depression is measured down from the horizontal to an object below you. In Year 10, students sketch the situation, find the right-angled triangle and use sin, cos or tan to work out a height, a distance or the angle itself, using alternate angles to move an angle of depression into the triangle."
+ },
+ "turn": {
+  "question": "From the top of a building $20$ m tall, the angle of depression to a parked car is $35°$. How far is the car from the base of the building? Give your answer in metres, correct to $1$ decimal place.",
+  "kind": "number",
+  "accept": {
+   "value": 28.6,
+   "tol": 0.05,
+   "unit": "m"
+  },
+  "answer_display": "$28.6$ m",
+  "hint": "By alternate angles, the angle at the car is $35°$. The building is opposite that angle and the distance is adjacent.",
+  "solution": "**Key idea:** Move the angle of depression to the car using alternate angles, then use tan.\n\n1. At the car, the angle of elevation to the top of the building is $35°$.\n2. $\\tan 35° = \\dfrac{20}{d}$\n3. $d = \\dfrac{20}{\\tan 35°} = 28.56\\ldots$\n\n**Answer:** $28.6$ m"
+ },
+ "turn_checked": {
+  "my_answer": "28.6",
+  "attempts": 1
+ }
+}
