@@ -12,7 +12,7 @@ import "../global.css";
 // home page, with the Golden Vault Key reward), tagged source_page "/vault".
 
 const TITLE = "The Hack Vault | Tuterly";
-const DESCRIPTION = "Coming soon to the Tuterly app: the full videos of our best maths clips, unlimited quizzes, special items for Quinn and your notes.";
+const DESCRIPTION = "Coming soon to the Tuterly app: the full videos of our best math clips, unlimited quizzes, special items for Quinn and your notes.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -32,7 +32,7 @@ export const metadata = {
 };
 
 const INSIDE = [
-  ["🎬", "The full videos", "Full access to all of our best maths clips."],
+  ["🎬", "The full videos", "Full access to all of our best math clips."],
   ["⚡", "Quick quizzes", "Unlimited questions on each topic, so you actually learn."],
   ["🎁", "Special items", "In-app items for Quinn, with varying levels of rarity!"],
   ["📒", "Your notes", "Every trick, hack and topic you've unlocked, all saved in one place."],

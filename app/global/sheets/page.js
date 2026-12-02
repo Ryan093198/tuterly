@@ -7,11 +7,11 @@ import "../../../components/brand/brand.css";
 import "../global.css";
 
 // tuterly.app/sheets (proxy.js rewrites it here). Free one-page cheat sheets, one per topic from our
-// videos, as printable A4 PDFs. Grouped into Topics and Maths hacks, then by subtopic. Opening one
+// videos, as printable A4 PDFs. Grouped into Topics and Math hacks, then by subtopic. Opening one
 // asks for an email once (SheetGate), then every sheet opens straight away on that device.
 
-const TITLE = "Maths Cheat Sheets | Tuterly";
-const DESCRIPTION = "Free one-page maths cheat sheets from Quinn's videos: maths hacks like × 11 and ÷ 5, and topics like short division, long division and dividing by fractions. Printable PDFs with practice questions and answers, free with your email.";
+const TITLE = "Math Cheat Sheets | Tuterly";
+const DESCRIPTION = "Free one-page math cheat sheets from Quinn's videos: math hacks like × 11 and ÷ 5, and topics like short division, long division and dividing by fractions. Printable PDFs with practice questions and answers, free with your email.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -25,7 +25,7 @@ export const metadata = {
     url: `${GLOBAL_URL}/sheets`,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: `${GLOBAL_URL}/global/og-tuterly-app.jpg`, width: 1200, height: 630, alt: "Quinn the quokka: maths lessons that actually make sense" }],
+    images: [{ url: `${GLOBAL_URL}/global/og-tuterly-app.jpg`, width: 1200, height: 630, alt: "Quinn the quokka: math lessons that actually make sense" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${GLOBAL_URL}/global/og-tuterly-app.jpg`] },
 };
