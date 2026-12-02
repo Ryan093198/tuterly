@@ -2,14 +2,16 @@ import { NextResponse } from "next/server";
 import { guardPublicForm } from "@/lib/public-form-guard";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { normaliseSocialSignup as normalise } from "@/lib/social-signups";
+import { sendSocialWelcomeEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 
 // POST /api/social-signup
 //   The early-access form on tuterly.app (home and /vault), from
 //   components/global/GlobalWaitlist.jsx. Honeypot + per-IP rate limit, one
-//   row per email in social_signups, and no email sent. A repeat sign-up
-//   returns { ok: true, already: true }.
+//   row per email in social_signups. A repeat sign-up
+//   returns { ok: true, already: true }. A new sign-up gets one welcome email
+//   from Quinn (lib/email.js sendSocialWelcomeEmail); a repeat gets nothing.
 
 export async function POST(request) {
   let body;
@@ -40,6 +42,12 @@ export async function POST(request) {
     if (error.code === "23505") return NextResponse.json({ ok: true, already: true });
     console.error("[social-signup] insert failed", error.message);
     return NextResponse.json({ error: "Sorry, something went wrong. Please try again later." }, { status: 500 });
+  }
+  // The sign-up is saved; a failed welcome email must not turn it into an error.
+  try {
+    await sendSocialWelcomeEmail({ to: row.email, role: row.role });
+  } catch (e) {
+    console.error("[social-signup] welcome email failed", e?.message || e);
   }
   return NextResponse.json({ ok: true });
 }
