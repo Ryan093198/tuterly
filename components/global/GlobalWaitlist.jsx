@@ -7,7 +7,7 @@ import LoopVideo from "./LoopVideo";
 
 // The early-access list on tuterly.app. Posts to /api/social-signup, which keeps
 // these sign-ups in their own table (social_signups), apart from the Australian
-// site's study_waitlist, and sends no email.
+// site's study_waitlist, and sends one welcome email from Quinn.
 // It asks only whether a student or a parent is signing up, and an email.
 // The Golden Vault Key reward sits above the form; once someone is on the list it
 // tucks away and the "You're on the list" panel pops up in its place.
@@ -177,7 +177,7 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
       </div>
       {error && <p className="tg-wl__error" role="alert">{error}</p>}
       <p className="tg-wl__small">
-        Claiming your key adds you to the app waitlist: one email when the app launches, nothing else. The key goes to the app account that uses this email
+        Claiming your key adds you to the app waitlist: a welcome email from Quinn now, then one when the app launches. The key goes to the app account that uses this email
         {role === "parent" ? " (or your child's account linked to it)" : ""}. No spam, unsubscribe any time.{" "}
         <a href="https://tuterly.com.au/privacy">Privacy</a>
       </p>
