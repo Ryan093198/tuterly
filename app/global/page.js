@@ -3,6 +3,8 @@ import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
 import GlobalWaitlist from "@/components/global/GlobalWaitlist";
 import LoopVideo from "@/components/global/LoopVideo";
 import { GLOBAL_URL, TIKTOK_URL, GLOBAL_APP_STORE_URL, FLOW_STEPS } from "@/lib/global-site";
+import { TOPICS } from "@/lib/global-topics";
+import { QuinnFigure } from "@/components/brand/QuinnArt";
 import "../../components/brand/brand.css";
 import "./global.css";
 
@@ -71,6 +73,24 @@ export default function GlobalHome() {
                 preload="auto"
                 aria-label="Animation of the Tuterly app on an iPhone: 1, watch a lesson on dividing by 5; 2, try a question and get it right; 3, score 8 out of 8 and win a bow tie for Quinn."
               />
+            </div>
+          </div>
+        </section>
+
+        {/* STUCK ON A TOPIC? Quinn asks; each chip opens that topic's landing page of cheat sheets */}
+        <section className="tb-section tg-stuck" aria-labelledby="stuck">
+          <div className="tb-wrap tg-stuck__inner">
+            <QuinnFigure mood="thinking" size={150} className="tg-stuck__quinn" />
+            <div>
+              <h2 id="stuck" className="tb-h2">Stuck on a particular topic?</h2>
+              <p className="tb-lead">Tap it and I’ll show you everything I’ve got on it.</p>
+              <nav className="tg-stuck__chips" aria-label="Topics">
+                {TOPICS.map((t, i) => (
+                  <a key={t.slug} className="tg-stuck__chip tg-stuck__chip--pop" style={{ animationDelay: `${0.15 + i * 0.07}s` }} href={`/topics/${t.slug}`}>
+                    <span aria-hidden="true">{t.emoji}</span> {t.name} <span className="tg-stuck__count">{t.sheets.length}</span>
+                  </a>
+                ))}
+              </nav>
             </div>
           </div>
         </section>

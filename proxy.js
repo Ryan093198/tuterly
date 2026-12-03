@@ -152,7 +152,7 @@ const APP_URL = "https://app.tuterly.com.au";
 const MARKETING_URL = "https://tuterly.com.au";
 
 // tuterly.app: the global home for the TikTok audience (lib/global-site.js).
-// Its pages live at app/global, app/global/vault and app/global/sheets and are served at the
+// Its pages live at app/global, app/global/vault, app/global/sheets and app/global/topics/[slug] and are served at the
 // root of tuterly.app. Their clips and posters (public/global/*) pass through.
 // Anything else on tuterly.app goes to the same path on tuterly.com.au, so the
 // two domains never show the same page twice. www.tuterly.app goes to the bare
@@ -168,6 +168,12 @@ function globalHostResponse(request, host, pathname, cleanPath, search) {
   if (GLOBAL_PAGES[cleanPath]) {
     const url = request.nextUrl.clone();
     url.pathname = GLOBAL_PAGES[cleanPath];
+    return NextResponse.rewrite(url);
+  }
+  // the topic landing pages: tuterly.app/topics/<slug> -> app/global/topics/[slug]
+  if (/^\/topics\/[a-z0-9-]+$/.test(cleanPath)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/global${cleanPath}`;
     return NextResponse.rewrite(url);
   }
   // /global and /global/vault typed directly: the public address is / and /vault
