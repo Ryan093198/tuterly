@@ -245,3 +245,26 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-gate .tg-wl__who { justify-content: center; }
 .tg-gate__input, .tg-gate__btn, .tg-gate__open { width: 100%; }
 .tg-gate .tg-wl__small { margin: 0; }
+
+/* "Stuck on a particular topic?": Quinn asks, the topic chips pop in one by one */
+.tg-stuck__inner { display: grid; gap: 20px; align-items: center; }
+@media (min-width: 760px) { .tg-stuck__inner { grid-template-columns: auto 1fr; gap: 32px; } }
+.tg-stuck__quinn { justify-self: center; }
+.tg-stuck__chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.tg-stuck__chip { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: var(--card);
+  border: 2px solid var(--border); box-shadow: 0 4px 0 var(--edge); font-family: var(--font-display); font-weight: 900; font-size: 17px;
+  color: var(--foreground); text-decoration: none; transition: transform .12s ease, border-color .12s ease; }
+.tg-stuck__chip:hover { transform: translateY(-2px); border-color: var(--brand); }
+.tg-stuck__chip:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
+.tg-stuck__count { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+  background: var(--brand-soft); color: var(--brand-foreground); font-size: 13px; }
+.tg-stuck__chip--pop { animation: tg-chip-pop .45s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes tg-chip-pop { from { opacity: 0; transform: translateY(10px) scale(.85); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tg-stuck__chip--pop { animation: none; } }
+@media (max-width: 759px) {
+  .tg-stuck__quinn { width: 110px; height: auto; }
+  .tg-stuck__chips { gap: 8px; }
+  .tg-stuck__chip { padding: 9px 13px; font-size: 15px; gap: 6px; }
+  .tg-stuck__count { min-width: 20px; height: 20px; font-size: 12px; }
+}
+.tg-topic__quote { font-family: var(--font-display); font-weight: 900; font-size: 20px; color: var(--brand-text); margin: 6px 0 10px; }
