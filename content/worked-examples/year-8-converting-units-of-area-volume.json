@@ -1,0 +1,99 @@
+{
+ "examples": [
+  {
+   "title": "Square metres to square centimetres",
+   "question": "A whiteboard has an area of $3.5$ m². Write its area in cm².",
+   "solution": "**Key idea:** $1$ m $= 100$ cm, so a $1$ m by $1$ m square is $100$ cm by $100$ cm. Its area is $100 \\times 100 = 10\\,000$ cm², which means\n$$1 \\text{ m}^2 = 10\\,000 \\text{ cm}^2$$\n\n1. Going from a **bigger** unit (m²) to a **smaller** unit (cm²) gives **more** of them, so multiply.\n2. $$3.5 \\times 10\\,000 = 35\\,000$$\n3. Sense check: a whiteboard is a few square metres, and each square metre holds ten thousand little $1$ cm squares, so a five-digit answer is about right ✓\n\n**Answer:** $35\\,000$ cm²",
+   "answer": "$35\\,000$ cm²"
+  },
+  {
+   "title": "Square millimetres to square centimetres",
+   "question": "A postage stamp has an area of $4800$ mm². What is its area in cm²?",
+   "solution": "**Key idea:** $1$ cm $= 10$ mm, so a $1$ cm square is $10$ mm by $10$ mm:\n$$1 \\text{ cm}^2 = 10 \\times 10 = 100 \\text{ mm}^2$$\n\n1. Going from a **smaller** unit (mm²) to a **bigger** unit (cm²) gives **fewer** of them, so divide.\n2. $$4800 \\div 100 = 48$$\n\n**Answer:** $48$ cm²",
+   "answer": "$48$ cm²"
+  },
+  {
+   "title": "Land area in hectares",
+   "question": "A rectangular paddock on a farm near Bendigo measures $450$ m by $280$ m. Find its area in hectares.",
+   "solution": "**Key idea:** A hectare is a square $100$ m by $100$ m, so\n$$1 \\text{ ha} = 10\\,000 \\text{ m}^2$$\n\n1. Find the area in m² first:\n$$450 \\times 280 = 126\\,000 \\text{ m}^2$$\n2. m² to ha is small unit to big unit, so divide by $10\\,000$:\n$$126\\,000 \\div 10\\,000 = 12.6$$\n\n**Answer:** $12.6$ ha",
+   "answer": "$12.6$ ha"
+  },
+  {
+   "title": "Cubic metres to cubic centimetres and litres",
+   "question": "A garden water tank holds $2.4$ m³. Write this in cm³ and in litres.",
+   "solution": "**Key idea:** A $1$ m cube is $100$ cm along each edge, so\n$$1 \\text{ m}^3 = 100 \\times 100 \\times 100 = 1\\,000\\,000 \\text{ cm}^3$$\nFor capacity, $1$ m³ holds $1000$ L.\n\n1. m³ to cm³: multiply by $1\\,000\\,000$.\n$$2.4 \\times 1\\,000\\,000 = 2\\,400\\,000 \\text{ cm}^3$$\n2. m³ to L: multiply by $1000$.\n$$2.4 \\times 1000 = 2400 \\text{ L}$$\n3. Check the two answers agree: $1000$ cm³ $= 1$ L, and $2\\,400\\,000 \\div 1000 = 2400$ L ✓\n\n**Answer:** $2\\,400\\,000$ cm³, which is $2400$ L",
+   "answer": "$2\\,400\\,000$ cm³ $= 2400$ L"
+  },
+  {
+   "title": "Capacity of a fish tank",
+   "question": "A fish tank is a rectangular prism $60$ cm long, $30$ cm wide and $40$ cm high. How many litres of water does it hold when full?",
+   "solution": "**Key idea:** Every measurement is already in cm, so the volume comes out in cm³, and $1000$ cm³ $= 1$ L.\n\n1. Volume of the prism:\n$$V = 60 \\times 30 \\times 40 = 72\\,000 \\text{ cm}^3$$\n2. cm³ to L: divide by $1000$.\n$$72\\,000 \\div 1000 = 72$$\n\n**Answer:** $72$ L",
+   "answer": "$72$ L"
+  },
+  {
+   "title": "Convert the lengths first, then find the area",
+   "question": "A bedroom floor is $420$ cm by $350$ cm. Carpet costs \\$45 per square metre, laid. How much will it cost to carpet the floor?",
+   "solution": "**Key idea:** The price is per **m²**, so the area has to be in m². The easiest way is to change the **lengths** to metres before multiplying, because length conversions only need $\\div 100$.\n\n1. $420$ cm $= 4.2$ m and $350$ cm $= 3.5$ m.\n2. Area:\n$$4.2 \\times 3.5 = 14.7 \\text{ m}^2$$\n3. Cost:\n$$14.7 \\times 45 = 661.50$$\n4. Check the other way: $420 \\times 350 = 147\\,000$ cm², and $147\\,000 \\div 10\\,000 = 14.7$ m² ✓\n\n**Answer:** \\$661.50",
+   "answer": "\\$661.50"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Using the length factor for area",
+   "wrong": "\"$1$ m $= 100$ cm, so $3.5$ m² $= 350$ cm².\"",
+   "fix": "Area has two dimensions, so the factor is used twice: $1$ m² $= 100 \\times 100 = 10\\,000$ cm². That gives $3.5$ m² $= 35\\,000$ cm². Drawing a $1$ m square split into $1$ cm squares makes it obvious there are far more than $100$ of them."
+  },
+  {
+   "title": "Using the area factor for volume",
+   "wrong": "\"$1$ m³ $= 10\\,000$ cm³, so $2.4$ m³ $= 24\\,000$ cm³.\"",
+   "fix": "Volume has three dimensions, so the factor is cubed: $1$ m³ $= 100^3 = 1\\,000\\,000$ cm³, and $2.4$ m³ $= 2\\,400\\,000$ cm³."
+  },
+  {
+   "title": "Multiplying when you should divide",
+   "wrong": "\"$4800$ mm² $= 4800 \\times 100 = 480\\,000$ cm².\"",
+   "fix": "Centimetres are bigger than millimetres, so you need **fewer** of them: divide. $4800 \\div 100 = 48$ cm². Ask yourself whether the number should get bigger or smaller before you reach for the calculator."
+  },
+  {
+   "title": "Treating a hectare as 1000 m²",
+   "wrong": "\"$126\\,000$ m² $\\div 1000 = 126$ ha.\"",
+   "fix": "A hectare is $100$ m by $100$ m, which is $10\\,000$ m², not $1000$. So $126\\,000$ m² $= 12.6$ ha. A typical Australian suburban house block is well under $1$ ha, which is a handy sense check."
+  },
+  {
+   "title": "Mixing up m³ to litres",
+   "wrong": "\"$1$ m³ $= 1\\,000\\,000$ cm³, so $2.4$ m³ $= 2\\,400\\,000$ L.\"",
+   "fix": "$1\\,000\\,000$ is the number of **cm³** in a cubic metre. Each litre is $1000$ cm³, so $1$ m³ $= 1000$ L, and $2.4$ m³ $= 2400$ L."
+  },
+  {
+   "title": "Multiplying lengths in different units",
+   "wrong": "\"The floor is $4.2$ m by $350$ cm, so its area is $4.2 \\times 350 = 1470$.\"",
+   "fix": "That number has no sensible unit. Put both lengths in the same unit first: $4.2$ m by $3.5$ m gives $14.7$ m²."
+  }
+ ],
+ "practice": {
+  "question": "A backyard pool is a rectangular prism $8$ m long and $4$ m wide, filled to a depth of $1.4$ m. It is filled with a hose that delivers $25$ L per minute. (a) How many kilolitres of water does the pool hold? (b) How many hours does it take to fill?",
+  "answer": "(a) $44.8$ kL (b) about $29.9$ hours ($1792$ minutes)",
+  "solution": "**Key idea:** Find the volume in m³, convert to litres with $1$ m³ $= 1000$ L $= 1$ kL, then divide by the rate.\n\n1. Volume:\n$$V = 8 \\times 4 \\times 1.4 = 44.8 \\text{ m}^3$$\n2. (a) $1$ m³ $= 1$ kL, so the pool holds $44.8$ kL, which is $44\\,800$ L.\n3. (b) Time in minutes:\n$$44\\,800 \\div 25 = 1792 \\text{ minutes}$$\n4. Minutes to hours:\n$$1792 \\div 60 = 29.86\\ldots \\approx 29.9 \\text{ hours}$$\n\n**Answer:** (a) $44.8$ kL (b) about $29.9$ hours"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you convert units of area and volume in Year 8 maths?",
+  "a": "For area, square the length conversion: 1 cm² = 100 mm², 1 m² = 10 000 cm² and 1 ha = 10 000 m². For volume, cube it: 1 cm³ = 1000 mm³ and 1 m³ = 1 000 000 cm³. Volume links to capacity through 1 cm³ = 1 mL, 1000 cm³ = 1 L and 1 m³ = 1000 L. Multiply when changing to a smaller unit and divide when changing to a bigger one."
+ },
+ "turn": {
+  "question": "A tile has an area of $0.08$ m². What is its area in cm²?",
+  "kind": "number",
+  "accept": {
+   "value": 800,
+   "tol": 0,
+   "unit": "cm²"
+  },
+  "answer_display": "$800$ cm²",
+  "hint": "$1$ m² is $100$ cm by $100$ cm. How many cm² is that?",
+  "solution": "**Key idea:** $1$ m² $= 100 \\times 100 = 10\\,000$ cm². Going to a smaller unit, so multiply.\n\n1. $0.08 \\times 10\\,000 = 800$\n\n**Answer:** $800$ cm²"
+ },
+ "turn_checked": {
+  "my_answer": "800",
+  "attempts": 1
+ }
+}
