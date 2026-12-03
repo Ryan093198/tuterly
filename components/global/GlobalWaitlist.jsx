@@ -154,7 +154,6 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
           </label>
         ))}
       </fieldset>
-      <p className="tg-wl__age">Under 13? Ask a parent to sign up for you.</p>
 
       <div className="tg-wl__row">
         <label htmlFor={emailId} className="tg-sr">Email address</label>
