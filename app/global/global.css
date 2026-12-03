@@ -19,7 +19,7 @@
 .tg-hero__grid { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 900px) { .tg-hero { padding-block: 72px 80px; } }
 .tg-hero__title { margin-bottom: 18px; }
-.tg-hl { color: var(--brand); }
+.tg-hl { color: var(--brand-dark); }
 .tg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; }
 .tg-follow { margin-top: 24px; font-weight: 800; color: var(--muted); }
 .tg-socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
@@ -113,6 +113,17 @@
 .tg-wl__input { flex: 1 1 100%; min-width: 0; min-height: 64px; padding: 18px 20px; border-radius: 16px; border: 2px solid var(--border); background: var(--background); font-size: 20px; font-weight: 700; color: var(--foreground); }
 .tg-wl__input:focus { outline: none; border-color: var(--brand); }
 .tg-wl__btn { flex: 1 1 auto; }
+.tg-wl__age { margin: -2px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.tg-hero__wl .tg-wl__age { text-align: left; }
+.tg-proof { margin: 10px 0 0; font-weight: 700; color: var(--muted); font-size: 15px; }
+.tg-proof a { color: var(--brand-text); font-weight: 900; text-underline-offset: 3px; }
+.tg-stuck__all { margin: 16px 0 0; font-weight: 800; }
+/* phones: the email box and button come before the reward card, so the button is on the first screen */
+@media (max-width: 599px) {
+  .tg-hero__wl { display: flex; flex-direction: column; }
+  .tg-hero__wl .tg-wl { order: 1; }
+  .tg-hero__wl .tg-reward { order: 2; margin: 18px 0 4px; }
+}
 .tg-wl__small { font-size: 13px; color: var(--muted); font-weight: 600; }
 .tg-wl__small a { color: var(--brand-text); font-weight: 800; }
 .tg-wl__error { color: var(--danger-text); font-weight: 800; }
@@ -162,11 +173,11 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-reward--legendary .tg-reward__img { background: #FFF8DA; box-shadow: 0 0 0 3px #fff, 0 4px 12px rgba(154, 107, 0, 0.3); }
 .tg-reward--legendary .tg-reward__tag { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0.02em; font-size: 12px; color: #9A6B00; }
 .tg-reward--legendary .tg-reward__title { color: #3D2A00; }
-.tg-legendary { position: relative; overflow: hidden; display: inline-flex; padding: 4px 10px; border-radius: 999px; background: linear-gradient(90deg, #6D3CE0, #A060F7); color: #FFE27A; font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 2px 0 #4A23A8; }
+.tg-legendary { position: relative; overflow: hidden; display: inline-flex; padding: 4px 10px; border-radius: 999px; background: linear-gradient(90deg, #5A2AC4, #7436E0); color: #FFE27A; font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; box-shadow: 0 2px 0 #4A23A8; }
 .tg-legendary::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); transform: skewX(-20deg); }
-.tg-reward__stamp { position: absolute; z-index: 2; top: -13px; left: -10px; transform: rotate(-7deg); padding: 5px 10px; border-radius: 8px; background: #E5484D; color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border: 2px dashed rgba(255, 255, 255, 0.75); box-shadow: 0 2px 0 #A8282C; white-space: nowrap; }
+.tg-reward__stamp { position: absolute; z-index: 2; top: -13px; left: -10px; transform: rotate(-7deg); padding: 5px 10px; border-radius: 8px; background: #C62F35; color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; border: 2px dashed rgba(255, 255, 255, 0.75); box-shadow: 0 2px 0 #A8282C; white-space: nowrap; }
 .tg-reward__spark { position: absolute; z-index: 2; width: 16px; height: 16px; background: #fff; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); filter: drop-shadow(0 0 3px rgba(245, 179, 1, 0.9)); opacity: 0.9; }
-.tg-reward__spark--1 { top: -7px; left: 18%; }
+.tg-reward__spark--1 { top: -7px; left: 58%; }
 .tg-reward__spark--2 { bottom: -8px; left: 42%; width: 12px; height: 12px; }
 .tg-reward__spark--3 { top: 38%; right: -8px; width: 13px; height: 13px; }
 .tg-reward__spark--4 { bottom: 14%; left: -8px; width: 11px; height: 11px; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { HONEYPOT_FIELD } from "@/lib/public-form-guard";
 import { trackEvent } from "@/lib/analytics";
 import LoopVideo from "./LoopVideo";
@@ -87,6 +87,7 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
   const [state, setState] = useState("idle"); // idle | pending | unlocking | done | already | error
   const [error, setError] = useState("");
   const doneRef = useRef(null);
+  const emailId = useId(); // the page can hold two of these forms (hero and the closing ask)
   const isDone = state === "done" || state === "already";
 
   // bring the confirmation into view when it replaces the form
@@ -148,16 +149,17 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
         <legend className="tg-wl__legend">Who&rsquo;s signing up?</legend>
         {ROLES.map((r) => (
           <label key={r.id} className={`tg-wl__chip ${role === r.id ? "is-on" : ""}`}>
-            <input type="radio" name="who" value={r.id} checked={role === r.id} onChange={() => setRole(r.id)} />
+            <input type="radio" name={`who-${emailId}`} value={r.id} checked={role === r.id} onChange={() => setRole(r.id)} />
             {r.label}
           </label>
         ))}
       </fieldset>
+      <p className="tg-wl__age">Under 13? Ask a parent to sign up for you.</p>
 
       <div className="tg-wl__row">
-        <label htmlFor="tg-wl-email" className="tg-sr">Email address</label>
+        <label htmlFor={emailId} className="tg-sr">Email address</label>
         <input
-          id="tg-wl-email"
+          id={emailId}
           className="tg-wl__input"
           type="email"
           inputMode="email"

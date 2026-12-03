@@ -14,7 +14,7 @@ import "./global.css";
 // (the app's pricing is Australian and it's still on TestFlight).
 
 const TITLE = "Tuterly: the math app you'll actually want to open";
-const DESCRIPTION = "Snap a math question and Quinn walks you through it, then practise until it sticks. Join the waitlist for the Tuterly app and get an exclusive reward for Quinn.";
+const DESCRIPTION = "Snap a math question and Quinn walks you through it, then practice until it sticks. Join the waitlist for the Tuterly app and get an exclusive reward for Quinn.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -37,7 +37,7 @@ function AppBadge() {
   if (GLOBAL_APP_STORE_URL) {
     return <a className="tb-btn tb-btn--secondary" href={GLOBAL_APP_STORE_URL}>Get the app</a>;
   }
-  return <a className="tg-soon" href="#waitlist">📱 App coming soon · <strong>join the waitlist ↓</strong></a>;
+  return <a className="tg-soon" href="#join">📱 App coming soon · <strong>join the waitlist ↓</strong></a>;
 }
 
 export default function GlobalHome() {
@@ -54,8 +54,11 @@ export default function GlobalHome() {
                 The math app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
               </h1>
               <p className="tb-lead">
-                Snap a math question and Quinn walks you through it, then practise until it sticks. Join the waitlist to be
+                Snap a math question and Quinn walks you through it, then practice until it sticks. Join the waitlist to be
                 first in.
+              </p>
+              <p className="tg-proof">
+                <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">10,000+ followers</a> already learn math with Quinn on TikTok
               </p>
               {/* THE WAITLIST: the page's main call to action */}
               <div className="tg-hero__wl" id="waitlist">
@@ -77,20 +80,21 @@ export default function GlobalHome() {
           </div>
         </section>
 
-        {/* STUCK ON A TOPIC? Quinn asks; each chip opens that topic's landing page of cheat sheets */}
+        {/* FREE CHEAT SHEETS BY TOPIC: Quinn asks; each chip opens that topic's landing page of cheat sheets */}
         <section className="tb-section tg-stuck" aria-labelledby="stuck">
           <div className="tb-wrap tg-stuck__inner">
             <QuinnFigure mood="thinking" size={150} className="tg-stuck__quinn" />
             <div>
-              <h2 id="stuck" className="tb-h2">Stuck on a particular topic?</h2>
-              <p className="tb-lead">Tap it and I’ll show you everything I’ve got on it.</p>
+              <h2 id="stuck" className="tb-h2">Free cheat sheets, by topic</h2>
+              <p className="tb-lead">Stuck on a particular topic? Tap it and I’ll show you everything I’ve got on it.</p>
               <nav className="tg-stuck__chips" aria-label="Topics">
                 {TOPICS.map((t, i) => (
                   <a key={t.slug} className="tg-stuck__chip tg-stuck__chip--pop" style={{ animationDelay: `${0.15 + i * 0.07}s` }} href={`/topics/${t.slug}`}>
-                    <span aria-hidden="true">{t.emoji}</span> {t.name} <span className="tg-stuck__count">{t.sheets.length}</span>
+                    <span aria-hidden="true">{t.emoji}</span> {t.name} <span className="tg-stuck__count">{t.sheets.length} {t.sheets.length === 1 ? "sheet" : "sheets"}</span>
                   </a>
                 ))}
               </nav>
+              <p className="tg-stuck__all"><a className="tb-link" href="/sheets">See all cheat sheets →</a></p>
             </div>
           </div>
         </section>
@@ -134,8 +138,8 @@ export default function GlobalHome() {
               <p className="tb-eyebrow">In the Tuterly app · coming soon</p>
               <h2 id="solver" className="tb-h2">Stuck on a question? Snap it. Quinn explains.</h2>
               <p className="tb-lead">
-                Take a photo of a math question and Quinn walks you through the working. Explained in an easy to understand
-                way, along with visual examples, just like our social media videos!
+                Take a photo of a math question and Quinn walks you through the working, with pictures, just like in her
+                videos.
               </p>
               <div className="tg-actions">
                 <AppBadge />
@@ -173,6 +177,17 @@ export default function GlobalHome() {
           </div>
         </section>
 
+        {/* THE CLOSING ASK: a second waitlist at the end, so nobody scrolls back to the top to join */}
+        <section className="tb-section tg-wl-section" aria-labelledby="join-title">
+          <div className="tb-wrap">
+            <div className="tg-wl-card" id="join">
+              <QuinnFigure mood="happy" size={130} className="tg-wl-card__quinn" />
+              <h2 id="join-title" className="tb-h2">Be first in when the app launches</h2>
+              <p className="tb-lead">Join the waitlist and claim your Golden Vault Key 🔑</p>
+              <GlobalWaitlist sourcePage="/global#join" />
+            </div>
+          </div>
+        </section>
       </main>
       <GlobalFooter />
     </div>
