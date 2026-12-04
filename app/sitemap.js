@@ -126,6 +126,7 @@ const STATIC_PAGES = [
   { path: "/maths/distance-between-two-points", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/midpoint-formula", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/scientific-notation", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/significant-figures", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/surface-area-of-a-cylinder", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/prime-factorisation", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/hcf-and-lcm", priority: 0.8, changeFrequency: "monthly" },

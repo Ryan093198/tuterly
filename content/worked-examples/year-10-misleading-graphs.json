@@ -1,0 +1,94 @@
+{
+ "examples": [
+  {
+   "title": "A vertical axis that doesn't start at zero",
+   "question": "A column graph compares customer satisfaction scores out of $100$ for two phone companies: Company A scored $82$ and Company B scored $88$. The vertical axis starts at $80$. (a) How many times taller is Company B's column drawn than Company A's? (b) By what percentage is B's score actually higher than A's?",
+   "solution": "**Key idea:** When the axis starts at $80$, each column only shows the part of the score **above** $80$. The drawn heights compare those leftovers, not the real scores.\n\n1. Drawn heights above the axis start:\n$$\\text{A: } 82 - 80 = 2 \\qquad \\text{B: } 88 - 80 = 8$$\n2. (a) Ratio of drawn heights:\n$$8 \\div 2 = 4$$\nB's column looks $4$ times as tall.\n3. (b) Real percentage difference, compared with A:\n$$\\frac{88 - 82}{82} \\times 100\\% = \\frac{6}{82} \\times 100\\% \\approx 7.3\\%$$\n4. So a $7.3\\%$ difference has been drawn to look like a $300\\%$ difference.\n\n**Answer:** (a) $4$ times as tall (b) about $7.3\\%$ higher",
+   "answer": "(a) $4$ times (b) about $7.3\\%$"
+  },
+  {
+   "title": "Pictures that grow in two directions",
+   "question": "A council newsletter shows that a town's recycling rose from $1.5$ tonnes a week to $3$ tonnes a week. It uses a picture of a recycling bin for each year, and the second bin is drawn twice as tall **and** twice as wide as the first. (a) By what factor did recycling actually increase? (b) How many times bigger does the second bin look?",
+   "solution": "**Key idea:** People judge a picture by its **area**. If both the height and the width are multiplied by $k$, the area is multiplied by $k^2$.\n\n1. (a) Actual increase:\n$$3 \\div 1.5 = 2$$\nRecycling doubled.\n2. (b) The picture's height and width were each multiplied by $2$, so its area is multiplied by\n$$2 \\times 2 = 4$$\n3. The bin looks $4$ times as big even though the amount only doubled. A fair picture graph would use **two** identical bins for the second year, or scale only the height in a column graph.\n\n**Answer:** (a) $2$ times (b) it looks $4$ times as big",
+   "answer": "(a) $\\times 2$ (b) looks $\\times 4$"
+  },
+  {
+   "title": "An uneven time scale",
+   "question": "A line graph of members of a sports club plots these points with equal gaps between them along the horizontal axis:\n\n| Year | Members |\n|---|---|\n| 2000 | 30 |\n| 2010 | 60 |\n| 2015 | 75 |\n| 2020 | 90 |\n| 2021 | 93 |\n| 2022 | 96 |\n\nThe club says, \"Our growth has nearly stopped.\" Find the average yearly increase for each interval and decide whether the claim is fair.",
+   "solution": "**Key idea:** Equal gaps on the axis should mean equal amounts of time. Here they don't, so the slope of the line is misleading. Compare the **rate per year** instead.\n\n1. 2000 to 2010: $\\dfrac{60 - 30}{10} = 3$ members per year\n2. 2010 to 2015: $\\dfrac{75 - 60}{5} = 3$ members per year\n3. 2015 to 2020: $\\dfrac{90 - 75}{5} = 3$ members per year\n4. 2020 to 2021: $\\dfrac{93 - 90}{1} = 3$ members per year\n5. 2021 to 2022: $\\dfrac{96 - 93}{1} = 3$ members per year\n6. The growth is a steady $3$ members every year. Because the last two gaps are only one year but drawn the same width as the ten-year gap, the line looks like it flattens out.\n\n**Answer:** Not fair. The club has grown by $3$ members a year the whole time; the uneven time scale makes it look like growth has slowed.",
+   "answer": "Not fair: a steady $3$ members per year"
+  },
+  {
+   "title": "A big percentage from small numbers",
+   "question": "A headline says, \"Shark sightings at local beach up $200\\%$!\" The report underneath says there was $1$ sighting last summer and $3$ this summer. (a) Check the percentage. (b) Explain why the headline could mislead readers.",
+   "solution": "**Key idea:** Percentage change $= \\dfrac{\\text{new} - \\text{old}}{\\text{old}} \\times 100\\%$. When the starting number is tiny, a small change gives a huge percentage.\n\n1. (a)\n$$\\frac{3 - 1}{1} \\times 100\\% = 200\\%$$\nThe percentage is correct.\n2. (b) The actual increase is only $3 - 1 = 2$ sightings. With counts this small, chance alone could explain the change from one summer to the next.\n3. A fair report would give the actual numbers ($1$ to $3$) alongside the percentage.\n\n**Answer:** (a) $200\\%$ is correct (b) it is an increase of only $2$ sightings, which the percentage hides",
+   "answer": "(a) $200\\%$ (b) only $2$ more sightings"
+  },
+  {
+   "title": "Choosing the \"average\" that suits the story",
+   "question": "A real estate flyer says, \"Homes in Banksia Street sell for an average of over \\$1.1 million!\" The last six sales in the street were (in thousands of dollars): $650$, $700$, $720$, $750$, $780$ and $3200$. Find the mean and the median, and say which better describes a typical sale.",
+   "solution": "**Key idea:** The mean is pulled towards an outlier; the median is not.\n\n1. Mean:\n$$\\frac{650 + 700 + 720 + 750 + 780 + 3200}{6} = \\frac{6800}{6} \\approx 1133.3$$\nThat's about \\$1.13 million, so the flyer's claim uses the mean.\n2. Median: the values are already in order, and there are $6$ of them, so average the 3rd and 4th:\n$$\\frac{720 + 750}{2} = 735$$\nThat's \\$735 000.\n3. Five of the six homes sold for under \\$800 000. One \\$3.2 million sale drags the mean up, so the median describes a typical sale far better.\n\n**Answer:** Mean $\\approx$ \\$1.13 million, median $=$ \\$735 000. The median is the better summary; the flyer's \"average\" is technically true but misleading.",
+   "answer": "Mean $\\approx$ \\$1 133 333, median \\$735 000"
+  },
+  {
+   "title": "Checking a pie chart and a survey claim",
+   "question": "An online article about a school canteen shows a pie chart of \"favourite lunch\": pasta $45\\%$, wraps $38\\%$, sushi $27\\%$. It also quotes a survey: \"$80\\%$ of students want a longer lunch break\", from $10$ students asked while waiting in the canteen queue. Identify two problems.",
+   "solution": "**Key idea:** The parts of a pie chart must add to $100\\%$, and a survey claim is only as good as its sample.\n\n1. Add the pie chart percentages:\n$$45 + 38 + 27 = 110\\%$$\nThat's more than $100\\%$, so either students could choose more than one option (then a pie chart is the wrong graph) or the numbers are wrong.\n2. The survey: $80\\%$ of $10$ students is\n$$0.8 \\times 10 = 8 \\text{ students}$$\nA sample of $10$ is very small for a whole school.\n3. The sample is also **biased**: students in the canteen queue are the ones most affected by a short lunch break, so they are likely to answer differently from the rest of the school.\n\n**Answer:** The pie chart adds to $110\\%$, and the $80\\%$ claim is only $8$ students from a small, biased sample.",
+   "answer": "Pie adds to $110\\%$; the $80\\%$ is $8$ of $10$ students, a biased sample"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Comparing the drawn heights instead of the values",
+   "wrong": "\"Company B's column is $4$ times taller, so B's score is $4$ times A's.\"",
+   "fix": "Read the actual values off the axis ($88$ and $82$) and compare those. Always check where the vertical axis starts before trusting how tall the columns look."
+  },
+  {
+   "title": "Assuming a picture that doubles in size shows double",
+   "wrong": "\"The second bin is twice as tall and twice as wide, so it shows twice as much.\"",
+   "fix": "Doubling both dimensions multiplies the area by $2^2 = 4$, so the picture looks four times as big. Only the height (or the number of icons) should change."
+  },
+  {
+   "title": "Ignoring the gaps between dates",
+   "wrong": "\"The line is flatter at the end, so the growth slowed down.\"",
+   "fix": "Check that equal spaces on the time axis stand for equal amounts of time. If they don't, work out the change per year for each interval before describing the trend."
+  },
+  {
+   "title": "Accepting a percentage without the counts",
+   "wrong": "\"Sightings rose by $200\\%$, so sharks are a much bigger problem.\"",
+   "fix": "Ask what the original numbers were. A change from $1$ to $3$ is $200\\%$ but only $2$ more. Report both the percentage and the actual numbers."
+  },
+  {
+   "title": "Treating any \"average\" as the typical value",
+   "wrong": "\"The average price is \\$1.13 million, so most homes sell for about that.\"",
+   "fix": "Check whether it's the mean or the median and look for outliers. With one very large value, the median (\\$735 000 here) is the fairer measure of a typical value."
+  }
+ ],
+ "practice": {
+  "question": "A column graph shows a café's coffee sales: $240$ cups on Monday and $300$ cups on Friday. The vertical axis starts at $200$. (a) How many times taller is Friday's column drawn than Monday's? (b) What is the actual percentage increase from Monday to Friday?",
+  "answer": "(a) $2.5$ times (b) $25\\%$",
+  "solution": "**Key idea:** Drawn heights start from $200$, but the real values start from $0$.\n\n1. Drawn heights: Monday $240 - 200 = 40$, Friday $300 - 200 = 100$.\n2. (a) $$100 \\div 40 = 2.5$$\n3. (b) $$\\frac{300 - 240}{240} \\times 100\\% = \\frac{60}{240} \\times 100\\% = 25\\%$$\n4. The graph makes a $25\\%$ increase look like a $150\\%$ one.\n\n**Answer:** (a) $2.5$ times (b) $25\\%$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you spot a misleading graph in Year 10 maths?",
+  "a": "Check four things: whether the vertical axis starts at zero, whether equal spaces on each axis stand for equal amounts, whether pictures have been scaled in two directions, and whether percentages come with the actual numbers. Then check the claim itself: the sample size, who was asked, and whether the mean or median was used."
+ },
+ "turn": {
+  "question": "A column graph has a vertical axis starting at $400$. One column shows $450$ and another shows $500$. How many times taller is the second column drawn than the first?",
+  "kind": "number",
+  "accept": {
+   "value": 2,
+   "tol": 0,
+   "unit": ""
+  },
+  "answer_display": "$2$ times",
+  "hint": "Measure each column from $400$, not from $0$.",
+  "solution": "**Key idea:** The drawn height is the value minus the axis start.\n\n1. Drawn heights: $450 - 400 = 50$ and $500 - 400 = 100$.\n2. $$100 \\div 50 = 2$$\n3. The real values only differ by $\\dfrac{50}{450} \\approx 11\\%$.\n\n**Answer:** $2$ times as tall"
+ },
+ "turn_checked": {
+  "my_answer": "2",
+  "attempts": 1
+ }
+}
