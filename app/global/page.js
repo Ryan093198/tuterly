@@ -10,7 +10,8 @@ import "./global.css";
 
 // tuterly.app/ (proxy.js rewrites the root of tuterly.app here). The global
 // home for the TikTok audience. Its job is the app waitlist, which sits in the
-// hero; then how it works, the solver, and a peek at the Hack Vault. No prices
+// hero; then snapping a question (the app's key feature), the free cheat
+// sheets, the lessons, and a peek at the Hack Vault. No prices
 // (the app's pricing is Australian and it's still on TestFlight).
 
 const TITLE = "Tuterly: the math app you'll actually want to open";
@@ -33,11 +34,21 @@ export const metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${GLOBAL_URL}/global/og-tuterly-app.jpg`] },
 };
 
+// How snapping works, in the order it happens in the app (tuterly-study SPEC.md:
+// photo, camera roll or typed; handwriting read; worked solution; a similar
+// question with Another one / Harder one; every snap kept in the bank).
+const SNAP_STEPS = [
+  { title: "Snap it", body: "Take a photo of the question from your homework, a worksheet or your textbook. Messy handwriting is fine, and you can type it in instead." },
+  { title: "Quinn walks you through it", body: "Every step of the working, with pictures, just like in her videos. Not just the answer, so you see why it works." },
+  { title: "Try one yourself", body: "Then you get a fresh question like it. Got it right? Take another one, or a harder one, and earn XP." },
+  { title: "It’s saved for later", body: "Every question you snap stays in your question bank, ready to practice again before a test." },
+];
+
 function AppBadge() {
   if (GLOBAL_APP_STORE_URL) {
     return <a className="tb-btn tb-btn--secondary" href={GLOBAL_APP_STORE_URL}>Get the app</a>;
   }
-  return <a className="tg-soon" href="#join">📱 App coming soon · <strong>join the waitlist ↓</strong></a>;
+  return <a className="tg-soon" href="#waitlist">📱 App coming soon · <strong>join the waitlist ↑</strong></a>;
 }
 
 export default function GlobalHome() {
@@ -75,6 +86,44 @@ export default function GlobalHome() {
                 poster="/global/hero-flow.jpg"
                 preload="auto"
                 aria-label="Animation of the Tuterly app on an iPhone: 1, watch a lesson on dividing by 5; 2, try a question and get it right; 3, score 8 out of 8 and win a bow tie for Quinn."
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* SNAP A QUESTION: the app's key feature, straight under the hero (Ryan, 6 Dec), with how it works */}
+        <section className="tb-section tb-section--card" aria-labelledby="solver">
+          <div className="tb-wrap tg-solver">
+            <div>
+              <p className="tb-eyebrow">In the Tuterly app · coming soon</p>
+              <h2 id="solver" className="tb-h2">Stuck on a question? Snap it. Quinn explains.</h2>
+              <p className="tb-lead">
+                Take a photo of any math question and Quinn walks you through it, step by step. Then you try one like it
+                yourself, so next time you won&rsquo;t need the help.
+              </p>
+              <ol className="tg-snap-steps">
+                {SNAP_STEPS.map((step, i) => (
+                  <li key={step.title} className="tg-snap-step">
+                    <span className="tg-snap-step__n" aria-hidden="true">{i + 1}</span>
+                    <span>
+                      <span className="tg-snap-step__title">{step.title}</span>
+                      <span className="tg-snap-step__body">{step.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="tg-snap-note">A whole page of questions? Snap the lot and pick the ones you need help with.</p>
+              <div className="tg-actions">
+                <AppBadge />
+              </div>
+            </div>
+            <div className="tg-demo">
+              <LoopVideo
+                className="tg-demo__video"
+                src="/global/quinn-solver-demo.mp4"
+                poster="/global/quinn-solver-demo.jpg"
+                preload="metadata"
+                aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental math trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
               />
             </div>
           </div>
@@ -128,32 +177,6 @@ export default function GlobalHome() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        {/* THE SOLVER, in the app */}
-        <section className="tb-section tb-section--card" aria-labelledby="solver">
-          <div className="tb-wrap tg-solver">
-            <div>
-              <p className="tb-eyebrow">In the Tuterly app · coming soon</p>
-              <h2 id="solver" className="tb-h2">Stuck on a question? Snap it. Quinn explains.</h2>
-              <p className="tb-lead">
-                Take a photo of a math question and Quinn walks you through the working, with pictures, just like in her
-                videos.
-              </p>
-              <div className="tg-actions">
-                <AppBadge />
-              </div>
-            </div>
-            <div className="tg-demo">
-              <LoopVideo
-                className="tg-demo__video"
-                src="/global/quinn-solver-demo.mp4"
-                poster="/global/quinn-solver-demo.jpg"
-                preload="metadata"
-                aria-label="Demo: snap a photo of Find 15% of 60 without a calculator. Quinn answers 9 and explains it two ways: as a fraction, 15 over 100 times 60 is 900 over 100, which is 9; and the mental math trick, 10% of 60 is 6, 5% is half of that, 3, and 6 plus 3 is 9. Then the app gives a fresh one of the same type, Find 35% of 80, and the student answers 28: correct, plus 10 XP, with Another one and Harder one to keep going."
-              />
-            </div>
           </div>
         </section>
 
