@@ -1,0 +1,96 @@
+{
+ "examples": [
+  {
+   "title": "Sketching from turning point form",
+   "question": "Sketch $y = (x - 3)^2 - 4$. Label the turning point, the axis of symmetry and all intercepts.",
+   "solution": "**Key idea:** In $y = a(x - h)^2 + k$ the turning point is $(h, k)$. Watch the sign: $(x - 3)$ means $h = 3$.\n\n1. Shape: $a = 1 > 0$, so the parabola opens **upwards** and the turning point is a **minimum**.\n2. Turning point: $(3, -4)$. Axis of symmetry: $x = 3$.\n3. $y$-intercept, let $x = 0$:\n$$y = (0 - 3)^2 - 4 = 9 - 4 = 5$$\n4. $x$-intercepts, let $y = 0$:\n$$(x - 3)^2 = 4$$\n$$x - 3 = \\pm 2$$\n$$x = 1 \\text{ or } x = 5$$\n5. Check the symmetry: $1$ and $5$ are both $2$ units from the axis $x = 3$.\n6. Plot $(3, -4)$, $(0, 5)$, $(1, 0)$ and $(5, 0)$, add the mirror point of the $y$-intercept, $(6, 5)$, and draw a smooth U shape through them.\n\n**Answer:** Minimum turning point $(3, -4)$, axis $x = 3$, $y$-intercept $(0, 5)$, $x$-intercepts $(1, 0)$ and $(5, 0)$",
+   "answer": "TP $(3, -4)$, axis $x = 3$, $y$-int $5$, $x$-ints $1$ and $5$"
+  },
+  {
+   "title": "A negative a: a maximum turning point",
+   "question": "Sketch $y = -2(x + 1)^2 + 8$. Label the turning point, the axis of symmetry and all intercepts.",
+   "solution": "**Key idea:** A negative $a$ flips the parabola upside down, so the turning point becomes a **maximum**. $(x + 1)$ is $(x - (-1))$, so $h = -1$.\n\n1. Shape: $a = -2 < 0$, so it opens **downwards**, and it is narrower than $y = x^2$ because $|a| = 2 > 1$.\n2. Turning point: $(-1, 8)$, a maximum. Axis of symmetry: $x = -1$.\n3. $y$-intercept, let $x = 0$. Square first, then multiply by $-2$:\n$$y = -2(0 + 1)^2 + 8 = -2(1) + 8 = 6$$\n4. $x$-intercepts, let $y = 0$:\n$$-2(x + 1)^2 + 8 = 0$$\n$$(x + 1)^2 = 4$$\n$$x + 1 = \\pm 2$$\n$$x = 1 \\text{ or } x = -3$$\n5. Plot $(-1, 8)$, $(0, 6)$, $(1, 0)$ and $(-3, 0)$ and draw an upside-down U.\n\n**Answer:** Maximum turning point $(-1, 8)$, axis $x = -1$, $y$-intercept $(0, 6)$, $x$-intercepts $(-3, 0)$ and $(1, 0)$",
+   "answer": "TP $(-1, 8)$ maximum, axis $x = -1$, $y$-int $6$, $x$-ints $-3$ and $1$"
+  },
+  {
+   "title": "Sketching from factorised form",
+   "question": "Sketch $y = (x + 2)(x - 6)$. Label the turning point, the axis of symmetry and all intercepts.",
+   "solution": "**Key idea:** In factorised form the $x$-intercepts come first, from the null factor law. The axis of symmetry is halfway between them.\n\n1. $x$-intercepts, let $y = 0$:\n$$(x + 2)(x - 6) = 0$$\n$$x = -2 \\text{ or } x = 6$$\n2. Axis of symmetry, the average of the intercepts:\n$$x = \\frac{-2 + 6}{2} = 2$$\n3. Turning point, substitute $x = 2$:\n$$y = (2 + 2)(2 - 6) = 4 \\times (-4) = -16$$\n4. $y$-intercept, let $x = 0$:\n$$y = (0 + 2)(0 - 6) = -12$$\n5. Expanding gives $x^2 - 4x - 12$, so $a = 1 > 0$: it opens upwards and $(2, -16)$ is a minimum.\n\n**Answer:** $x$-intercepts $(-2, 0)$ and $(6, 0)$, axis $x = 2$, minimum turning point $(2, -16)$, $y$-intercept $(0, -12)$",
+   "answer": "$x$-ints $-2$ and $6$, axis $x = 2$, TP $(2, -16)$, $y$-int $-12$"
+  },
+  {
+   "title": "From expanded form, with surd intercepts",
+   "question": "Sketch $y = x^2 - 8x + 13$. Give the $x$-intercepts exactly and to 2 decimal places.",
+   "solution": "**Key idea:** For $y = ax^2 + bx + c$ the axis of symmetry is $x = -\\dfrac{b}{2a}$. When the quadratic doesn't factorise, complete the square to find the intercepts.\n\n1. Axis of symmetry: $a = 1$, $b = -8$:\n$$x = -\\frac{-8}{2 \\times 1} = 4$$\n2. Turning point, substitute $x = 4$:\n$$y = 4^2 - 8(4) + 13 = 16 - 32 + 13 = -3$$\nSo the minimum turning point is $(4, -3)$, and in turning point form $y = (x - 4)^2 - 3$.\n3. $y$-intercept: $c = 13$, so $(0, 13)$.\n4. $x$-intercepts, let $y = 0$:\n$$(x - 4)^2 = 3$$\n$$x - 4 = \\pm\\sqrt{3}$$\n$$x = 4 - \\sqrt{3} \\approx 2.27 \\text{ or } x = 4 + \\sqrt{3} \\approx 5.73$$\n\n**Answer:** Minimum turning point $(4, -3)$, axis $x = 4$, $y$-intercept $(0, 13)$, $x$-intercepts $4 \\pm \\sqrt{3}$ (about $2.27$ and $5.73$)",
+   "answer": "TP $(4, -3)$, $y$-int $13$, $x$-ints $4 \\pm \\sqrt{3}$"
+  },
+  {
+   "title": "A parabola with no x-intercepts",
+   "question": "How many $x$-intercepts does $y = (x - 1)^2 + 2$ have? Sketch it.",
+   "solution": "**Key idea:** Check the turning point before doing algebra. A minimum above the $x$-axis, or a maximum below it, means the graph never reaches the $x$-axis.\n\n1. $a = 1 > 0$, so it opens upwards. Minimum turning point $(1, 2)$, which is **above** the $x$-axis.\n2. The lowest $y$-value is $2$, so $y$ is never $0$: there are **no** $x$-intercepts.\n3. The algebra agrees: $(x - 1)^2 = -2$ has no solution, because a square can't be negative.\n4. $y$-intercept, let $x = 0$:\n$$y = (0 - 1)^2 + 2 = 3$$\n5. Mirror point: $(2, 3)$. Sketch a U shape through $(0, 3)$, $(1, 2)$ and $(2, 3)$.\n\n**Answer:** No $x$-intercepts; minimum turning point $(1, 2)$, axis $x = 1$, $y$-intercept $(0, 3)$",
+   "answer": "None; TP $(1, 2)$, $y$-int $3$"
+  },
+  {
+   "title": "Finding the rule from a graph",
+   "question": "A parabola has its turning point at $(-3, 5)$ and passes through $(-1, -3)$. Find its equation in turning point form and its $y$-intercept.",
+   "solution": "**Key idea:** Put the turning point into $y = a(x - h)^2 + k$, then use the other point to find $a$.\n\n1. Turning point $(-3, 5)$:\n$$y = a(x + 3)^2 + 5$$\n2. Substitute $(-1, -3)$:\n$$-3 = a(-1 + 3)^2 + 5$$\n$$-3 = 4a + 5$$\n$$4a = -8$$\n$$a = -2$$\n3. Equation: $y = -2(x + 3)^2 + 5$. The negative $a$ fits a maximum turning point.\n4. $y$-intercept, let $x = 0$:\n$$y = -2(3)^2 + 5 = -18 + 5 = -13$$\n\n**Answer:** $y = -2(x + 3)^2 + 5$, $y$-intercept $(0, -13)$",
+   "answer": "$y = -2(x + 3)^2 + 5$, $y$-int $-13$"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Reading the turning point with the wrong sign",
+   "wrong": "\"$y = (x + 1)^2 - 4$ has its turning point at $(1, -4)$.\"",
+   "fix": "The form is $(x - h)$, so $(x + 1)$ means $h = -1$. The turning point is $(-1, -4)$. The $k$ value keeps its sign."
+  },
+  {
+   "title": "Writing the axis of symmetry as y =",
+   "wrong": "\"The axis of symmetry of $y = (x - 3)^2 - 4$ is $y = 3$.\"",
+   "fix": "The axis of symmetry is a vertical line through the turning point, so it's $x = 3$."
+  },
+  {
+   "title": "Forgetting the ± when square-rooting",
+   "wrong": "\"$(x - 3)^2 = 4$, so $x - 3 = 2$ and $x = 5$.\"",
+   "fix": "Both $2^2$ and $(-2)^2$ are $4$, so $x - 3 = \\pm 2$, giving $x = 1$ or $x = 5$. A parabola that crosses the axis does so twice."
+  },
+  {
+   "title": "Multiplying by a before squaring",
+   "wrong": "\"For $y = -2(x + 1)^2 + 8$ at $x = 0$: $(-2 \\times 1)^2 + 8 = 12$.\"",
+   "fix": "Square the bracket first, then multiply by $a$: $-2 \\times 1^2 + 8 = 6$."
+  },
+  {
+   "title": "Giving the turning point as the y-intercept",
+   "wrong": "\"$y = (x - 3)^2 - 4$ cuts the $y$-axis at $-4$.\"",
+   "fix": "$-4$ is the $y$-value of the turning point. For the $y$-intercept, substitute $x = 0$: $(-3)^2 - 4 = 5$."
+  }
+ ],
+ "practice": {
+  "question": "Sketch $y = (x + 4)^2 - 9$. State the turning point, the axis of symmetry and all intercepts.",
+  "answer": "Minimum $(-4, -9)$, axis $x = -4$, $y$-int $(0, 7)$, $x$-ints $(-7, 0)$ and $(-1, 0)$",
+  "solution": "**Key idea:** Read the turning point from the equation, then substitute $x = 0$ and solve $y = 0$.\n\n1. $a = 1 > 0$, so it opens upwards. $(x + 4)$ means $h = -4$: minimum turning point $(-4, -9)$, axis $x = -4$.\n2. $y$-intercept: $$y = (0 + 4)^2 - 9 = 16 - 9 = 7$$\n3. $x$-intercepts: $$(x + 4)^2 = 9$$ $$x + 4 = \\pm 3$$ $$x = -1 \\text{ or } x = -7$$\n4. Check: $-1$ and $-7$ are both $3$ units from $x = -4$.\n\n**Answer:** Minimum turning point $(-4, -9)$, axis $x = -4$, $y$-intercept $(0, 7)$, $x$-intercepts $(-7, 0)$ and $(-1, 0)$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you sketch a parabola in Year 10?",
+  "a": "Find four things and label them: the turning point (read $(h, k)$ from $y = a(x - h)^2 + k$, or use $x = -\\dfrac{b}{2a}$), the axis of symmetry $x = h$, the $y$-intercept (let $x = 0$) and any $x$-intercepts (let $y = 0$). The sign of $a$ tells you whether it opens up (minimum) or down (maximum)."
+ },
+ "turn": {
+  "question": "Find the $x$-intercepts of $y = -(x - 2)^2 + 9$. Enter both values separated by a comma (order does not matter).",
+  "kind": "values",
+  "accept": {
+   "values": [
+    -1,
+    5
+   ],
+   "tol": 0
+  },
+  "answer_display": "$x = -1$ and $x = 5$",
+  "hint": "Let $y = 0$, rearrange to $(x - 2)^2 = 9$, and remember the $\\pm$.",
+  "solution": "**Key idea:** Set $y = 0$ and undo the square with $\\pm$.\n\n1. $$-(x - 2)^2 + 9 = 0$$\n2. $$(x - 2)^2 = 9$$\n3. $$x - 2 = \\pm 3$$\n4. $x = 5$ or $x = -1$.\n5. Check: $-(5 - 2)^2 + 9 = -9 + 9 = 0$ and $-(-1 - 2)^2 + 9 = -9 + 9 = 0$.\n\n**Answer:** $x = -1$ and $x = 5$"
+ },
+ "turn_checked": {
+  "my_answer": "-1, 5",
+  "attempts": 1
+ }
+}

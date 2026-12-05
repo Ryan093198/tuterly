@@ -121,6 +121,7 @@ const STATIC_PAGES = [
   { path: "/maths/3d-pythagoras", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/volume-of-a-cylinder", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/volume-of-a-cone", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/volume-of-a-sphere", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/order-of-operations", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/compound-interest", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/distance-between-two-points", priority: 0.8, changeFrequency: "monthly" },
