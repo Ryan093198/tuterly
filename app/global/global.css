@@ -286,7 +286,8 @@ a.tg-soon strong { color: var(--brand-text); }
 @media (min-width: 700px) { .tg-early__card { padding: 28px 36px 30px; } }
 .tg-early__q { margin: 0; font-weight: 800; font-size: 17px; }
 .tg-early__q strong { display: inline-block; margin-left: 4px; padding: 2px 12px; border-radius: 999px; background: #FFF3C4; color: #6B4A00; font-size: 19px; }
-.tg-chest { position: relative; width: min(300px, 78vw); aspect-ratio: 300 / 260; margin: 14px auto 8px; }
+.tg-chest { position: relative; width: min(300px, 78vw); aspect-ratio: 300 / 260; margin: 14px auto 8px; transition: margin-top 0.5s ease; }
+.tg-chest--open { margin-top: 90px; }
 .tg-chest__svg { position: relative; width: 100%; height: 100%; overflow: visible; z-index: 1; }
 .tg-chest__rays { position: absolute; inset: -30% -20% 10%; z-index: 0; border-radius: 50%; opacity: 0; background: repeating-conic-gradient(from 0deg at 50% 62%, rgba(255, 214, 77, 0.55) 0deg 10deg, rgba(255, 214, 77, 0) 10deg 22deg); -webkit-mask: radial-gradient(circle at 50% 62%, #000 20%, transparent 68%); mask: radial-gradient(circle at 50% 62%, #000 20%, transparent 68%); }
 .tg-chest__lid { transform-origin: 40px 124px; transform-box: view-box; }
@@ -310,8 +311,8 @@ a.tg-soon strong { color: var(--brand-text); }
 @keyframes tg-lid-open { to { transform: translateY(-34px) rotate(-24deg); } }
 @keyframes tg-fade-in { to { opacity: 1; } }
 @keyframes tg-spin { to { rotate: 360deg; } }
-@keyframes tg-loot-key { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(-70px, -120px) scale(1) rotate(-12deg); } }
-@keyframes tg-loot-gift { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(60px, -110px) scale(1) rotate(10deg); } }
+@keyframes tg-loot-key { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(20px, -165px) scale(1.1) rotate(-12deg); } }
+@keyframes tg-loot-gift { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(100px, -95px) scale(1) rotate(10deg); } }
 .tg-early__form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
 .tg-early__input { flex: 1 1 160px; max-width: 220px; text-align: center; font-size: 22px; font-weight: 800; }
 .tg-early__btn { flex: 0 0 auto; }
@@ -338,6 +339,6 @@ a.tg-soon strong { color: var(--brand-text); }
   .tg-chest--open .tg-chest__lid { transform: translateY(-34px) rotate(-24deg); }
   .tg-chest--open .tg-chest__lock { opacity: 0; }
   .tg-chest--open .tg-chest__glow, .tg-chest--open .tg-chest__rays { opacity: 1; }
-  .tg-chest--open .tg-chest__loot--key { opacity: 1; transform: translate(-70px, -120px) rotate(-12deg); }
-  .tg-chest--open .tg-chest__loot--gift { opacity: 1; transform: translate(60px, -110px) rotate(10deg); }
+  .tg-chest--open .tg-chest__loot--key { opacity: 1; transform: translate(20px, -165px) rotate(-12deg); }
+  .tg-chest--open .tg-chest__loot--gift { opacity: 1; transform: translate(100px, -95px) rotate(10deg); }
 }
