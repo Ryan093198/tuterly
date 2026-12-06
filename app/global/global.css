@@ -311,8 +311,8 @@ a.tg-soon strong { color: var(--brand-text); }
 @keyframes tg-lid-open { to { transform: translateY(-34px) rotate(-24deg); } }
 @keyframes tg-fade-in { to { opacity: 1; } }
 @keyframes tg-spin { to { rotate: 360deg; } }
-@keyframes tg-loot-key { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(20px, -165px) scale(1.1) rotate(-12deg); } }
-@keyframes tg-loot-gift { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(100px, -95px) scale(1) rotate(10deg); } }
+@keyframes tg-loot-key { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(-130px, -40px) scale(1.1) rotate(-18deg); } }
+@keyframes tg-loot-gift { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(115px, -55px) scale(1) rotate(10deg); } }
 .tg-early__form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
 .tg-early__input { flex: 1 1 160px; max-width: 220px; text-align: center; font-size: 22px; font-weight: 800; }
 .tg-early__btn { flex: 0 0 auto; }
@@ -339,6 +339,6 @@ a.tg-soon strong { color: var(--brand-text); }
   .tg-chest--open .tg-chest__lid { transform: translateY(-34px) rotate(-24deg); }
   .tg-chest--open .tg-chest__lock { opacity: 0; }
   .tg-chest--open .tg-chest__glow, .tg-chest--open .tg-chest__rays { opacity: 1; }
-  .tg-chest--open .tg-chest__loot--key { opacity: 1; transform: translate(20px, -165px) rotate(-12deg); }
-  .tg-chest--open .tg-chest__loot--gift { opacity: 1; transform: translate(100px, -95px) rotate(10deg); }
+  .tg-chest--open .tg-chest__loot--key { opacity: 1; transform: translate(-130px, -40px) rotate(-18deg); }
+  .tg-chest--open .tg-chest__loot--gift { opacity: 1; transform: translate(115px, -55px) rotate(10deg); }
 }
