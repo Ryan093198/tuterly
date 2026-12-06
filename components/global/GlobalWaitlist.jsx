@@ -80,7 +80,9 @@ const ROLES = [
   { id: "parent", label: "I'm a parent" },
 ];
 
-export default function GlobalWaitlist({ sourcePage = "/global" }) {
+// showReward: the Golden Vault Key card above the form (tuterly.app/early shows its own rewards instead).
+// doneBody: what the "You're on the list" panel says the reward is.
+export default function GlobalWaitlist({ sourcePage = "/global", showReward = true, doneBody }) {
   const [role, setRole] = useState("student");
   const [email, setEmail] = useState("");
   const [trap, setTrap] = useState("");
@@ -136,14 +138,14 @@ export default function GlobalWaitlist({ sourcePage = "/global" }) {
             so no phone can ever open it in the fullscreen player */}
         <img className="tg-wl__done-video" src="/global/quinn-key-hold.webp" alt="" aria-hidden="true" width="480" height="480" />
         <p className="tg-wl__done-title">{state === "done" ? "You're on the list! 🎉" : "You're already on the list 🎉"}</p>
-        <p>Your Golden Vault Key 🔑 is saved for you. It&rsquo;ll be waiting in the app when it comes out, and we&rsquo;ll email you when it&rsquo;s ready.</p>
+        <p>{doneBody || <>Your Golden Vault Key 🔑 is saved for you. It&rsquo;ll be waiting in the app when it comes out, and we&rsquo;ll email you when it&rsquo;s ready.</>}</p>
       </div>
     );
   }
 
   return (
     <>
-    <Reward />
+    {showReward && <Reward />}
     <form className="tg-wl" onSubmit={submit} noValidate>
       <fieldset className="tg-wl__who">
         <legend className="tg-wl__legend">Who&rsquo;s signing up?</legend>
