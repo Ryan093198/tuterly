@@ -1,0 +1,94 @@
+{
+ "examples": [
+  {
+   "title": "Reading a journey from the graph",
+   "question": "A cyclist's trip is shown on a distance-time graph made of straight sections joining these points (time in hours, distance from home in km):\n\n| Time (h) | $0$ | $2$ | $2.5$ | $4$ |\n|---|---|---|---|---|\n| Distance (km) | $0$ | $30$ | $30$ | $0$ |\n\n(a) Find the speed for the first $2$ hours. (b) How long did the cyclist stop? (c) Find the speed on the way home. (d) Find the average speed for the whole trip.",
+   "solution": "**Key idea:** Speed is the gradient of each straight section: distance travelled divided by time taken. A flat section means stopped.\n\n1. (a) From $(0, 0)$ to $(2, 30)$:\n$$\\text{speed} = \\frac{30 - 0}{2 - 0} = 15 \\text{ km/h}$$\n2. (b) From $2$ h to $2.5$ h the distance stays at $30$ km, so the line is flat. The stop lasted $0.5$ h $= 30$ minutes.\n3. (c) From $(2.5, 30)$ to $(4, 0)$ the cyclist covers $30$ km in $1.5$ h:\n$$\\text{speed} = \\frac{30}{1.5} = 20 \\text{ km/h}$$\nThe line slopes down because the distance from home is shrinking, not because the speed is negative.\n4. (d) Total distance travelled is $30 + 30 = 60$ km, and the total time is $4$ h, including the stop:\n$$\\text{average speed} = \\frac{60}{4} = 15 \\text{ km/h}$$\n\n**Answer:** (a) $15$ km/h (b) $30$ minutes (c) $20$ km/h (d) $15$ km/h",
+   "answer": "(a) $15$ km/h (b) $30$ min (c) $20$ km/h (d) $15$ km/h"
+  },
+  {
+   "title": "Minutes on the time axis",
+   "question": "Mia's walk to school is a straight line on a distance-time graph from $(0 \\text{ min}, 0 \\text{ km})$ to $(25 \\text{ min}, 2 \\text{ km})$. Find her walking speed in km/h.",
+   "solution": "**Key idea:** The gradient gives km per **minute** when the time axis is in minutes. Convert the time to hours first to get km/h.\n\n1. Convert the time:\n$$25 \\text{ min} = \\frac{25}{60} \\text{ h} = \\frac{5}{12} \\text{ h}$$\n2. Gradient (rise over run):\n$$\\text{speed} = \\frac{2}{\\frac{5}{12}} = 2 \\times \\frac{12}{5} = 4.8 \\text{ km/h}$$\n3. Check another way: $2 \\div 25 = 0.08$ km per minute, and $0.08 \\times 60 = 4.8$ km/h.\n\n**Answer:** $4.8$ km/h",
+   "answer": "$4.8$ km/h"
+  },
+  {
+   "title": "Drawing a graph from a story",
+   "question": "A delivery van leaves the depot at 8:00 am. It drives $45$ km in $45$ minutes, stops for $30$ minutes to unload, drives a further $35$ km at $70$ km/h, then drives straight back to the depot at $80$ km/h. List the points you would plot and find the time the van gets back.",
+   "solution": "**Key idea:** Work out the time and the distance from the depot at the end of each stage, then join the points with straight lines.\n\n1. Start: (8:00 am, $0$ km).\n2. First drive: $45$ minutes later it is $45$ km away: (8:45 am, $45$ km). That is $45 \\div 0.75 = 60$ km/h.\n3. Stop: $30$ minutes with no change in distance: (9:15 am, $45$ km). This section is flat.\n4. Second drive: time $= \\dfrac{35}{70} = 0.5$ h $= 30$ min, and the distance becomes $45 + 35 = 80$ km: (9:45 am, $80$ km).\n5. Return: time $= \\dfrac{80}{80} = 1$ h, back to $0$ km: (10:45 am, $0$ km).\n6. Plot the five points and join them. The return section slopes down to the time axis.\n\n**Answer:** Points (8:00, $0$), (8:45, $45$), (9:15, $45$), (9:45, $80$), (10:45, $0$). The van is back at 10:45 am.",
+   "answer": "Back at 10:45 am"
+  },
+  {
+   "title": "When and where two travellers meet",
+   "question": "Towns P and Q are $165$ km apart. Amira leaves P at 9:00 am and drives towards Q at $60$ km/h. Ben leaves Q at 9:30 am and drives towards P at $90$ km/h. When and where do they meet?",
+   "solution": "**Key idea:** On one set of axes, measure every distance from P. The travellers meet where their two lines cross, which is where their distances from P are equal.\n\n1. Let $t$ be the hours after 9:00 am. Amira's distance from P:\n$$d = 60t$$\n2. Ben starts $165$ km from P at $t = 0.5$ and gets closer at $90$ km/h:\n$$d = 165 - 90(t - 0.5) = 210 - 90t$$\n3. Set them equal:\n$$60t = 210 - 90t$$\n$$150t = 210$$\n$$t = 1.4 \\text{ h}$$\n4. $1.4$ h $= 1$ h $24$ min, so they meet at 10:24 am.\n5. Distance from P: $d = 60 \\times 1.4 = 84$ km.\n6. Check with Ben: he has driven for $0.9$ h, so $90 \\times 0.9 = 81$ km from Q, and $165 - 81 = 84$ km from P. ✓\n\n**Answer:** They meet at 10:24 am, $84$ km from P.",
+   "answer": "10:24 am, $84$ km from P"
+  },
+  {
+   "title": "Average speed is not the average of the speeds",
+   "question": "Leo drives $120$ km at $80$ km/h, then $40$ km through hills at $40$ km/h. Find his average speed for the whole drive.",
+   "solution": "**Key idea:** Average speed $= \\dfrac{\\text{total distance}}{\\text{total time}}$. Find the time for each stage first.\n\n1. First stage time:\n$$t = \\frac{120}{80} = 1.5 \\text{ h}$$\n2. Second stage time:\n$$t = \\frac{40}{40} = 1 \\text{ h}$$\n3. Totals: distance $120 + 40 = 160$ km, time $1.5 + 1 = 2.5$ h.\n4. Average speed:\n$$\\frac{160}{2.5} = 64 \\text{ km/h}$$\n5. Averaging the two speeds, $\\dfrac{80 + 40}{2} = 60$, is wrong because Leo spent longer at $80$ km/h than at $40$ km/h.\n\n**Answer:** $64$ km/h",
+   "answer": "$64$ km/h"
+  },
+  {
+   "title": "Describing a graph with a curve",
+   "question": "A runner's distance-time graph has three parts. Section A is a straight line from $(0 \\text{ min}, 0 \\text{ km})$ to $(10 \\text{ min}, 3 \\text{ km})$. Section B is a curve that gets flatter until it is horizontal at $(16 \\text{ min}, 4 \\text{ km})$. Section C is horizontal from $16$ to $20$ minutes. Describe the run.",
+   "solution": "**Key idea:** A straight line means a constant speed. A curve that gets steeper means speeding up, and a curve that gets flatter means slowing down. Horizontal means stopped.\n\n1. Section A: constant speed. $10$ min $= \\dfrac{1}{6}$ h, so\n$$\\text{speed} = 3 \\div \\frac{1}{6} = 18 \\text{ km/h}$$\n2. Section B: the gradient keeps decreasing, so the runner slows down, covering another $1$ km in $6$ minutes before coming to a stop. The average speed over this part is $1 \\div \\dfrac{6}{60} = 10$ km/h.\n3. Section C: no change in distance, so the runner is standing still for $4$ minutes, $4$ km from the start.\n\n**Answer:** Runs at a steady $18$ km/h for $10$ minutes, gradually slows to a stop over the next $6$ minutes (another $1$ km), then rests for $4$ minutes at $4$ km.",
+   "answer": "Steady $18$ km/h, slows to a stop, rests $4$ min"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Reading a flat section as steady travel",
+   "wrong": "\"The line is flat from 2 to 2.5 hours, so the cyclist is riding at a constant speed.\"",
+   "fix": "Flat means the distance from the start isn't changing, so the cyclist has **stopped**. Constant speed is a straight sloping line."
+  },
+  {
+   "title": "Mixing minutes and hours",
+   "wrong": "\"Mia walks $2$ km in $25$ minutes, so her speed is $2 \\div 25 = 0.08$ km/h.\"",
+   "fix": "$0.08$ is km per **minute**. Convert: $25$ min $= \\frac{5}{12}$ h, so the speed is $2 \\div \\frac{5}{12} = 4.8$ km/h."
+  },
+  {
+   "title": "Averaging the stage speeds",
+   "wrong": "\"Leo drove at $80$ km/h and $40$ km/h, so his average speed was $60$ km/h.\"",
+   "fix": "Use total distance over total time: $160 \\div 2.5 = 64$ km/h. The stages took different times, so a plain average of the speeds is wrong."
+  },
+  {
+   "title": "Giving a negative speed for the trip home",
+   "wrong": "\"The return line has gradient $-20$, so the speed is $-20$ km/h.\"",
+   "fix": "The negative gradient shows the distance from home is decreasing. The speed is $20$ km/h, heading back towards the start."
+  },
+  {
+   "title": "Using the final distance as the total distance",
+   "wrong": "\"The graph ends at $0$ km, so the cyclist travelled $0$ km and the average speed is $0$.\"",
+   "fix": "The vertical axis is distance **from the start**. Add the distance of every moving section: $30$ km out and $30$ km back is $60$ km travelled."
+  }
+ ],
+ "practice": {
+  "question": "Jess goes for a run. Her distance-time graph joins these points with straight lines:\n\n| Time (min) | $0$ | $15$ | $25$ | $45$ |\n|---|---|---|---|---|\n| Distance from home (km) | $0$ | $3$ | $3$ | $0$ |\n\n(a) Find her speed in km/h for the first $15$ minutes. (b) How long does she rest? (c) Find her speed on the way home. (d) Find her average speed for the whole outing.",
+  "answer": "(a) $12$ km/h (b) $10$ minutes (c) $9$ km/h (d) $8$ km/h",
+  "solution": "**Key idea:** Convert minutes to hours, then speed $=$ distance $\\div$ time for each straight section.\n\n1. (a) $15$ min $= 0.25$ h: $$3 \\div 0.25 = 12 \\text{ km/h}$$\n2. (b) Flat from $15$ to $25$ minutes: a $10$ minute rest.\n3. (c) $3$ km in $20$ min $= \\frac{1}{3}$ h: $$3 \\div \\frac{1}{3} = 9 \\text{ km/h}$$\n4. (d) Total distance $3 + 3 = 6$ km, total time $45$ min $= 0.75$ h: $$6 \\div 0.75 = 8 \\text{ km/h}$$\n\n**Answer:** (a) $12$ km/h (b) $10$ minutes (c) $9$ km/h (d) $8$ km/h"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you read a distance-time graph?",
+  "a": "Time is on the horizontal axis and distance from the start is on the vertical axis. The gradient of each straight section is the speed (distance $\\div$ time, with time in hours for km/h). A flat section means stopped, a steeper line means faster, and a line sloping down means heading back towards the start. Average speed for a trip is total distance $\\div$ total time."
+ },
+ "turn": {
+  "question": "A distance-time graph is a straight line from $(0 \\text{ min}, 0 \\text{ km})$ to $(40 \\text{ min}, 6 \\text{ km})$. Find the speed in km/h.",
+  "kind": "number",
+  "accept": {
+   "value": 9,
+   "tol": 0,
+   "unit": "km/h"
+  },
+  "answer_display": "$9$ km/h",
+  "hint": "Change $40$ minutes into hours first, then divide the distance by the time.",
+  "solution": "**Key idea:** Speed is the gradient, with time in hours for km/h.\n\n1. $40$ min $= \\dfrac{40}{60} = \\dfrac{2}{3}$ h.\n2. $$\\text{speed} = 6 \\div \\frac{2}{3} = 6 \\times \\frac{3}{2} = 9 \\text{ km/h}$$\n3. Check: $9$ km/h for $\\frac{2}{3}$ h is $9 \\times \\frac{2}{3} = 6$ km. ✓\n\n**Answer:** $9$ km/h"
+ },
+ "turn_checked": {
+  "my_answer": "9",
+  "attempts": 1
+ }
+}
