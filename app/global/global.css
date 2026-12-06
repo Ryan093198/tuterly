@@ -284,3 +284,68 @@ a.tg-soon strong { color: var(--brand-text); }
   .tg-stuck__count { min-width: 20px; height: 20px; font-size: 12px; }
 }
 .tg-topic__quote { font-family: var(--font-display); font-weight: 900; font-size: 20px; color: var(--brand-text); margin: 6px 0 10px; }
+
+/* ---------------------------------------------------------------- tuterly.app/early: the treasure chest */
+.tg-early { text-align: center; }
+.tg-early__title { margin-top: 6px; }
+.tg-early .tb-lead { margin: 12px auto 0; }
+.tg-early__card { margin: 26px auto 0; max-width: 560px; background: var(--card); border: 3px solid var(--brand); border-radius: 30px; padding: 22px 18px 24px; box-shadow: 0 6px 0 var(--brand-edge); }
+@media (min-width: 700px) { .tg-early__card { padding: 28px 36px 30px; } }
+.tg-early__q { margin: 0; font-weight: 800; font-size: 17px; }
+.tg-early__q strong { display: inline-block; margin-left: 4px; padding: 2px 12px; border-radius: 999px; background: #FFF3C4; color: #6B4A00; font-size: 19px; }
+.tg-chest { position: relative; width: min(300px, 78vw); aspect-ratio: 300 / 260; margin: 14px auto 8px; transition: margin-top 0.5s ease; }
+.tg-chest--open { margin-top: 90px; }
+.tg-chest__svg { position: relative; width: 100%; height: 100%; overflow: visible; z-index: 1; }
+.tg-chest__rays { position: absolute; inset: -30% -20% 10%; z-index: 0; border-radius: 50%; opacity: 0; background: repeating-conic-gradient(from 0deg at 50% 62%, rgba(255, 214, 77, 0.55) 0deg 10deg, rgba(255, 214, 77, 0) 10deg 22deg); -webkit-mask: radial-gradient(circle at 50% 62%, #000 20%, transparent 68%); mask: radial-gradient(circle at 50% 62%, #000 20%, transparent 68%); }
+.tg-chest__lid { transform-origin: 40px 124px; transform-box: view-box; }
+.tg-chest__glow { opacity: 0; }
+.tg-chest__lock, .tg-chest__shackle { transform-box: view-box; }
+.tg-chest__loot { position: absolute; left: 50%; top: 46%; z-index: 2; font-size: clamp(40px, 12vw, 56px); opacity: 0; translate: -50% 0; pointer-events: none; }
+.tg-chest--locked .tg-chest__lock { animation: tg-lock-bob 2.4s ease-in-out infinite; transform-origin: 150px 150px; }
+.tg-chest--wrong .tg-chest__lock { animation: tg-lock-shake 0.45s ease; transform-origin: 150px 150px; }
+.tg-chest--wrong .tg-chest__svg { animation: tg-chest-shake 0.45s ease; }
+.tg-chest--open .tg-chest__shackle { animation: tg-shackle 0.35s ease forwards; }
+.tg-chest--open .tg-chest__lock { animation: tg-lock-drop 0.7s 0.35s ease-in forwards; transform-origin: 150px 150px; }
+.tg-chest--open .tg-chest__lid { animation: tg-lid-open 0.6s 0.7s cubic-bezier(.34, 1.56, .64, 1) forwards; }
+.tg-chest--open .tg-chest__glow { animation: tg-fade-in 0.4s 0.8s forwards; }
+.tg-chest--open .tg-chest__rays { animation: tg-fade-in 0.6s 0.85s forwards, tg-spin 14s 0.85s linear infinite; }
+.tg-chest--open .tg-chest__loot--key { animation: tg-loot-key 1.1s 1.05s cubic-bezier(.34, 1.56, .64, 1) forwards; }
+.tg-chest--open .tg-chest__loot--gift { animation: tg-loot-gift 1.1s 1.25s cubic-bezier(.34, 1.56, .64, 1) forwards; }
+@keyframes tg-lock-bob { 50% { transform: rotate(-4deg); } }
+@keyframes tg-lock-shake { 20%, 60% { transform: rotate(-14deg); } 40%, 80% { transform: rotate(14deg); } }
+@keyframes tg-chest-shake { 20%, 60% { translate: -8px 0; } 40%, 80% { translate: 8px 0; } }
+@keyframes tg-lock-drop { to { transform: translateY(120px) rotate(40deg); opacity: 0; } }
+@keyframes tg-lid-open { to { transform: translateY(-34px) rotate(-24deg); } }
+@keyframes tg-fade-in { to { opacity: 1; } }
+@keyframes tg-spin { to { rotate: 360deg; } }
+@keyframes tg-loot-key { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(-130px, -40px) scale(1.1) rotate(-18deg); } }
+@keyframes tg-loot-gift { 0% { opacity: 0; transform: translate(0, 20px) scale(.4); } 100% { opacity: 1; transform: translate(115px, -55px) scale(1) rotate(10deg); } }
+.tg-early__form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.tg-early__input { flex: 1 1 160px; max-width: 220px; text-align: center; font-size: 22px; font-weight: 800; }
+.tg-early__btn { flex: 0 0 auto; }
+.tg-early__wrong { margin: 12px 0 0; font-weight: 800; color: #C2410C; }
+.tg-early__watch { margin-top: 18px; display: grid; justify-items: center; gap: 8px; font-size: 14px; color: var(--muted, #5B6670); }
+.tg-early__watch p { margin: 0; }
+.tg-early__click { margin: 10px 0 0; font-size: 24px; font-weight: 900; color: #9A6B00; animation: tg-pop 0.3s ease; }
+.tg-early__open { scroll-margin-top: 90px; margin-top: 8px; }
+.tg-early__found { margin: 0 0 14px; font-size: 20px; font-weight: 900; animation: tg-pop 0.35s ease; }
+.tg-treasures { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 12px; text-align: left; }
+.tg-treasure { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; animation: tg-pop 0.4s ease backwards; }
+.tg-treasure--key { background: linear-gradient(135deg, #FFF6CC, #FFE08A 60%, #FFD15C); border: 3px solid #E8A317; box-shadow: 0 4px 0 #B87A00; }
+.tg-treasure--gift { background: linear-gradient(135deg, #F1E8FF, #DCC8FF); border: 3px solid #9B6BFF; box-shadow: 0 4px 0 #6E44C9; animation-delay: 0.15s; }
+.tg-treasure__img { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; flex: none; box-shadow: 0 0 0 3px #fff; }
+.tg-treasure__emoji { width: 72px; height: 72px; flex: none; display: grid; place-items: center; font-size: 44px; border-radius: 16px; background: #fff; }
+.tg-treasure__tag { margin: 0; font-size: 12px; font-weight: 800; color: #7A5A00; }
+.tg-treasure--gift .tg-treasure__tag { color: #5B33B5; }
+.tg-treasure__title { margin: 2px 0; font-size: 18px; font-weight: 900; color: #2A1E00; }
+.tg-treasure__body { margin: 0; font-size: 14px; line-height: 1.4; color: #3D3424; }
+.tg-early__claim { margin: 6px 0 0; }
+.tg-early__claim-lead { margin: 8px auto 16px !important; }
+@media (prefers-reduced-motion: reduce) {
+  .tg-chest *, .tg-chest { animation: none !important; }
+  .tg-chest--open .tg-chest__lid { transform: translateY(-34px) rotate(-24deg); }
+  .tg-chest--open .tg-chest__lock { opacity: 0; }
+  .tg-chest--open .tg-chest__glow, .tg-chest--open .tg-chest__rays { opacity: 1; }
+  .tg-chest--open .tg-chest__loot--key { opacity: 1; transform: translate(-130px, -40px) rotate(-18deg); }
+  .tg-chest--open .tg-chest__loot--gift { opacity: 1; transform: translate(115px, -55px) rotate(10deg); }
+}

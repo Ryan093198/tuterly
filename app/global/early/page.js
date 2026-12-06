@@ -1,0 +1,51 @@
+import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
+import EarlyChest from "@/components/global/EarlyChest";
+import { GLOBAL_URL } from "@/lib/global-site";
+import { chestFor } from "@/lib/early-chests";
+import "../../../components/brand/brand.css";
+import "../global.css";
+
+// tuterly.app/early (proxy.js rewrites it here). The end of a video asks a "Your turn" question;
+// its answer opens this treasure chest, which holds the Golden Vault Key and a Mystery Treasure
+// Chest, claimed by joining the app waitlist. See lib/early-chests.js.
+
+const TITLE = "Unlock the treasure chest | Tuterly";
+const DESCRIPTION = "Got the answer from our latest math video? Type it in to open Quinn's treasure chest and get early access to the Tuterly app.";
+
+export const metadata = {
+  metadataBase: new URL(GLOBAL_URL),
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: `${GLOBAL_URL}/early` },
+  openGraph: {
+    type: "website",
+    siteName: "Tuterly",
+    locale: "en",
+    url: `${GLOBAL_URL}/early`,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: `${GLOBAL_URL}/global/quinn-vault-key.jpg`, width: 720, height: 720, alt: "Quinn with the Golden Vault Key" }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [`${GLOBAL_URL}/global/quinn-vault-key.jpg`] },
+};
+
+export default async function Early({ searchParams }) {
+  const params = (await searchParams) || {};
+  const chest = chestFor(typeof params.chest === "string" ? params.chest : "");
+  return (
+    <div className="tg">
+      <GlobalHeader />
+      <main>
+        <section className="tg-hero tg-early">
+          <div className="tb-wrap tb-wrap--narrow">
+            <p className="tb-eyebrow">Early access</p>
+            <h1 className="tb-h1 tg-early__title">Unlock the treasure chest 🗝️</h1>
+            <p className="tb-lead">Got the answer from our latest video? Type it in to open Quinn&rsquo;s chest.</p>
+            <EarlyChest chest={{ id: chest.id, video: chest.video, question: chest.question, answers: chest.answers, hint: chest.hint }} />
+          </div>
+        </section>
+      </main>
+      <GlobalFooter />
+    </div>
+  );
+}

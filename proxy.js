@@ -152,14 +152,14 @@ const APP_URL = "https://app.tuterly.com.au";
 const MARKETING_URL = "https://tuterly.com.au";
 
 // tuterly.app: the global home for the TikTok audience (lib/global-site.js).
-// Its pages live at app/global, app/global/vault, app/global/sheets and app/global/topics/[slug] and are served at the
+// Its pages live at app/global, app/global/vault, app/global/sheets, app/global/early and app/global/topics/[slug] and are served at the
 // root of tuterly.app. Their clips and posters (public/global/*) pass through.
 // Anything else on tuterly.app goes to the same path on tuterly.com.au, so the
 // two domains never show the same page twice. www.tuterly.app goes to the bare
 // domain. On the .com.au hosts, /global and /global/vault go to tuterly.app.
 const GLOBAL_HOSTS = new Set(["tuterly.app", "www.tuterly.app"]);
 const GLOBAL_URL = "https://tuterly.app";
-const GLOBAL_PAGES = { "/": "/global", "/vault": "/global/vault", "/sheets": "/global/sheets" };
+const GLOBAL_PAGES = { "/": "/global", "/vault": "/global/vault", "/sheets": "/global/sheets", "/early": "/global/early" };
 const isStaticFile = (pathname) => /\.[a-z0-9]+$/i.test(pathname);
 const isGlobalPagePath = (cleanPath) => cleanPath === "/global" || (cleanPath.startsWith("/global/") && !isStaticFile(cleanPath));
 
