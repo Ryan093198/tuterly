@@ -421,7 +421,7 @@ img.tg-chest__loot { width: clamp(70px, 20vw, 96px); height: auto; }
 img.tg-item__emoji { width: 52px; height: auto; margin: 0 auto; }
 
 /* home: the answer box for people arriving from a video's "Your turn" question (it opens the chest at /early) */
-.tg-unlock { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, #FFF6D6, #FFE08A); border: 2px solid #EDBE4E; box-shadow: 0 5px 0 #E0A92E; }
+.tg-unlock { display: flex; align-items: center; gap: 16px; margin: 24px 0 0; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, #FFF6D6, #FFE08A); border: 2px solid #EDBE4E; box-shadow: 0 5px 0 #E0A92E; }
 .tg-unlock__chest { font-size: 46px; line-height: 1; flex: none; animation: tg-unlock-wiggle 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
 @keyframes tg-unlock-wiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-9deg); } 90% { transform: rotate(8deg); } 94% { transform: rotate(-5deg); } }
 .tg-unlock__body { flex: 1; min-width: 0; }
@@ -439,8 +439,11 @@ img.tg-item__emoji { width: 52px; height: auto; margin: 0 auto; }
 /* hero without the phone (Ryan, 8 Dec): the words on the left, the waitlist card on the right;
    the iPhone loop moved down into the closing waitlist card */
 @media (min-width: 1000px) {
-  .tg-hero__grid--wl { grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-  .tg-hero__grid--wl .tg-hero__copy { display: block; }
+  .tg-hero__grid--wl { grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: stretch; }
+  /* the copy runs the full height of the waitlist card: eyebrow level with its top, answer box level with its bottom */
+  .tg-hero__grid--wl .tg-hero__copy { display: flex; flex-direction: column; }
+  .tg-hero__grid--wl .tg-unlock { margin: auto 0 0; }
+  .tg-hero__grid--wl .tg-proof { margin-bottom: 24px; }
   .tg-hero__grid--wl .tg-hero__title { font-size: clamp(52px, 3.2vw + 14px, 72px); margin-bottom: 18px; }
   .tg-hero__grid--wl .tb-lead { font-size: 20px; margin: 0; }
   .tg-hero__grid--wl > .tg-hero__wl { margin-top: 0; max-width: none; }
