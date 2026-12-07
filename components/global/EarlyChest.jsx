@@ -156,7 +156,33 @@ function Collection({ data, current, onSignOut }) {
   );
 }
 
-export default function EarlyChest({ chest }) {
+// "Watched a different video?": every other live chest, by its TikTok cover and question
+function Picker({ chests, current, onPick }) {
+  const others = chests.filter((c) => c.id !== current);
+  if (!others.length) return null;
+  return (
+    <div className="tg-picker">
+      <p className="tg-picker__title">Watched a different video? Pick it here 👇</p>
+      <ul className="tg-picker__row">
+        {others.map((c) => (
+          <li key={c.id}>
+            <button type="button" className="tg-picker__item" onClick={() => onPick(c.id)}>
+              {c.cover ? <img src={c.cover} alt="" width="90" height="160" /> : <span className="tg-picker__blank">?</span>}
+              <span className="tg-picker__q">{c.question} = ?</span>
+              <span className="tg-picker__v">{c.video}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function EarlyChest({ chests, initial, pickedAtStart }) {
+  const [selected, setSelected] = useState(initial);
+  // a hint only makes sense once we know which video they watched: a ?chest= link, a tap in
+  // the picker, or there being only one video so far
+  const [picked, setPicked] = useState(pickedAtStart || chests.length === 1);
   const [answer, setAnswer] = useState("");
   const [state, setState] = useState("locked"); // locked | wrong | opening | open
   const [tries, setTries] = useState(0);
@@ -164,20 +190,30 @@ export default function EarlyChest({ chest }) {
   const [error, setError] = useState("");
   const [collection, setCollection] = useState(null);
   const [saved, setSaved] = useState(false);
+  const [otherVideo, setOtherVideo] = useState(false);
   const inputId = useId();
   const openRef = useRef(null);
+  const topRef = useRef(null);
+  const chest = chests.find((c) => c.id === selected) || chests[0];
+  const owned = (id, c = collection) => !!c?.signedIn && c.items.some((i) => i.chest === id && i.unlocked);
 
-  // who's signed in, and whether this chest is already theirs
   useEffect(() => {
     fetch("/api/early/me").then((r) => r.json()).then((c) => {
       if (!c?.items) return;
       setCollection(c);
-      if (c.signedIn && c.items.some((i) => i.chest === chest.id && i.unlocked)) { setSaved(true); setState("open"); }
+      if (owned(initial, c)) { setSaved(true); setState("open"); }
     }).catch(() => {});
-  }, [chest.id]);
+  }, [initial]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (state === "open" && answer) openRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [state, answer]);
+
+  function pick(id) {
+    setSelected(id); setPicked(true); setTries(0); setError(""); setOtherVideo(false); setAnswer("");
+    const got = owned(id);
+    setSaved(got); setState(got ? "open" : "locked");
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   async function unlock(e) {
     e.preventDefault();
@@ -193,7 +229,9 @@ export default function EarlyChest({ chest }) {
       requestAnimationFrame(() => setState("wrong"));
       return;
     }
-    trackEvent("early_chest_open", { chest: chest.id, tries: tries + 1 });
+    // the answer can belong to another video's chest: open that one
+    if (r.chest && r.chest !== chest.id) { setSelected(r.chest); setOtherVideo(true); }
+    trackEvent("early_chest_open", { chest: r.chest || chest.id, tries: tries + 1 });
     if (r.saved) { setSaved(true); setCollection(r.collection); }
     const calm = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (calm) setState("open");
@@ -207,32 +245,42 @@ export default function EarlyChest({ chest }) {
 
   const opened = state === "opening" || state === "open";
   const signedIn = !!collection?.signedIn;
+  const many = chests.length > 1;
   return (
     <>
-      <div className="tg-early__card">
-        <p className="tg-early__q">From the video: <strong>{chest.question} = ?</strong></p>
+      <div className="tg-early__card" ref={topRef}>
+        <div className="tg-early__video">
+          {chest.cover && <img className="tg-early__cover" src={chest.cover} alt={`The ${chest.video} video`} width="90" height="160" />}
+          <div className="tg-early__video-text">
+            <p className="tg-early__label">{many ? "This chest is for the video" : "From our latest video"}</p>
+            <p className="tg-early__vname">{chest.video}</p>
+            <p className="tg-early__qbig">{chest.question} = ?</p>
+          </div>
+        </div>
         <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} emoji={chest.emoji} />
 
         {!opened && (
           <form className="tg-early__form" onSubmit={unlock} noValidate>
+            <p className="tg-early__how">Type your answer to the <strong>&ldquo;Your turn&rdquo;</strong> question at the end of the video.</p>
             <label htmlFor={inputId} className="tg-sr">Your answer</label>
             <input id={inputId} className="tg-wl__input tg-early__input" inputMode="decimal" autoComplete="off" placeholder="Your answer"
               value={answer} onChange={(e) => { setAnswer(e.target.value); if (state === "wrong") setState("locked"); }} />
             <button className="tb-btn tb-btn--primary tg-early__btn" type="submit" disabled={busy}>{busy ? "…" : "Unlock 🔓"}</button>
+            <p className="tg-early__eg">Just the number, like <strong>1.5</strong></p>
           </form>
         )}
         {error && <p className="tg-early__wrong" role="alert">{error}</p>}
-        {state === "wrong" && <p className="tg-early__wrong" role="alert">Not quite! {tries >= 3 ? <>Hint: {chest.hint}</> : "Have another go."}</p>}
-        {!opened && (
-          <div className="tg-early__watch">
-            <p>Haven&rsquo;t seen the video yet? It&rsquo;s on our TikTok.</p>
-            <SocialLinks variant="icons" />
-          </div>
+        {state === "wrong" && (
+          <p className="tg-early__wrong" role="alert">
+            Not quite! {tries < 3 ? "Have another go." : picked ? <>Hint: {chest.hint}</> : <>Check the &ldquo;Your turn&rdquo; question at the end of the video, or pick your video below 👇</>}
+          </p>
         )}
+        {!opened && <p className="tg-early__prize">🔒 Unlocks: a new accessory for Quinn</p>}
         {state === "opening" && <p className="tg-early__click" role="status">Click! 🔓</p>}
 
         {state === "open" && (
           <div className="tg-early__open" ref={openRef}>
+            {otherVideo && <p className="tg-early__found">That&rsquo;s the answer from the <strong>{chest.video}</strong> video! 🎉</p>}
             <div className="tg-treasure tg-treasure--item">
               <span className="tg-treasure__emoji" aria-hidden="true">{chest.emoji}</span>
               <div>
@@ -244,7 +292,14 @@ export default function EarlyChest({ chest }) {
             {!saved && !signedIn && <SignIn chest={chest} answer={answer} onDone={(c) => { setCollection(c); setSaved(true); }} />}
           </div>
         )}
+        {!opened && (
+          <div className="tg-early__watch">
+            <p>Haven&rsquo;t seen the video yet? It&rsquo;s on our TikTok.</p>
+            <SocialLinks variant="icons" />
+          </div>
+        )}
       </div>
+      <Picker chests={chests} current={chest.id} onPick={pick} />
       {signedIn && <Collection data={collection} current={chest.id} onSignOut={signOut} />}
     </>
   );

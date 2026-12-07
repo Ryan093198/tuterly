@@ -34,8 +34,10 @@ export const metadata = {
 
 export default async function Early({ searchParams }) {
   const params = (await searchParams) || {};
-  const chests = await liveChests().catch(() => []);
-  const chest = chests.find((c) => c.id === params.chest) || chests[0];
+  const chests = (await liveChests().catch(() => [])).map((c) => ({
+    id: c.id, video: c.video, question: c.question, hint: c.hint, name: c.item_name, emoji: c.item_emoji, cover: c.cover,
+  }));
+  const fromLink = chests.find((c) => c.id === params.chest);
   return (
     <div className="tg">
       <GlobalHeader />
@@ -45,7 +47,7 @@ export default async function Early({ searchParams }) {
             <p className="tb-eyebrow">Early access</p>
             <h1 className="tb-h1 tg-early__title">Unlock the treasure chest 🗝️</h1>
             <p className="tb-lead">Every video ends with a question. Its answer opens a chest with a new accessory for Quinn.</p>
-            {chest ? <EarlyChest chest={{ id: chest.id, video: chest.video, question: chest.question, hint: chest.hint, name: chest.item_name, emoji: chest.item_emoji }} /> : <p className="tb-lead">The next chest is on its way. Check back after our next video!</p>}
+            {chests.length ? <EarlyChest chests={chests} initial={(fromLink || chests[0]).id} pickedAtStart={!!fromLink} /> : <p className="tb-lead">The next chest is on its way. Check back after our next video!</p>}
           </div>
         </section>
       </main>

@@ -374,3 +374,21 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-collection__code { margin: 16px 0 6px; font-size: 15px; display: grid; gap: 2px; }
 .tg-collection__code strong { font-size: 20px; letter-spacing: 2px; color: #0A86AE; }
 .tg-collection__code span { font-size: 13px; color: var(--muted, #5B6670); }
+/* one link for every video: the video at the top, clear instructions, the picker */
+.tg-early__video { display: flex; align-items: center; gap: 14px; text-align: left; padding: 10px; border-radius: 20px; background: #F2F8FA; }
+.tg-early__cover { width: 72px; height: 128px; object-fit: cover; border-radius: 12px; flex: none; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18); }
+.tg-early__label { margin: 0; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted, #5B6670); }
+.tg-early__vname { margin: 2px 0 4px; font-size: 17px; font-weight: 900; }
+.tg-early__qbig { margin: 0; display: inline-block; padding: 4px 14px; border-radius: 14px; background: #FFF3C4; color: #4A3200; font-size: 30px; font-weight: 900; }
+.tg-early__how { flex-basis: 100%; margin: 0 0 4px; font-size: 15px; }
+.tg-early__eg { flex-basis: 100%; margin: 2px 0 0; font-size: 13px; color: var(--muted, #5B6670); }
+.tg-early__prize { margin: 14px 0 0; font-size: 14px; font-weight: 800; color: #5B33B5; }
+.tg-picker { margin: 26px auto 0; max-width: 560px; text-align: center; }
+.tg-picker__title { margin: 0 0 10px; font-weight: 900; }
+.tg-picker__row { list-style: none; margin: 0; padding: 4px; display: flex; gap: 10px; overflow-x: auto; }
+.tg-picker__item { display: grid; justify-items: center; gap: 4px; width: 120px; padding: 8px; border-radius: 16px; border: 3px solid #DCE5EC; background: var(--card, #fff); cursor: pointer; font: inherit; }
+.tg-picker__item:hover { border-color: #1C9EB4; }
+.tg-picker__item img, .tg-picker__blank { width: 72px; height: 128px; object-fit: cover; border-radius: 10px; }
+.tg-picker__blank { display: grid; place-items: center; background: #F2F5F8; font-size: 30px; font-weight: 900; color: #9AA5B0; }
+.tg-picker__q { font-weight: 900; font-size: 15px; }
+.tg-picker__v { font-size: 12px; color: var(--muted, #5B6670); }
