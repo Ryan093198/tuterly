@@ -435,3 +435,22 @@ img.tg-item__emoji { width: 52px; height: auto; margin: 0 auto; }
 .tg-unlock__btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #B86E00; }
 @media (max-width: 420px) { .tg-unlock { padding: 14px; gap: 12px; } .tg-unlock__chest { font-size: 38px; } .tg-unlock__title { font-size: 17px; } .tg-unlock__btn { padding: 0 14px; } }
 @media (prefers-reduced-motion: reduce) { .tg-unlock__chest { animation: none; } .tg-unlock__btn:active { transform: none; } }
+
+/* hero without the phone (Ryan, 8 Dec): the words on the left, the waitlist card on the right;
+   the iPhone loop moved down into the closing waitlist card */
+@media (min-width: 1000px) {
+  .tg-hero__grid--wl { grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+  .tg-hero__grid--wl .tg-hero__copy { display: block; }
+  .tg-hero__grid--wl .tg-hero__title { font-size: clamp(52px, 3.2vw + 14px, 72px); margin-bottom: 18px; }
+  .tg-hero__grid--wl .tb-lead { font-size: 20px; margin: 0; }
+  .tg-hero__grid--wl > .tg-hero__wl { margin-top: 0; max-width: none; }
+}
+.tg-wl-card--flow { gap: 0; }
+.tg-wl-card__flow { width: 100%; max-width: 360px; margin: 26px auto 0; }
+@media (min-width: 900px) {
+  .tg-wl-card--flow { grid-template-columns: 1fr 0.9fr; align-items: center; gap: 48px; text-align: left; justify-items: stretch; }
+  .tg-wl-card--flow .tg-wl-card__quinn { grid-column: 1 / -1; justify-self: center; }
+  .tg-wl-card--flow .tb-lead { margin-left: 0; }
+  .tg-wl-card--flow .tg-wl__who { justify-content: flex-start; }
+  .tg-wl-card__flow { max-width: 440px; margin: 0; justify-self: end; }
+}
