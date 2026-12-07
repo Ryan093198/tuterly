@@ -349,3 +349,28 @@ a.tg-soon strong { color: var(--brand-text); }
   .tg-chest--open .tg-chest__loot--key { opacity: 1; transform: translate(-130px, -40px) rotate(-18deg); }
   .tg-chest--open .tg-chest__loot--gift { opacity: 1; transform: translate(115px, -55px) rotate(10deg); }
 }
+/* the early collection: sign-in steps and the grid */
+.tg-treasure--item { margin: 6px 0 4px; background: linear-gradient(135deg, #E6FBFF, #C9F1F7); border: 3px solid #1C9EB4; box-shadow: 0 4px 0 #0A86AE; text-align: left; }
+.tg-early__signin { margin-top: 22px; display: grid; gap: 10px; }
+.tg-early__sub { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted, #5B6670); }
+.tg-early__who { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tg-early__who .tg-wl__chip { cursor: pointer; font: inherit; font-weight: 800; }
+.tg-early__step { display: grid; gap: 10px; justify-items: center; }
+.tg-early__step .tg-wl__input { width: 100%; max-width: 340px; }
+.tg-early__code { letter-spacing: 6px; }
+.tg-early__link { background: none; border: 0; padding: 4px; font: inherit; font-size: 14px; font-weight: 700; color: var(--brand, #0A86AE); cursor: pointer; text-decoration: underline; }
+.tg-collection { margin: 32px auto 0; max-width: 560px; text-align: center; }
+.tg-collection .tg-early__sub { margin: 6px 0 16px; }
+.tg-collection__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.tg-item { display: grid; justify-items: center; gap: 2px; padding: 14px 8px 12px; border-radius: 18px; background: var(--card, #fff); border: 3px solid #DCE5EC; }
+.tg-item__emoji { font-size: 38px; line-height: 1.1; }
+.tg-item__name { font-weight: 900; font-size: 14px; }
+.tg-item__video { font-size: 12px; color: var(--muted, #5B6670); }
+.tg-item--got { border-color: #1C9EB4; box-shadow: 0 3px 0 #0A86AE; }
+.tg-item--legend { border-color: #E8A317; background: linear-gradient(135deg, #FFF6CC, #FFE08A); box-shadow: 0 3px 0 #B87A00; }
+.tg-item--locked { background: #F2F5F8; border-style: dashed; }
+.tg-item--locked .tg-item__emoji { color: #9AA5B0; font-weight: 900; }
+.tg-item--now { outline: 3px solid #FFC800; outline-offset: 2px; }
+.tg-collection__code { margin: 16px 0 6px; font-size: 15px; display: grid; gap: 2px; }
+.tg-collection__code strong { font-size: 20px; letter-spacing: 2px; color: #0A86AE; }
+.tg-collection__code span { font-size: 13px; color: var(--muted, #5B6670); }
