@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+  <!-- VIP shades: Quinn's item from the squares-in-the-90s video (the VIP room). Gold-rimmed bouncer sunglasses with a star. -->
+  <defs>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E0A800"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3A6E"/><stop offset="1" stop-color="#14101F"/></linearGradient>
+  </defs>
+  <g fill="#FF86D0" opacity="0.9"><path d="M160 22 L172 58 L210 58 L180 80 L192 116 L160 94 L128 116 L140 80 L110 58 L148 58 Z"/></g>
+  <path d="M28 152 L6 136 M292 152 L314 136" stroke="#B47B00" stroke-width="14" stroke-linecap="round"/>
+  <g stroke="#8A5A00" stroke-width="6" stroke-linejoin="round">
+    <path d="M20 132 H146 V176 Q146 226 90 226 Q26 226 20 176 Z" fill="url(#r)"/>
+    <path d="M174 132 H300 V176 Q294 226 230 226 Q174 226 174 176 Z" fill="url(#r)"/>
+    <path d="M36 146 H132 V176 Q132 210 90 210 Q40 210 36 176 Z" fill="url(#l)"/>
+    <path d="M188 146 H284 V176 Q280 210 230 210 Q188 210 188 176 Z" fill="url(#l)"/>
+    <path d="M146 146 Q160 136 174 146" fill="none" stroke-width="12" stroke="#B47B00"/>
+  </g>
+  <path d="M52 162 L82 162 M204 162 L234 162" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+  <rect x="122" y="236" width="76" height="34" rx="12" fill="#2C1A4E"/><text x="160" y="261" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="24" fill="#FFE45C">VIP</text>
+</svg>
