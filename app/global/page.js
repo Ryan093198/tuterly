@@ -60,6 +60,14 @@ export default function GlobalHome() {
         <section className="tg-hero">
           <div className="tb-wrap tg-hero__grid">
             <div className="tg-hero__copy">
+              {/* for people arriving from a video's "Your turn" question: its answer opens a chest at /early */}
+              <a className="tg-fromvideo" href="/early">
+                <span className="tg-fromvideo__icon" aria-hidden="true">🎁</span>
+                <span>
+                  <span className="tg-fromvideo__q">Got an answer from one of our TikTok or Instagram videos?</span>
+                  <strong>Type it in here to unlock your reward →</strong>
+                </span>
+              </a>
               <p className="tb-eyebrow">The Tuterly app · coming soon</p>
               <h1 className="tb-h1 tg-hero__title">
                 The math app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
