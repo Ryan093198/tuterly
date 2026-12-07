@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Reading a temperature graph",
+   "question": "A line graph shows the temperature in a country town over one autumn day. The plotted points are joined with straight lines:\n\n| Time | Temperature (°C) |\n|---|---|\n| 6 am | $8$ |\n| 9 am | $12$ |\n| 12 pm | $18$ |\n| 3 pm | $21$ |\n| 6 pm | $15$ |\n| 9 pm | $11$ |\n\n(a) What was the temperature at 3 pm? (b) By how much did it rise from 6 am to 3 pm? (c) In which 3-hour period did it rise the most? (d) In which 3-hour period did it fall the most, and by how much?",
+   "solution": "**Key idea:** Read each value against the scale, then compare the **change** between neighbouring readings. All the readings are $3$ hours apart, so the biggest change is the steepest section.\n\n1. (a) At 3 pm the graph is at $21°$C.\n2. (b) $21 - 8 = 13$ degrees.\n3. (c) Changes while rising: 6 am to 9 am $+4$, 9 am to 12 pm $+6$, 12 pm to 3 pm $+3$. The biggest rise is $6$ degrees, from 9 am to 12 pm, so that section is the steepest going up.\n4. (d) Changes while falling: 3 pm to 6 pm $15 - 21 = -6$, 6 pm to 9 pm $11 - 15 = -4$. The biggest fall is $6$ degrees, from 3 pm to 6 pm.\n5. Notice the hottest time (3 pm) is not where the temperature changes fastest. Height and steepness tell you different things.\n\n**Answer:** (a) $21°$C (b) $13$ degrees (c) 9 am to 12 pm (d) 3 pm to 6 pm, a fall of $6$ degrees",
+   "answer": "(a) $21°$C (b) $13$ degrees (c) 9 am to 12 pm (d) 3 pm to 6 pm, $6$ degrees"
+  },
+  {
+   "title": "A straight-line graph and its rate",
+   "question": "A rainwater tank is drained for the garden. Its graph is a straight line from ($0$ min, $600$ L) to ($40$ min, $0$ L).\n\n(a) At what rate does the water drain? (b) How much water is left after $12$ minutes? (c) When are there $240$ L left?",
+   "solution": "**Key idea:** A straight line means the quantity changes by the same amount every minute. That steady amount is the rate.\n\n1. (a) The tank loses $600$ L in $40$ minutes:\n$$\\text{rate} = \\frac{600}{40} = 15 \\text{ L per minute}$$\n2. (b) In $12$ minutes it loses $15 \\times 12 = 180$ L, so\n$$600 - 180 = 420 \\text{ L are left}$$\n3. (c) To get down to $240$ L, the tank must lose $600 - 240 = 360$ L:\n$$\\frac{360}{15} = 24 \\text{ minutes}$$\n4. Check (c) on the graph: $24$ minutes is $\\frac{24}{40} = \\frac{3}{5}$ of the way along, and $\\frac{3}{5}$ of $600$ L gone leaves $240$ L. ✓\n\n**Answer:** (a) $15$ L per minute (b) $420$ L (c) after $24$ minutes",
+   "answer": "(a) $15$ L/min (b) $420$ L (c) $24$ minutes"
+  },
+  {
+   "title": "Estimating between points and describing the trend",
+   "question": "Ari measures a seedling every week and plots its height on a line graph:\n\n| Week | Height (cm) |\n|---|---|\n| $0$ | $2$ |\n| $1$ | $5$ |\n| $2$ | $9$ |\n| $3$ | $14$ |\n| $4$ | $18$ |\n| $5$ | $20$ |\n| $6$ | $21$ |\n\n(a) In which week did the seedling grow the most? (b) Estimate its height at $3\\frac{1}{2}$ weeks. (c) Describe how the growth changes over the six weeks.",
+   "solution": "**Key idea:** Find the growth in each week by subtracting neighbouring heights. To estimate between two points joined by a straight line, go the same fraction of the way between their values.\n\n1. Weekly growth: $3, 4, 5, 4, 2, 1$ cm.\n2. (a) The largest is $5$ cm, from week $2$ to week $3$ (the steepest section).\n3. (b) $3\\frac{1}{2}$ weeks is halfway between week $3$ ($14$ cm) and week $4$ ($18$ cm):\n$$\\frac{14 + 18}{2} = 16 \\text{ cm}$$\nThis is an estimate, because the graph assumes steady growth between measurements.\n4. (c) The height increases every week. The growth speeds up until week $3$, then slows down, and the graph gets flatter from week $4$ to week $6$.\n\n**Answer:** (a) Week $2$ to week $3$ ($5$ cm) (b) about $16$ cm (c) always growing, fastest in the middle, then slowing down",
+   "answer": "(a) Week 2 to 3 (b) about $16$ cm (c) growth speeds up, then slows"
+  },
+  {
+   "title": "Comparing two lines on the same axes",
+   "question": "Two mobile plans are graphed with data used (GB) on the horizontal axis and the monthly cost ($) on the vertical axis.\n\n- Plan A is a straight line starting at $\\$10$ for $0$ GB and rising $\\$5$ for every GB.\n- Plan B is a flat line at $\\$40$.\n\n(a) Which plan is cheaper for $4$ GB, and by how much? (b) Where do the two lines cross, and what does that point mean? (c) Which plan is cheaper for $8$ GB?",
+   "solution": "**Key idea:** The lower line is the cheaper plan. Where the lines cross, the plans cost the same.\n\n1. (a) Plan A at $4$ GB: $10 + 5 \\times 4 = \\$30$. Plan B: $\\$40$. Plan A is cheaper by $40 - 30 = \\$10$.\n2. (b) The lines cross where Plan A also costs $\\$40$:\n$$10 + 5g = 40$$\n$$5g = 30$$\n$$g = 6$$\nThey cross at ($6$ GB, $\\$40$): both plans cost $\\$40$ for $6$ GB of data.\n3. (c) Plan A at $8$ GB: $10 + 5 \\times 8 = \\$50$, which is more than $\\$40$, so Plan B is cheaper.\n4. Reading the graph: Plan A's line is below Plan B's line to the left of $6$ GB and above it to the right.\n\n**Answer:** (a) Plan A, by $\\$10$ (b) at $6$ GB, where both cost $\\$40$ (c) Plan B",
+   "answer": "(a) Plan A, $\\$10$ cheaper (b) $6$ GB, both $\\$40$ (c) Plan B"
+  },
+  {
+   "title": "Matching a graph to a story",
+   "question": "Kai's bath is graphed with time on the horizontal axis and water depth on the vertical axis. Describe what is happening in each section:\n\n- Section 1: a straight line rising steadily from $0$ cm to $30$ cm.\n- Section 2: a vertical jump from $30$ cm to $36$ cm.\n- Section 3: a horizontal line at $36$ cm.\n- Section 4: a vertical drop from $36$ cm to $30$ cm.\n- Section 5: a straight line falling to $0$ cm.",
+   "solution": "**Key idea:** Rising means the depth is increasing, falling means decreasing, and flat means no change. A sudden jump or drop is a change that happens almost instantly.\n\n1. Section 1: the taps are on and the bath fills at a steady rate to $30$ cm.\n2. Section 2: the depth jumps by $36 - 30 = 6$ cm at once, so Kai gets into the bath.\n3. Section 3: the depth stays at $36$ cm, so Kai is sitting in the bath with the taps off. The water is not empty, it is just not changing.\n4. Section 4: a sudden drop of $6$ cm, so Kai gets out.\n5. Section 5: the plug is pulled and the water drains steadily to $0$ cm.\n\n**Answer:** Fills, Kai gets in, soaks, gets out, the bath drains.",
+   "answer": "Fills, Kai gets in, soaks, gets out, drains"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Assuming each grid line is worth 1",
+   "wrong": "A vertical axis goes up in $5$s. A point is $3$ grid lines above $0$, and a student reads it as $3$.",
+   "fix": "Check the scale first. Each grid line is worth $5$, so the point is at $3 \\times 5 = 15$."
+  },
+  {
+   "title": "Mixing up highest with steepest",
+   "wrong": "\"The temperature rose fastest at 3 pm, because that's the highest point.\"",
+   "fix": "The highest point is the largest **value**. The fastest change is the **steepest** section. In the temperature example the biggest rise was 9 am to 12 pm ($6$ degrees), not at 3 pm."
+  },
+  {
+   "title": "Reading a flat section as zero",
+   "wrong": "\"The battery graph is flat from 12 pm to 1 pm, so the battery was at $0\\%$.\"",
+   "fix": "Flat means **no change**. The battery stays at whatever value the flat line sits at, such as $70\\%$."
+  },
+  {
+   "title": "Reading the wrong axis",
+   "wrong": "Asked \"When were there $240$ L left?\", a student finds $240$ on the time axis.",
+   "fix": "Find $240$ on the axis for the quantity you know (litres), go across to the line, then down to the time axis. That gives $24$ minutes."
+  },
+  {
+   "title": "Treating an estimate as exact",
+   "wrong": "\"The seedling was exactly $16$ cm tall at $3\\frac{1}{2}$ weeks.\"",
+   "fix": "It was only measured at whole weeks. Reading between points assumes steady growth, so say \"about $16$ cm\"."
+  }
+ ],
+ "practice": {
+  "question": "Zoe's phone battery is shown on a line graph. The points are joined with straight lines:\n\n| Time | Battery (%) |\n|---|---|\n| 8 am | $100$ |\n| 10 am | $80$ |\n| 12 pm | $70$ |\n| 1 pm | $70$ |\n| 3 pm | $40$ |\n\n(a) What was the battery level at 10 am? (b) During which period was the phone not being used? (c) How many percentage points did the battery drop from 8 am to 3 pm? (d) In which period did it drain fastest, and at what rate per hour?",
+  "answer": "(a) $80\\%$ (b) 12 pm to 1 pm (c) $60$ percentage points (d) 1 pm to 3 pm, $15$ percentage points per hour",
+  "solution": "**Key idea:** A flat section means no change. To compare how fast it drains, divide each drop by the time it took, because the gaps are not all the same length.\n\n1. (a) At 10 am the battery is at $80\\%$.\n2. (b) From 12 pm to 1 pm it stays at $70\\%$, so the phone wasn't being used.\n3. (c) $100 - 40 = 60$ percentage points.\n4. (d) Drain rates:\n   - 8 am to 10 am: $20 \\div 2 = 10$ per hour\n   - 10 am to 12 pm: $10 \\div 2 = 5$ per hour\n   - 1 pm to 3 pm: $30 \\div 2 = 15$ per hour\n5. The fastest is 1 pm to 3 pm, at $15$ percentage points per hour.\n\n**Answer:** (a) $80\\%$ (b) 12 pm to 1 pm (c) $60$ percentage points (d) 1 pm to 3 pm, $15$ per hour"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you interpret a line graph?",
+  "a": "Check what each axis measures and the scale of each grid line. Read values by going from one axis to the line and across to the other. A line going up means the quantity is increasing, going down means decreasing, and flat means it isn't changing. The steeper the section, the faster the change, and the rate for a straight section is the change in the vertical value divided by the change in the horizontal value."
+ },
+ "turn": {
+  "question": "A taxi fare graph is a straight line from ($0$ km, $\\$4$) to ($10$ km, $\\$24$). What is the fare for a $6$ km trip?",
+  "kind": "number",
+  "accept": {
+   "value": 16,
+   "tol": 0,
+   "unit": "dollars"
+  },
+  "answer_display": "$\\$16$",
+  "hint": "Work out how much the fare goes up for each kilometre, then add that many kilometres' worth to the starting \\$4.",
+  "solution": "**Key idea:** A straight line rises by the same amount for every kilometre.\n\n1. From $0$ km to $10$ km the fare rises $24 - 4 = \\$20$, so it goes up $20 \\div 10 = \\$2$ per km.\n2. For $6$ km: $$4 + 2 \\times 6 = 4 + 12 = 16$$\n3. Check: $6$ km is $\\frac{6}{10}$ of the way along, and $\\frac{6}{10}$ of the $\\$20$ rise is $\\$12$. ✓\n\n**Answer:** $\\$16$"
+ },
+ "turn_checked": {
+  "my_answer": "16",
+  "attempts": 1
+ }
+}
