@@ -13,7 +13,7 @@ import "../global.css";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Unlock the treasure chest | Tuterly";
-const DESCRIPTION = "Got the answer from our latest math video? Type it in to open Quinn's treasure chest and collect an accessory for the Tuterly app.";
+const DESCRIPTION = "Got the answer to the question at the end of our TikTok or Instagram video? Type it in to open Quinn's treasure chest and unlock an exclusive item for the Tuterly app.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -44,9 +44,9 @@ export default async function Early({ searchParams }) {
       <main>
         <section className="tg-hero tg-early">
           <div className="tb-wrap tb-wrap--narrow">
-            <p className="tb-eyebrow">Early access</p>
+            <p className="tb-eyebrow">From our TikTok &amp; Instagram videos</p>
             <h1 className="tb-h1 tg-early__title">Unlock the treasure chest 🗝️</h1>
-            <p className="tb-lead">Every video ends with a question. Its answer opens a chest with a new accessory for Quinn.</p>
+            <p className="tb-lead">Each of our TikTok and Instagram videos ends with a &ldquo;Your turn&rdquo; question. Type your answer below to open that video&rsquo;s chest and unlock an exclusive item for Quinn, yours when the app launches.</p>
             {chests.length ? <EarlyChest chests={chests} initial={(fromLink || chests[0]).id} pickedAtStart={!!fromLink} /> : <p className="tb-lead">The next chest is on its way. Check back after our next video!</p>}
           </div>
         </section>

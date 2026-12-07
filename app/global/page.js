@@ -75,6 +75,14 @@ export default function GlobalHome() {
               <div className="tg-hero__wl" id="waitlist">
                 <GlobalWaitlist />
               </div>
+              {/* for people arriving from a video's "Your turn" question: its answer opens a chest at /early */}
+              <a className="tg-fromvideo" href="/early">
+                <span className="tg-fromvideo__icon" aria-hidden="true">🎁</span>
+                <span>
+                  <span className="tg-fromvideo__q">Got an answer from one of our TikTok or Instagram videos?</span>
+                  <strong>Type it in here to unlock your reward →</strong>
+                </span>
+              </a>
             </div>
             {/* the whole flow on one iPhone: watch a lesson, try a question, win a reward for Quinn
                 (an 18.5-second silent loop, tuterly-videos/quinn-flow-hero) */}
