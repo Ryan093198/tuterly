@@ -401,7 +401,7 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-picker__watch { font-size: 13px; font-weight: 800; color: #0A86AE; }
 
 /* homepage: the way in for people who have an answer from a video (-> /early) */
-.tg-fromvideo { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 18px; border-radius: 18px; background: var(--card); border: 2px solid var(--border); text-decoration: none; color: inherit; box-shadow: 0 4px 0 var(--border); transition: transform .12s ease, box-shadow .12s ease; }
+.tg-fromvideo { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 14px 18px; border-radius: 18px; background: var(--card); border: 2px solid var(--border); text-decoration: none; color: inherit; box-shadow: 0 4px 0 var(--border); transition: transform .12s ease, box-shadow .12s ease; }
 .tg-fromvideo:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--border); }
 .tg-fromvideo:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--border); }
 .tg-fromvideo__icon { font-size: 30px; line-height: 1; flex: none; }
