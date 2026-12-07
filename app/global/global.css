@@ -248,9 +248,11 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-tab:hover { background: var(--brand-soft); }
 .tg-tab.is-on { background: var(--brand-soft); color: var(--brand-foreground); }
 @media (max-width: 420px) { .tg-tabs { margin-left: 6px; gap: 2px; } .tg-tab { padding: 7px 9px; font-size: 14px; } }
+.tg-tab { white-space: nowrap; }
+.tg-hero__copy { min-width: 0; }
 .tg-tab--unlock { background: #FFE08A; color: #6B4200; box-shadow: 0 3px 0 #E0A92E; margin-left: 4px; }
 .tg-tab--unlock:hover, .tg-tab--unlock.is-on { background: #FFD45C; color: #6B4200; }
-@media (max-width: 420px) { .tg-tab__word { display: none; } .tg-tab--unlock { padding: 7px 10px; } }
+@media (max-width: 420px) { .tg-tab__word { display: none; } .tg-tab--unlock { padding: 7px 10px; } .tg-tab--home { display: none; } }
 
 /* the cheat-sheet sign-up box */
 .tg-gate { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); overflow: auto; width: min(460px, calc(100vw - 32px)); border: 3px solid var(--brand); border-radius: 26px; padding: 30px 22px 22px; background: var(--card); color: var(--foreground); box-shadow: 0 6px 0 var(--brand-edge); text-align: center; }
@@ -426,7 +428,7 @@ img.tg-item__emoji { width: 52px; height: auto; margin: 0 auto; }
 .tg-unlock__tag { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #9A6400; }
 .tg-unlock__title { display: block; margin: 2px 0 10px; font-family: var(--font-display); font-weight: 900; font-size: 19px; line-height: 1.2; color: #3B2600; }
 .tg-unlock__row { display: flex; gap: 8px; }
-.tg-unlock__input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; border: 2px solid #E7C46A; background: #fff; font: inherit; font-weight: 800; font-size: 18px; color: #18181b; }
+.tg-unlock__input { flex: 1 1 0; width: 0; min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; border: 2px solid #E7C46A; background: #fff; font: inherit; font-weight: 800; font-size: 18px; color: #18181b; }
 .tg-unlock__input:focus { outline: none; border-color: #C98A00; box-shadow: 0 0 0 3px rgba(233, 170, 30, .3); }
 .tg-unlock__btn { flex: none; height: 48px; padding: 0 18px; border: 0; border-radius: 14px; background: #F59E0B; color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 17px; cursor: pointer; box-shadow: 0 4px 0 #B86E00; }
 .tg-unlock__btn:hover { background: #F7A91F; }
