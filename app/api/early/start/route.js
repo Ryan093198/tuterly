@@ -6,9 +6,9 @@ import { sendEarlyCodeEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 
-// POST /api/early/start { email, who: "student" | "under13" | "parent" }
-//   Emails a six-digit sign-in code. For an under-13 the email is a parent's, and
-//   the code (and anything after it) goes to the parent.
+// POST /api/early/start { email }
+//   Emails a six-digit sign-in code. There is no age question; collectors who signed up
+//   through the old under-13 route keep their parent-worded email.
 export async function POST(request) {
   let body;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "expected json body" }, { status: 400 }); }
@@ -21,15 +21,13 @@ export async function POST(request) {
   }
   const email = normaliseEmail(body.email);
   if (!email) return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
-  const who = ["student", "under13", "parent"].includes(body.who) ? body.who : null;
-  if (!who) return NextResponse.json({ error: "Please tell us who's signing up." }, { status: 400 });
 
   const db = createAdminClient();
   let { data: c } = await db.from("early_collectors").select("id, signer, under_13").eq("email", email).maybeSingle();
   if (!c) {
     for (let i = 0; i < 4 && !c; i++) {
       const { data, error } = await db.from("early_collectors")
-        .insert({ email, signer: who === "student" ? "student" : "parent", under_13: who === "under13", claim_code: newClaimCode() })
+        .insert({ email, signer: "student", under_13: false, claim_code: newClaimCode() })
         .select("id, signer, under_13").single();
       if (data) c = data;
       else if (error?.code === "23505") {
@@ -37,9 +35,6 @@ export async function POST(request) {
         if (again.data) c = again.data;
       } else if (error) { console.error("[early/start] insert", error.message); break; }
     }
-  } else if (who === "under13" && !c.under_13) {
-    await db.from("early_collectors").update({ under_13: true, signer: "parent" }).eq("id", c.id);
-    c.under_13 = true;
   }
   if (!c) return NextResponse.json({ error: "Sorry, something went wrong. Please try again later." }, { status: 500 });
 

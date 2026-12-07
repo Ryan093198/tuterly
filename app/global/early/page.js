@@ -7,7 +7,7 @@ import "../global.css";
 
 // tuterly.app/early (proxy.js rewrites it here). Each video ends with a "Your turn" question; its
 // answer opens that video's treasure chest, which holds an accessory for Quinn. Signed-in visitors
-// (an emailed code; a parent's email for under-13s) build a collection that the app hands over at
+// (an emailed code, no age question) build a collection that the app hands over at
 // launch. The chests live in the early_chests table; see lib/early.js.
 
 export const dynamic = "force-dynamic";
