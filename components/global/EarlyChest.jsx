@@ -10,11 +10,17 @@ import { trackEvent } from "@/lib/analytics";
 // otherwise a short sign-in (who's collecting, an email, the emailed code) saves it. Under-13s use a
 // parent's email. The collection grid below shows every video's accessory, collected or not.
 
-function Chest({ state, emoji }) {
+// An item's picture: its drawing when it has one (item_image), otherwise its emoji.
+function ItemArt({ image, emoji, className }) {
+  if (image) return <img className={`${className} tg-itemart`} src={image} alt="" width="120" height="112" />;
+  return <span className={className}>{emoji}</span>;
+}
+
+function Chest({ state, emoji, image }) {
   return (
     <div className={`tg-chest tg-chest--${state}`} aria-hidden="true">
       <div className="tg-chest__rays" />
-      <span className="tg-chest__loot tg-chest__loot--key">{emoji}</span>
+      <ItemArt className="tg-chest__loot tg-chest__loot--key" image={image} emoji={emoji} />
       <span className="tg-chest__loot tg-chest__loot--gift">✨</span>
       <svg className="tg-chest__svg" viewBox="0 0 300 260">
         <defs>
@@ -141,7 +147,7 @@ function Collection({ data, current, onSignOut }) {
         </li>
         {data.items.map((i) => (
           <li key={i.chest} className={`tg-item ${i.unlocked ? "tg-item--got" : "tg-item--locked"} ${i.chest === current ? "tg-item--now" : ""}`}>
-            <span className="tg-item__emoji">{i.unlocked ? i.emoji : "?"}</span>
+            {i.unlocked ? <ItemArt className="tg-item__emoji" image={i.image} emoji={i.emoji} /> : <span className="tg-item__emoji">?</span>}
             <span className="tg-item__name">{i.unlocked ? i.name : "Locked"}</span>
             <span className="tg-item__video">{i.unlocked ? (i.earlyBird ? "⭐ Early bird" : i.video) : <a href={`/early?chest=${i.chest}`}>{i.video}</a>}</span>
           </li>
@@ -156,24 +162,27 @@ function Collection({ data, current, onSignOut }) {
   );
 }
 
-// "Watched a different video?": every other live chest, by its TikTok cover and question
-function Picker({ chests, current, onPick }) {
-  const others = chests.filter((c) => c.id !== current);
-  if (!others.length) return null;
+// Every video with a chest so far, as a reminder of the questions. Nothing to pick: any answer can be
+// typed into the one box, and the server works out which video it's from.
+function Videos({ chests }) {
+  if (chests.length < 2) return null;
   return (
     <div className="tg-picker" id="tg-picker">
-      <p className="tg-picker__title">Watched a different video? Pick it here 👇</p>
+      <p className="tg-picker__title">Every video with a chest so far 👇</p>
       <ul className="tg-picker__row">
-        {others.map((c) => (
-          <li key={c.id}>
-            <button type="button" className="tg-picker__item" onClick={() => onPick(c.id)}>
-              {c.cover ? <img src={c.cover} alt="" width="90" height="160" /> : <span className="tg-picker__blank">?</span>}
-              <span className="tg-picker__q">{c.question} = ?</span>
-              <span className="tg-picker__v">{c.video}</span>
-            </button>
-            {c.url && <a className="tg-picker__watch" href={c.url} target="_blank" rel="noopener noreferrer">▶ Watch</a>}
-          </li>
-        ))}
+        {chests.map((c) => {
+          const inner = (<>
+            {c.cover ? <img src={c.cover} alt="" width="90" height="160" /> : <span className="tg-picker__blank">?</span>}
+            <span className="tg-picker__q">{c.question} = ?</span>
+            <span className="tg-picker__v">{c.video}</span>
+          </>);
+          return (
+            <li key={c.id}>
+              {c.url ? <a className="tg-picker__item" href={c.url} target="_blank" rel="noopener noreferrer">{inner}</a> : <div className="tg-picker__item tg-picker__item--static">{inner}</div>}
+              {c.url && <a className="tg-picker__watch" href={c.url} target="_blank" rel="noopener noreferrer">▶ Watch</a>}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -181,9 +190,9 @@ function Picker({ chests, current, onPick }) {
 
 export default function EarlyChest({ chests, initial, pickedAtStart }) {
   const [selected, setSelected] = useState(initial);
-  // a hint only makes sense once we know which video they watched: a ?chest= link, a tap in
-  // the picker, or there being only one video so far
-  const [picked, setPicked] = useState(pickedAtStart || chests.length === 1);
+  // a hint only makes sense when we know which video they watched: a ?chest= link, or there
+  // being only one video so far. Otherwise any answer goes in the one box.
+  const picked = pickedAtStart || chests.length === 1;
   const [answer, setAnswer] = useState("");
   const [state, setState] = useState("locked"); // locked | wrong | opening | open
   const [tries, setTries] = useState(0);
@@ -196,6 +205,7 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
   const openRef = useRef(null);
   const topRef = useRef(null);
   const chest = chests.find((c) => c.id === selected) || chests[0];
+  const opened = state === "opening" || state === "open";
   const owned = (id, c = collection) => !!c?.signedIn && c.items.some((i) => i.chest === id && i.unlocked);
 
   useEffect(() => {
@@ -208,13 +218,6 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
   useEffect(() => {
     if (state === "open" && answer) openRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [state, answer]);
-
-  function pick(id) {
-    setSelected(id); setPicked(true); setTries(0); setError(""); setOtherVideo(false); setAnswer("");
-    const got = owned(id);
-    setSaved(got); setState(got ? "open" : "locked");
-    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
   async function unlock(e) {
     e.preventDefault();
@@ -244,31 +247,29 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
     setSaved(false);
   }
 
-  const opened = state === "opening" || state === "open";
   const signedIn = !!collection?.signedIn;
   const many = chests.length > 1;
   return (
     <>
       <div className="tg-early__card" ref={topRef}>
-        <div className="tg-early__video">
+        {(picked || opened) && <div className="tg-early__video">
           {chest.cover && (chest.url
             ? <a className="tg-early__coverlink" href={chest.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch the ${chest.video} video on TikTok`}>
                 <img className="tg-early__cover" src={chest.cover} alt="" width="90" height="160" /><span className="tg-early__play" aria-hidden="true">▶</span>
               </a>
             : <img className="tg-early__cover" src={chest.cover} alt={`The ${chest.video} video`} width="90" height="160" />)}
           <div className="tg-early__video-text">
-            <p className="tg-early__label">{many ? "This chest is for the video" : "From our latest video"}</p>
+            <p className="tg-early__label">{opened ? "The answer from the video" : "From our latest video"}</p>
             <p className="tg-early__vname">{chest.video}</p>
             {chest.url && <a className="tg-early__watchlink" href={chest.url} target="_blank" rel="noopener noreferrer">▶ Watch the video</a>}
             <p className="tg-early__qbig">{chest.question} = ?</p>
-            {many && !opened && <button type="button" className="tg-early__link tg-early__notthis" onClick={() => document.getElementById("tg-picker")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Not this video? Pick yours ↓</button>}
           </div>
-        </div>
-        <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} emoji={chest.emoji} />
+        </div>}
+        <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} emoji={chest.emoji} image={chest.image} />
 
         {!opened && (
           <form className="tg-early__form" onSubmit={unlock} noValidate>
-            <p className="tg-early__how">Type your answer to the <strong>&ldquo;Your turn&rdquo;</strong> question at the end of the video.</p>
+            <p className="tg-early__how">Type your answer to the <strong>&ldquo;Your turn&rdquo;</strong> question at the end of {picked && !many ? "the video" : "any of our videos"}.</p>
             <label htmlFor={inputId} className="tg-sr">Your answer</label>
             <input id={inputId} className="tg-wl__input tg-early__input" inputMode="decimal" autoComplete="off" placeholder="Your answer"
               value={answer} onChange={(e) => { setAnswer(e.target.value); if (state === "wrong") setState("locked"); }} />
@@ -279,17 +280,17 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
         {error && <p className="tg-early__wrong" role="alert">{error}</p>}
         {state === "wrong" && (
           <p className="tg-early__wrong" role="alert">
-            Not quite! {tries < 3 ? "Have another go." : picked ? <>Hint: {chest.hint}</> : <>Check the &ldquo;Your turn&rdquo; question at the end of the video, or pick your video below 👇</>}
+            Not quite! {tries < 3 ? "Have another go." : picked ? <>Hint: {chest.hint}</> : <>Check the &ldquo;Your turn&rdquo; question at the very end of the video. Every question is listed below 👇</>}
           </p>
         )}
-        {!opened && <p className="tg-early__prize">🔒 Unlocks: a new accessory for Quinn</p>}
+        {!opened && <p className="tg-early__prize">🔒 Every video&rsquo;s answer unlocks a different item for Quinn</p>}
         {state === "opening" && <p className="tg-early__click" role="status">Click! 🔓</p>}
 
         {state === "open" && (
           <div className="tg-early__open" ref={openRef}>
-            {otherVideo && <p className="tg-early__found">That&rsquo;s the answer from the <strong>{chest.video}</strong> video! 🎉</p>}
+            {(otherVideo || !picked) && answer && <p className="tg-early__found">That&rsquo;s the answer from the <strong>{chest.video}</strong> video! 🎉</p>}
             <div className="tg-treasure tg-treasure--item">
-              <span className="tg-treasure__emoji" aria-hidden="true">{chest.emoji}</span>
+              <span className="tg-treasure__emoji" aria-hidden="true"><ItemArt className="tg-treasure__art" image={chest.image} emoji={chest.emoji} /></span>
               <div>
                 <p className="tg-treasure__tag">{saved ? "✓ In your collection" : "You found"}</p>
                 <p className="tg-treasure__title">{chest.name}</p>
@@ -299,7 +300,7 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
             {!saved && !signedIn && <SignIn chest={chest} answer={answer} onDone={(c) => { setCollection(c); setSaved(true); }} />}
           </div>
         )}
-        {!opened && (
+        {!opened && picked && (
           <div className="tg-early__watch">
             {chest.url
               ? <p>Haven&rsquo;t seen the video yet? <a href={chest.url} target="_blank" rel="noopener noreferrer">Watch it on TikTok ▶</a></p>
@@ -307,7 +308,7 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
           </div>
         )}
       </div>
-      <Picker chests={chests} current={chest.id} onPick={pick} />
+      <Videos chests={chests} />
       {signedIn && <Collection data={collection} current={chest.id} onSignOut={signOut} />}
     </>
   );

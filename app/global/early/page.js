@@ -35,7 +35,7 @@ export const metadata = {
 export default async function Early({ searchParams }) {
   const params = (await searchParams) || {};
   const chests = (await liveChests().catch(() => [])).map((c) => ({
-    id: c.id, video: c.video, question: c.question, hint: c.hint, name: c.item_name, emoji: c.item_emoji, cover: c.cover, url: c.video_url,
+    id: c.id, video: c.video, question: c.question, hint: c.hint, name: c.item_name, emoji: c.item_emoji, image: c.item_image, cover: c.cover, url: c.video_url,
   }));
   const fromLink = chests.find((c) => c.id === params.chest);
   return (
@@ -47,10 +47,10 @@ export default async function Early({ searchParams }) {
             <p className="tb-eyebrow">From our TikTok &amp; Instagram videos</p>
             <h1 className="tb-h1 tg-early__title">Unlock the treasure chest 🗝️</h1>
             <p className="tb-lead">Each of our TikTok and Instagram videos ends with a &ldquo;Your turn&rdquo; question. Get it right and you unlock an exclusive item for Quinn.</p>
-            {/* the same order the page goes in: the video card, the answer box, then saving the item */}
+            {/* the same order the page goes in: the answer box (any video's answer), the chest, then saving the item */}
             <ol className="tg-early__steps">
-              <li><span>1</span>Check it&rsquo;s the video you watched</li>
-              <li><span>2</span>Type your answer and tap Unlock</li>
+              <li><span>1</span>Type the answer from any of our videos</li>
+              <li><span>2</span>Tap Unlock to open its chest</li>
               <li><span>3</span>Save your item with your email. It&rsquo;s yours when the app launches</li>
             </ol>
             {chests.length ? <EarlyChest chests={chests} initial={(fromLink || chests[0]).id} pickedAtStart={!!fromLink} /> : <p className="tb-lead">The next chest is on its way. Check back after our next video!</p>}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+  <!-- High-five gloves: Quinn's item from the × 5 video. Two sporty gloves meeting in a high five. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33C7D6"/><stop offset="1" stop-color="#1C9EB4"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#FFB800"/></linearGradient>
+    <g id="glove" stroke="#0B5E73" stroke-width="7" stroke-linejoin="round">
+      <rect x="-6" y="96" width="62" height="30" rx="15" fill="url(#g)" transform="rotate(-38 40 112)"/>
+      <rect x="40" y="34" width="27" height="80" rx="13.5" fill="url(#g)"/>
+      <rect x="68" y="18" width="27" height="96" rx="13.5" fill="url(#g)"/>
+      <rect x="96" y="24" width="27" height="90" rx="13.5" fill="url(#g)"/>
+      <rect x="124" y="44" width="25" height="72" rx="12.5" fill="url(#g)"/>
+      <rect x="36" y="84" width="116" height="104" rx="32" fill="url(#g)"/>
+      <path d="M52 92 h86" stroke="#7FE6EE" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <rect x="40" y="176" width="108" height="56" rx="16" fill="url(#c)"/>
+      <path d="M44 198 h100" stroke="#FFFFFF" stroke-width="9" fill="none"/>
+      <path d="M44 214 h100" stroke="#FF4B6E" stroke-width="7" fill="none"/>
+      <circle cx="94" cy="136" r="27" fill="#FFC800"/>
+    </g>
+  </defs>
+  <!-- the burst where they meet -->
+  <g fill="#FFE27A" opacity="0.95">
+    <path d="M160 4 L170 40 L206 22 L184 54 L222 66 L182 74 L192 108 L160 86 L128 108 L138 74 L98 66 L136 54 L114 22 L150 40 Z"/>
+  </g>
+  <g transform="translate(108 178) rotate(14) scale(0.92) translate(-94 -125)"><use href="#glove"/><g transform="translate(94 136)"><text x="0" y="13" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#0B5E73">5</text></g></g>
+  <g transform="translate(212 178) rotate(-14) scale(-0.92 0.92) translate(-94 -125)"><use href="#glove"/><g transform="translate(94 136) scale(-1 1)"><text x="0" y="13" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="38" fill="#0B5E73">5</text></g></g>
+  <g fill="#FFFFFF"><circle cx="160" cy="56" r="6"/><circle cx="96" cy="30" r="4"/><circle cx="226" cy="32" r="5"/></g>
+</svg>

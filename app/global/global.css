@@ -388,6 +388,9 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-picker__row { list-style: none; margin: 0; padding: 4px; display: flex; gap: 10px; overflow-x: auto; }
 .tg-picker__item { display: grid; justify-items: center; gap: 4px; width: 120px; padding: 8px; border-radius: 16px; border: 3px solid #DCE5EC; background: var(--card, #fff); cursor: pointer; font: inherit; }
 .tg-picker__item:hover { border-color: #1C9EB4; }
+a.tg-picker__item { text-decoration: none; color: inherit; }
+.tg-picker__item--static { cursor: default; }
+.tg-picker__item--static:hover { border-color: #DCE5EC; }
 .tg-picker__item img, .tg-picker__blank { width: 72px; height: 128px; object-fit: cover; border-radius: 10px; }
 .tg-picker__blank { display: grid; place-items: center; background: #F2F5F8; font-size: 30px; font-weight: 900; color: #9AA5B0; }
 .tg-picker__q { font-weight: 900; font-size: 15px; }
@@ -414,3 +417,9 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-early__steps li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
 .tg-early__steps span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #0a7088; color: #fff; font-weight: 900; font-size: 15px; }
 .tg-early__notthis { margin-top: 6px; padding: 0; text-align: left; }
+
+/* an item's drawing, where it has one, in place of its emoji */
+img.tg-itemart { display: block; object-fit: contain; }
+img.tg-chest__loot { width: clamp(70px, 20vw, 96px); height: auto; }
+.tg-treasure__emoji img.tg-itemart { width: 62px; height: auto; }
+img.tg-item__emoji { width: 52px; height: auto; margin: 0 auto; }
