@@ -61,13 +61,18 @@ export default function GlobalHome() {
           <div className="tb-wrap tg-hero__grid">
             <div className="tg-hero__copy">
               {/* for people arriving from a video's "Your turn" question: its answer opens a chest at /early */}
-              <a className="tg-fromvideo" href="/early">
-                <span className="tg-fromvideo__icon" aria-hidden="true">🎁</span>
-                <span>
-                  <span className="tg-fromvideo__q">Got an answer from one of our TikTok or Instagram videos?</span>
-                  <strong>Type it in here to unlock your reward →</strong>
-                </span>
-              </a>
+              <form className="tg-unlock" action="/early" method="get">
+                <span className="tg-unlock__chest" aria-hidden="true">🎁</span>
+                <div className="tg-unlock__body">
+                  <p className="tg-unlock__tag">From our TikTok &amp; Instagram videos</p>
+                  <label className="tg-unlock__title" htmlFor="home-answer">Got the answer? Unlock a reward for Quinn</label>
+                  <div className="tg-unlock__row">
+                    <input id="home-answer" name="a" className="tg-unlock__input" inputMode="decimal" autoComplete="off" placeholder="Your answer" maxLength={30} required />
+                    <input type="hidden" name="from" value="home" />
+                    <button className="tg-unlock__btn" type="submit">Unlock 🔓</button>
+                  </div>
+                </div>
+              </form>
               <p className="tb-eyebrow">The Tuterly app · coming soon</p>
               <h1 className="tb-h1 tg-hero__title">
                 The math app you&rsquo;ll <span className="tg-hl">actually want to open.</span>

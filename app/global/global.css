@@ -248,6 +248,9 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-tab:hover { background: var(--brand-soft); }
 .tg-tab.is-on { background: var(--brand-soft); color: var(--brand-foreground); }
 @media (max-width: 420px) { .tg-tabs { margin-left: 6px; gap: 2px; } .tg-tab { padding: 7px 9px; font-size: 14px; } }
+.tg-tab--unlock { background: #FFE08A; color: #6B4200; box-shadow: 0 3px 0 #E0A92E; margin-left: 4px; }
+.tg-tab--unlock:hover, .tg-tab--unlock.is-on { background: #FFD45C; color: #6B4200; }
+@media (max-width: 420px) { .tg-tab__word { display: none; } .tg-tab--unlock { padding: 7px 10px; } }
 
 /* the cheat-sheet sign-up box */
 .tg-gate { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100dvh - 32px); overflow: auto; width: min(460px, calc(100vw - 32px)); border: 3px solid var(--brand); border-radius: 26px; padding: 30px 22px 22px; background: var(--card); color: var(--foreground); box-shadow: 0 6px 0 var(--brand-edge); text-align: center; }
@@ -403,15 +406,6 @@ a.tg-picker__item { text-decoration: none; color: inherit; }
 .tg-picker__row li { display: grid; justify-items: center; gap: 4px; }
 .tg-picker__watch { font-size: 13px; font-weight: 800; color: #0A86AE; }
 
-/* homepage: the way in for people who have an answer from a video (-> /early) */
-.tg-fromvideo { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; padding: 14px 18px; border-radius: 18px; background: var(--card); border: 2px solid var(--border); text-decoration: none; color: inherit; box-shadow: 0 4px 0 var(--border); transition: transform .12s ease, box-shadow .12s ease; }
-.tg-fromvideo:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--border); }
-.tg-fromvideo:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--border); }
-.tg-fromvideo__icon { font-size: 30px; line-height: 1; flex: none; }
-.tg-fromvideo__q { display: block; font-weight: 700; color: var(--muted); font-size: 15px; }
-.tg-fromvideo strong { display: block; color: var(--brand-text); font-weight: 900; font-size: 17px; }
-@media (prefers-reduced-motion: reduce) { .tg-fromvideo, .tg-fromvideo:hover, .tg-fromvideo:active { transition: none; transform: none; } }
-
 /* /early: the three steps, in the order the page goes in */
 .tg-early__steps { list-style: none; margin: 14px auto 22px; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: 460px; text-align: left; }
 .tg-early__steps li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
@@ -423,3 +417,19 @@ img.tg-itemart { display: block; object-fit: contain; }
 img.tg-chest__loot { width: clamp(70px, 20vw, 96px); height: auto; }
 .tg-treasure__emoji img.tg-itemart { width: 62px; height: auto; }
 img.tg-item__emoji { width: 52px; height: auto; margin: 0 auto; }
+
+/* home: the answer box for people arriving from a video's "Your turn" question (it opens the chest at /early) */
+.tg-unlock { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, #FFF6D6, #FFE08A); border: 2px solid #EDBE4E; box-shadow: 0 5px 0 #E0A92E; }
+.tg-unlock__chest { font-size: 46px; line-height: 1; flex: none; animation: tg-unlock-wiggle 3.2s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes tg-unlock-wiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-9deg); } 90% { transform: rotate(8deg); } 94% { transform: rotate(-5deg); } }
+.tg-unlock__body { flex: 1; min-width: 0; }
+.tg-unlock__tag { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #9A6400; }
+.tg-unlock__title { display: block; margin: 2px 0 10px; font-family: var(--font-display); font-weight: 900; font-size: 19px; line-height: 1.2; color: #3B2600; }
+.tg-unlock__row { display: flex; gap: 8px; }
+.tg-unlock__input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; border: 2px solid #E7C46A; background: #fff; font: inherit; font-weight: 800; font-size: 18px; color: #18181b; }
+.tg-unlock__input:focus { outline: none; border-color: #C98A00; box-shadow: 0 0 0 3px rgba(233, 170, 30, .3); }
+.tg-unlock__btn { flex: none; height: 48px; padding: 0 18px; border: 0; border-radius: 14px; background: #F59E0B; color: #fff; font-family: var(--font-display); font-weight: 900; font-size: 17px; cursor: pointer; box-shadow: 0 4px 0 #B86E00; }
+.tg-unlock__btn:hover { background: #F7A91F; }
+.tg-unlock__btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #B86E00; }
+@media (max-width: 420px) { .tg-unlock { padding: 14px; gap: 12px; } .tg-unlock__chest { font-size: 38px; } .tg-unlock__title { font-size: 17px; } .tg-unlock__btn { padding: 0 14px; } }
+@media (prefers-reduced-motion: reduce) { .tg-unlock__chest { animation: none; } .tg-unlock__btn:active { transform: none; } }

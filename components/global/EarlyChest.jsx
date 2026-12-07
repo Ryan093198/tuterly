@@ -167,12 +167,12 @@ function Videos({ chests }) {
   );
 }
 
-export default function EarlyChest({ chests, initial, pickedAtStart }) {
+export default function EarlyChest({ chests, initial, pickedAtStart, prefill = "", from = "" }) {
   const [selected, setSelected] = useState(initial);
   // a hint only makes sense when we know which video they watched: a ?chest= link, or there
   // being only one video so far. Otherwise any answer goes in the one box.
   const picked = pickedAtStart || chests.length === 1;
-  const [answer, setAnswer] = useState("");
+  const [answer, setAnswer] = useState(prefill);
   const [state, setState] = useState("locked"); // locked | wrong | opening | open
   const [tries, setTries] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -198,8 +198,15 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
     if (state === "open" && answer) openRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [state, answer]);
 
+  // an answer typed on another page (the home page's box arrives as ?a=): try it straight away
+  useEffect(() => {
+    if (!prefill) return;
+    trackEvent("early_answer_from", { from: from || "link" });
+    unlock();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   async function unlock(e) {
-    e.preventDefault();
+    e?.preventDefault();
     if (busy || state === "opening" || state === "open" || !answer.trim()) return;
     setBusy(true); setError("");
     let r;

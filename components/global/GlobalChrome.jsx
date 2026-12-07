@@ -56,6 +56,7 @@ export function GlobalHeader({ active }) {
           {[["home", "/", "Home"], ["sheets", "/sheets", "Cheat Sheets"]].map(([id, href, label]) => (
             <a key={id} href={href} className={`tg-tab${active === id ? " is-on" : ""}`} aria-current={active === id ? "page" : undefined}>{label}</a>
           ))}
+          <a href="/early" className={`tg-tab tg-tab--unlock${active === "early" ? " is-on" : ""}`} aria-label="Unlock a reward with a video answer"><span aria-hidden="true">🎁</span><span className="tg-tab__word"> Unlock</span></a>
         </nav>
         <SocialLinks variant="icons" />
       </div>
