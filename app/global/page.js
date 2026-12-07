@@ -60,6 +60,17 @@ export default function GlobalHome() {
         <section className="tg-hero">
           <div className="tb-wrap tg-hero__grid tg-hero__grid--wl">
             <div className="tg-hero__copy">
+              <p className="tb-eyebrow">The Tuterly app · coming soon</p>
+              <h1 className="tb-h1 tg-hero__title">
+                The math app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
+              </h1>
+              <p className="tb-lead">
+                Snap a math question and Quinn walks you through it, then practice until it sticks. Join the waitlist to be
+                first in.
+              </p>
+              <p className="tg-proof">
+                <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">10,000+ followers</a> already learn math with Quinn on TikTok
+              </p>
               {/* for people arriving from a video's "Your turn" question: its answer opens a chest at /early */}
               <form className="tg-unlock" action="/early" method="get">
                 <span className="tg-unlock__chest" aria-hidden="true">🎁</span>
@@ -73,17 +84,6 @@ export default function GlobalHome() {
                   </div>
                 </div>
               </form>
-              <p className="tb-eyebrow">The Tuterly app · coming soon</p>
-              <h1 className="tb-h1 tg-hero__title">
-                The math app you&rsquo;ll <span className="tg-hl">actually want to open.</span>
-              </h1>
-              <p className="tb-lead">
-                Snap a math question and Quinn walks you through it, then practice until it sticks. Join the waitlist to be
-                first in.
-              </p>
-              <p className="tg-proof">
-                <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">10,000+ followers</a> already learn math with Quinn on TikTok
-              </p>
             </div>
             {/* THE WAITLIST: the page's main call to action */}
             <div className="tg-hero__wl" id="waitlist">
