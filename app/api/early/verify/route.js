@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { guardPublicForm } from "@/lib/public-form-guard";
 import { createAdminClient } from "@/lib/supabase-admin";
-import { checkAnswer, collectionFor, newSessionToken, normaliseEmail, sessionCookie, sha256, unlockFor } from "@/lib/early";
+import { matchAnswer, collectionFor, newSessionToken, normaliseEmail, sessionCookie, sha256, unlockFor } from "@/lib/early";
 
 export const runtime = "nodejs";
 
@@ -43,9 +43,9 @@ export async function POST(request) {
   const chestId = typeof body.chest === "string" ? body.chest.slice(0, 40) : "";
   await db.from("social_signups").insert({ email: c.email, role: c.signer, source_page: `/early${chestId ? "/" + chestId : ""}` }).then(() => {});
 
-  if (chestId) {
-    const { chest, right } = await checkAnswer(chestId, body.answer);
-    if (chest && right) await unlockFor(c, chest);
+  if (body.answer) {
+    const chest = await matchAnswer(body.answer);
+    if (chest) await unlockFor(c, chest);
   }
   const token = newSessionToken();
   await db.from("early_sessions").insert({ token_hash: sha256(token), collector_id: c.id });
