@@ -171,6 +171,7 @@ function Picker({ chests, current, onPick }) {
               <span className="tg-picker__q">{c.question} = ?</span>
               <span className="tg-picker__v">{c.video}</span>
             </button>
+            {c.url && <a className="tg-picker__watch" href={c.url} target="_blank" rel="noopener noreferrer">▶ Watch</a>}
           </li>
         ))}
       </ul>
@@ -250,10 +251,15 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
     <>
       <div className="tg-early__card" ref={topRef}>
         <div className="tg-early__video">
-          {chest.cover && <img className="tg-early__cover" src={chest.cover} alt={`The ${chest.video} video`} width="90" height="160" />}
+          {chest.cover && (chest.url
+            ? <a className="tg-early__coverlink" href={chest.url} target="_blank" rel="noopener noreferrer" aria-label={`Watch the ${chest.video} video on TikTok`}>
+                <img className="tg-early__cover" src={chest.cover} alt="" width="90" height="160" /><span className="tg-early__play" aria-hidden="true">▶</span>
+              </a>
+            : <img className="tg-early__cover" src={chest.cover} alt={`The ${chest.video} video`} width="90" height="160" />)}
           <div className="tg-early__video-text">
             <p className="tg-early__label">{many ? "This chest is for the video" : "From our latest video"}</p>
             <p className="tg-early__vname">{chest.video}</p>
+            {chest.url && <a className="tg-early__watchlink" href={chest.url} target="_blank" rel="noopener noreferrer">▶ Watch the video</a>}
             <p className="tg-early__qbig">{chest.question} = ?</p>
           </div>
         </div>
@@ -294,8 +300,9 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
         )}
         {!opened && (
           <div className="tg-early__watch">
-            <p>Haven&rsquo;t seen the video yet? It&rsquo;s on our TikTok.</p>
-            <SocialLinks variant="icons" />
+            {chest.url
+              ? <p>Haven&rsquo;t seen the video yet? <a href={chest.url} target="_blank" rel="noopener noreferrer">Watch it on TikTok ▶</a></p>
+              : <><p>Haven&rsquo;t seen the video yet? It&rsquo;s on our TikTok.</p><SocialLinks variant="icons" /></>}
           </div>
         )}
       </div>

@@ -392,3 +392,10 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-picker__blank { display: grid; place-items: center; background: #F2F5F8; font-size: 30px; font-weight: 900; color: #9AA5B0; }
 .tg-picker__q { font-weight: 900; font-size: 15px; }
 .tg-picker__v { font-size: 12px; color: var(--muted, #5B6670); }
+.tg-early__coverlink { position: relative; flex: none; display: block; border-radius: 12px; }
+.tg-early__play { position: absolute; inset: 0; margin: auto; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 16px; padding-left: 3px; }
+.tg-early__coverlink:hover .tg-early__play { background: #1C9EB4; }
+.tg-early__watchlink { display: block; width: fit-content; margin: 0 0 8px; font-size: 14px; font-weight: 800; color: #0A86AE; }
+.tg-early__watch a { font-weight: 800; color: #0A86AE; }
+.tg-picker__row li { display: grid; justify-items: center; gap: 4px; }
+.tg-picker__watch { font-size: 13px; font-weight: 800; color: #0A86AE; }
