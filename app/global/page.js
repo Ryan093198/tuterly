@@ -58,7 +58,7 @@ export default function GlobalHome() {
       <main>
         {/* HERO */}
         <section className="tg-hero">
-          <div className="tb-wrap tg-hero__grid">
+          <div className="tb-wrap tg-hero__grid tg-hero__grid--wl">
             <div className="tg-hero__copy">
               {/* for people arriving from a video's "Your turn" question: its answer opens a chest at /early */}
               <form className="tg-unlock" action="/early" method="get">
@@ -84,22 +84,10 @@ export default function GlobalHome() {
               <p className="tg-proof">
                 <a href={TIKTOK_URL} target="_blank" rel="noopener noreferrer">10,000+ followers</a> already learn math with Quinn on TikTok
               </p>
-              {/* THE WAITLIST: the page's main call to action */}
-              <div className="tg-hero__wl" id="waitlist">
-                <GlobalWaitlist />
-              </div>
             </div>
-            {/* the whole flow on one iPhone: watch a lesson, try a question, win a reward for Quinn
-                (an 18.5-second silent loop, tuterly-videos/quinn-flow-hero) */}
-            <div className="tg-hero__flow">
-              <LoopVideo
-                className="tg-hero__flow-video"
-                src="/global/hero-flow.mp4"
-                eager
-                poster="/global/hero-flow.jpg"
-                preload="auto"
-                aria-label="Animation of the Tuterly app on an iPhone: 1, watch a lesson on dividing by 5; 2, try a question and get it right; 3, score 8 out of 8 and win a bow tie for Quinn."
-              />
+            {/* THE WAITLIST: the page's main call to action */}
+            <div className="tg-hero__wl" id="waitlist">
+              <GlobalWaitlist />
             </div>
           </div>
         </section>
@@ -216,11 +204,24 @@ export default function GlobalHome() {
         {/* THE CLOSING ASK: a second waitlist at the end, so nobody scrolls back to the top to join */}
         <section className="tb-section tg-wl-section" aria-labelledby="join-title">
           <div className="tb-wrap">
-            <div className="tg-wl-card" id="join">
+            <div className="tg-wl-card tg-wl-card--flow" id="join">
               <QuinnFigure mood="happy" size={130} className="tg-wl-card__quinn" />
-              <h2 id="join-title" className="tb-h2">Be first in when the app launches</h2>
-              <p className="tb-lead">Join the waitlist and claim your Golden Vault Key 🔑</p>
-              <GlobalWaitlist sourcePage="/global#join" />
+              <div className="tg-wl-card__main">
+                <h2 id="join-title" className="tb-h2">Be first in when the app launches</h2>
+                <p className="tb-lead">Join the waitlist and claim your Golden Vault Key 🔑</p>
+                <GlobalWaitlist sourcePage="/global#join" />
+              </div>
+              {/* the whole flow on one iPhone: watch a lesson, try a question, win a reward for Quinn
+                  (an 18.5-second silent loop, tuterly-videos/quinn-flow-hero) */}
+              <div className="tg-wl-card__flow">
+                <LoopVideo
+                  className="tg-hero__flow-video"
+                  src="/global/hero-flow.mp4"
+                  poster="/global/hero-flow.jpg"
+                  preload="metadata"
+                  aria-label="Animation of the Tuterly app on an iPhone: 1, watch a lesson on dividing by 5; 2, try a question and get it right; 3, score 8 out of 8 and win a bow tie for Quinn."
+                />
+              </div>
             </div>
           </div>
         </section>
