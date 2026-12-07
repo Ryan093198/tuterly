@@ -7,8 +7,8 @@ import { trackEvent } from "@/lib/analytics";
 // The treasure chest on tuterly.app/early. The video's answer is the key (checked on the server):
 // a wrong one shakes the padlock, the third shows a hint; the right one pops the lock, opens the lid
 // on golden light and floats out the accessory. Signed in, it goes straight into the collection;
-// otherwise a short sign-in (who's collecting, an email, the emailed code) saves it. Under-13s use a
-// parent's email. The collection grid below shows every video's accessory, collected or not.
+// otherwise a short sign-in (an email, then the emailed code) saves it. There is no age question.
+// The collection grid below shows every video's accessory, collected or not.
 
 // An item's picture: its drawing when it has one (item_image), otherwise its emoji.
 function ItemArt({ image, emoji, className }) {
@@ -60,73 +60,52 @@ async function post(url, data) {
   return json;
 }
 
-const WHO = [
-  { id: "student", label: "I'm 13 or older" },
-  { id: "under13", label: "I'm under 13" },
-  { id: "parent", label: "I'm a parent" },
-];
-
 function SignIn({ chest, answer, onDone }) {
-  const [who, setWho] = useState(null);
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
-  const [step, setStep] = useState("who"); // who | email | code
+  const [step, setStep] = useState("email"); // email | code
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const emailId = useId(), codeId = useId();
-  const kid = who === "under13";
 
   async function send(e) {
     e?.preventDefault();
     setBusy(true); setError("");
-    try { await post("/api/early/start", { email, who }); setStep("code"); }
+    try { await post("/api/early/start", { email }); setStep("code"); }
     catch (err) { setError(err.message); }
     setBusy(false);
   }
   async function verify(e) {
     e.preventDefault();
     setBusy(true); setError("");
-    try { const r = await post("/api/early/verify", { email, code, chest: chest.id, answer }); trackEvent("early_signin", { who }); onDone(r.collection); }
+    try { const r = await post("/api/early/verify", { email, code, chest: chest.id, answer }); trackEvent("early_signin"); onDone(r.collection); }
     catch (err) { setError(err.message); setBusy(false); }
   }
 
   return (
     <div className="tg-early__signin">
       <h2 className="tb-h2 tg-early__claim">Save it to your collection</h2>
-      {step === "who" && (
-        <>
-          <p className="tg-early__sub">Your accessories are kept safe and handed over in the Tuterly app when it comes out. Who&rsquo;s collecting?</p>
-          <div className="tg-early__who">
-            {WHO.map((w) => (
-              <button key={w.id} type="button" className="tg-wl__chip" onClick={() => { setWho(w.id); setStep("email"); }}>{w.label}</button>
-            ))}
-          </div>
-        </>
-      )}
       {step === "email" && (
         <form className="tg-early__step" onSubmit={send} noValidate>
-          <p className="tg-early__sub">
-            {kid ? <>Ask a grown-up to type <strong>their</strong> email. We&rsquo;ll send them a code so they can say yes.</>
-              : who === "parent" ? "We'll email you a 6-digit code. No password needed." : "We'll email you a 6-digit code. No password needed."}
-          </p>
-          <label htmlFor={emailId} className="tg-sr">{kid ? "Your parent's email" : "Email address"}</label>
-          <input id={emailId} className="tg-wl__input" type="email" inputMode="email" autoComplete="email" placeholder={kid ? "Your parent's email" : "Your email"} value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <p className="tg-early__sub">Your accessories are kept safe and handed over in the Tuterly app when it comes out. We&rsquo;ll email you a 6-digit code. No password needed.</p>
+          <label htmlFor={emailId} className="tg-sr">Email address</label>
+          <input id={emailId} className="tg-wl__input" type="email" inputMode="email" autoComplete="email" placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           <button className="tb-btn tb-btn--primary" type="submit" disabled={busy || !email}>{busy ? "Sending…" : "Send the code"}</button>
-          <button type="button" className="tg-early__link" onClick={() => { setStep("who"); setError(""); }}>← Back</button>
         </form>
       )}
       {step === "code" && (
         <form className="tg-early__step" onSubmit={verify} noValidate>
-          <p className="tg-early__sub">{kid ? "We sent a code to your grown-up. Type it in when they give it to you." : <>We sent a code to <strong>{email}</strong>. It can take a minute, and check your junk folder.</>}</p>
+          <p className="tg-early__sub">We sent a code to <strong>{email}</strong>. It can take a minute, and check your junk folder.</p>
           <label htmlFor={codeId} className="tg-sr">6-digit code</label>
           <input id={codeId} className="tg-wl__input tg-early__input tg-early__code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="123456" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} />
           <button className="tb-btn tb-btn--primary" type="submit" disabled={busy || code.length !== 6}>{busy ? "Checking…" : "Save my accessory"}</button>
           <button type="button" className="tg-early__link" onClick={() => send()} disabled={busy}>Send a new code</button>
+          <button type="button" className="tg-early__link" onClick={() => { setStep("email"); setCode(""); setError(""); }}>← Use a different email</button>
         </form>
       )}
       {error && <p className="tg-wl__error" role="alert">{error}</p>}
       <p className="tg-wl__small">
-        {kid ? "We only use your grown-up's email for your collection and to tell them when the app launches. " : "We'll only use your email for your collection and to tell you when the app launches. "}
+        We&rsquo;ll only use your email for your collection and to tell you when the app launches.{" "}
         <a href="https://tuterly.com.au/privacy">Privacy</a>
       </p>
     </div>
