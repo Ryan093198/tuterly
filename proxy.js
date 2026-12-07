@@ -180,8 +180,8 @@ function globalHostResponse(request, host, pathname, cleanPath, search) {
   if (isGlobalPagePath(cleanPath)) return NextResponse.redirect(`${GLOBAL_URL}${cleanPath.slice("/global".length) || "/"}${search}`, 308);
   // clips, posters, icons, robots.txt
   if (isStaticFile(pathname)) return NextResponse.next();
-  // the early-access form on tuterly.app posts here (a redirect would break the request)
-  if (pathname === "/api/social-signup") return NextResponse.next();
+  // the early-access form and the early collection on tuterly.app post here (a redirect would break the request)
+  if (pathname === "/api/social-signup" || pathname.startsWith("/api/early/")) return NextResponse.next();
   return NextResponse.redirect(`${MARKETING_URL}${pathname}${search}`, 308);
 }
 

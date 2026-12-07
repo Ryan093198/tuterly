@@ -1,16 +1,19 @@
 import { GlobalHeader, GlobalFooter } from "@/components/global/GlobalChrome";
 import EarlyChest from "@/components/global/EarlyChest";
 import { GLOBAL_URL } from "@/lib/global-site";
-import { chestFor } from "@/lib/early-chests";
+import { liveChests } from "@/lib/early";
 import "../../../components/brand/brand.css";
 import "../global.css";
 
-// tuterly.app/early (proxy.js rewrites it here). The end of a video asks a "Your turn" question;
-// its answer opens this treasure chest, which holds the Golden Vault Key and a Mystery Treasure
-// Chest, claimed by joining the app waitlist. See lib/early-chests.js.
+// tuterly.app/early (proxy.js rewrites it here). Each video ends with a "Your turn" question; its
+// answer opens that video's treasure chest, which holds an accessory for Quinn. Signed-in visitors
+// (an emailed code; a parent's email for under-13s) build a collection that the app hands over at
+// launch. The chests live in the early_chests table; see lib/early.js.
+
+export const dynamic = "force-dynamic";
 
 const TITLE = "Unlock the treasure chest | Tuterly";
-const DESCRIPTION = "Got the answer from our latest math video? Type it in to open Quinn's treasure chest and get early access to the Tuterly app.";
+const DESCRIPTION = "Got the answer from our latest math video? Type it in to open Quinn's treasure chest and collect an accessory for the Tuterly app.";
 
 export const metadata = {
   metadataBase: new URL(GLOBAL_URL),
@@ -31,7 +34,8 @@ export const metadata = {
 
 export default async function Early({ searchParams }) {
   const params = (await searchParams) || {};
-  const chest = chestFor(typeof params.chest === "string" ? params.chest : "");
+  const chests = await liveChests().catch(() => []);
+  const chest = chests.find((c) => c.id === params.chest) || chests[0];
   return (
     <div className="tg">
       <GlobalHeader />
@@ -40,8 +44,8 @@ export default async function Early({ searchParams }) {
           <div className="tb-wrap tb-wrap--narrow">
             <p className="tb-eyebrow">Early access</p>
             <h1 className="tb-h1 tg-early__title">Unlock the treasure chest 🗝️</h1>
-            <p className="tb-lead">Got the answer from our latest video? Type it in to open Quinn&rsquo;s chest.</p>
-            <EarlyChest chest={{ id: chest.id, video: chest.video, question: chest.question, answers: chest.answers, hint: chest.hint }} />
+            <p className="tb-lead">Every video ends with a question. Its answer opens a chest with a new accessory for Quinn.</p>
+            {chest ? <EarlyChest chest={{ id: chest.id, video: chest.video, question: chest.question, hint: chest.hint, name: chest.item_name, emoji: chest.item_emoji }} /> : <p className="tb-lead">The next chest is on its way. Check back after our next video!</p>}
           </div>
         </section>
       </main>

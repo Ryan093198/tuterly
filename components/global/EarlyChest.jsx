@@ -1,22 +1,21 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import GlobalWaitlist from "./GlobalWaitlist";
 import { SocialLinks } from "./GlobalChrome";
-import { isRight } from "@/lib/early-chests";
 import { trackEvent } from "@/lib/analytics";
 
-// The treasure chest on tuterly.app/early. The video's answer is the key: a wrong one shakes the
-// padlock and shows a hint; the right one pops the lock, opens the lid on golden light and floats
-// out two treasures (the Golden Vault Key and a Mystery Treasure Chest), then the waitlist form
-// claims them, tagged source_page "/early/<chest id>".
+// The treasure chest on tuterly.app/early. The video's answer is the key (checked on the server):
+// a wrong one shakes the padlock, the third shows a hint; the right one pops the lock, opens the lid
+// on golden light and floats out the accessory. Signed in, it goes straight into the collection;
+// otherwise a short sign-in (who's collecting, an email, the emailed code) saves it. Under-13s use a
+// parent's email. The collection grid below shows every video's accessory, collected or not.
 
-function Chest({ state }) {
+function Chest({ state, emoji }) {
   return (
     <div className={`tg-chest tg-chest--${state}`} aria-hidden="true">
       <div className="tg-chest__rays" />
-      <span className="tg-chest__loot tg-chest__loot--key">🔑</span>
-      <span className="tg-chest__loot tg-chest__loot--gift">🎁</span>
+      <span className="tg-chest__loot tg-chest__loot--key">{emoji}</span>
+      <span className="tg-chest__loot tg-chest__loot--gift">✨</span>
       <svg className="tg-chest__svg" viewBox="0 0 300 260">
         <defs>
           <linearGradient id="tg-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D98A3A" /><stop offset="1" stopColor="#8E4F17" /></linearGradient>
@@ -48,26 +47,112 @@ function Chest({ state }) {
   );
 }
 
-function Treasures() {
+async function post(url, data) {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data || {}) });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json?.error || "Something went wrong. Please try again.");
+  return json;
+}
+
+const WHO = [
+  { id: "student", label: "I'm 13 or older" },
+  { id: "under13", label: "I'm under 13" },
+  { id: "parent", label: "I'm a parent" },
+];
+
+function SignIn({ chest, answer, onDone }) {
+  const [who, setWho] = useState(null);
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [step, setStep] = useState("who"); // who | email | code
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const emailId = useId(), codeId = useId();
+  const kid = who === "under13";
+
+  async function send(e) {
+    e?.preventDefault();
+    setBusy(true); setError("");
+    try { await post("/api/early/start", { email, who }); setStep("code"); }
+    catch (err) { setError(err.message); }
+    setBusy(false);
+  }
+  async function verify(e) {
+    e.preventDefault();
+    setBusy(true); setError("");
+    try { const r = await post("/api/early/verify", { email, code, chest: chest.id, answer }); trackEvent("early_signin", { who }); onDone(r.collection); }
+    catch (err) { setError(err.message); setBusy(false); }
+  }
+
   return (
-    <ul className="tg-treasures">
-      <li className="tg-treasure tg-treasure--key">
-        <img className="tg-treasure__img" src="/global/key-spin.jpg" alt="" width="96" height="96" />
-        <div>
-          <p className="tg-treasure__tag">✨ Legendary · only before launch</p>
-          <p className="tg-treasure__title">The Golden Vault Key 🔑</p>
-          <p className="tg-treasure__body">The rarest item in the app. Once the app is out, it&rsquo;s gone for good.</p>
-        </div>
-      </li>
-      <li className="tg-treasure tg-treasure--gift">
-        <span className="tg-treasure__emoji" aria-hidden="true">🎁</span>
-        <div>
-          <p className="tg-treasure__tag">❓ Mystery</p>
-          <p className="tg-treasure__title">A Mystery Treasure Chest</p>
-          <p className="tg-treasure__body">A random surprise for Quinn: a badge, an XP boost or an outfit. You&rsquo;ll open it in the app.</p>
-        </div>
-      </li>
-    </ul>
+    <div className="tg-early__signin">
+      <h2 className="tb-h2 tg-early__claim">Save it to your collection</h2>
+      {step === "who" && (
+        <>
+          <p className="tg-early__sub">Your accessories are kept safe and handed over in the Tuterly app when it comes out. Who&rsquo;s collecting?</p>
+          <div className="tg-early__who">
+            {WHO.map((w) => (
+              <button key={w.id} type="button" className="tg-wl__chip" onClick={() => { setWho(w.id); setStep("email"); }}>{w.label}</button>
+            ))}
+          </div>
+        </>
+      )}
+      {step === "email" && (
+        <form className="tg-early__step" onSubmit={send} noValidate>
+          <p className="tg-early__sub">
+            {kid ? <>Ask a grown-up to type <strong>their</strong> email. We&rsquo;ll send them a code so they can say yes.</>
+              : who === "parent" ? "We'll email you a 6-digit code. No password needed." : "We'll email you a 6-digit code. No password needed."}
+          </p>
+          <label htmlFor={emailId} className="tg-sr">{kid ? "Your parent's email" : "Email address"}</label>
+          <input id={emailId} className="tg-wl__input" type="email" inputMode="email" autoComplete="email" placeholder={kid ? "Your parent's email" : "Your email"} value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <button className="tb-btn tb-btn--primary" type="submit" disabled={busy || !email}>{busy ? "Sending…" : "Send the code"}</button>
+          <button type="button" className="tg-early__link" onClick={() => { setStep("who"); setError(""); }}>← Back</button>
+        </form>
+      )}
+      {step === "code" && (
+        <form className="tg-early__step" onSubmit={verify} noValidate>
+          <p className="tg-early__sub">{kid ? "We sent a code to your grown-up. Type it in when they give it to you." : <>We sent a code to <strong>{email}</strong>. It can take a minute, and check your junk folder.</>}</p>
+          <label htmlFor={codeId} className="tg-sr">6-digit code</label>
+          <input id={codeId} className="tg-wl__input tg-early__input tg-early__code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="123456" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} />
+          <button className="tb-btn tb-btn--primary" type="submit" disabled={busy || code.length !== 6}>{busy ? "Checking…" : "Save my accessory"}</button>
+          <button type="button" className="tg-early__link" onClick={() => send()} disabled={busy}>Send a new code</button>
+        </form>
+      )}
+      {error && <p className="tg-wl__error" role="alert">{error}</p>}
+      <p className="tg-wl__small">
+        {kid ? "We only use your grown-up's email for your collection and to tell them when the app launches. " : "We'll only use your email for your collection and to tell you when the app launches. "}
+        <a href="https://tuterly.com.au/privacy">Privacy</a>
+      </p>
+    </div>
+  );
+}
+
+function Collection({ data, current, onSignOut }) {
+  const got = data.items.filter((i) => i.unlocked).length;
+  return (
+    <section className="tg-collection" aria-labelledby="tg-collection-title">
+      <h2 id="tg-collection-title" className="tb-h2">Your collection</h2>
+      <p className="tg-early__sub">{got} of {data.items.length} collected · plus the Golden Vault Key for joining early 🔑</p>
+      <ul className="tg-collection__grid">
+        <li className="tg-item tg-item--got tg-item--legend">
+          <span className="tg-item__emoji">🔑</span>
+          <span className="tg-item__name">Golden Vault Key</span>
+          <span className="tg-item__video">For joining early</span>
+        </li>
+        {data.items.map((i) => (
+          <li key={i.chest} className={`tg-item ${i.unlocked ? "tg-item--got" : "tg-item--locked"} ${i.chest === current ? "tg-item--now" : ""}`}>
+            <span className="tg-item__emoji">{i.unlocked ? i.emoji : "?"}</span>
+            <span className="tg-item__name">{i.unlocked ? i.name : "Locked"}</span>
+            <span className="tg-item__video">{i.unlocked ? (i.earlyBird ? "⭐ Early bird" : i.video) : <a href={`/early?chest=${i.chest}`}>{i.video}</a>}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="tg-collection__code">
+        Your collection code: <strong>{data.claimCode}</strong>
+        <span>Keep it in case you sign up to the app with a different email.</span>
+      </p>
+      <button type="button" className="tg-early__link" onClick={onSignOut}>Not you? Sign out ({data.email})</button>
+    </section>
   );
 }
 
@@ -75,81 +160,92 @@ export default function EarlyChest({ chest }) {
   const [answer, setAnswer] = useState("");
   const [state, setState] = useState("locked"); // locked | wrong | opening | open
   const [tries, setTries] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [collection, setCollection] = useState(null);
+  const [saved, setSaved] = useState(false);
   const inputId = useId();
   const openRef = useRef(null);
 
+  // who's signed in, and whether this chest is already theirs
   useEffect(() => {
-    if (state === "open") openRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [state]);
+    fetch("/api/early/me").then((r) => r.json()).then((c) => {
+      if (!c?.items) return;
+      setCollection(c);
+      if (c.signedIn && c.items.some((i) => i.chest === chest.id && i.unlocked)) { setSaved(true); setState("open"); }
+    }).catch(() => {});
+  }, [chest.id]);
+  useEffect(() => {
+    if (state === "open" && answer) openRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [state, answer]);
 
-  function unlock(e) {
+  async function unlock(e) {
     e.preventDefault();
-    if (state === "opening" || state === "open" || !answer.trim()) return;
-    if (!isRight(chest, answer)) {
+    if (busy || state === "opening" || state === "open" || !answer.trim()) return;
+    setBusy(true); setError("");
+    let r;
+    try { r = await post("/api/early/unlock", { chest: chest.id, answer }); }
+    catch (err) { setError(err.message); setBusy(false); return; }
+    setBusy(false);
+    if (!r.right) {
       setTries((n) => n + 1);
       setState("locked");
       requestAnimationFrame(() => setState("wrong"));
       return;
     }
     trackEvent("early_chest_open", { chest: chest.id, tries: tries + 1 });
+    if (r.saved) { setSaved(true); setCollection(r.collection); }
     const calm = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (calm) setState("open");
-    else {
-      setState("opening");
-      setTimeout(() => setState("open"), 2200);
-    }
+    else { setState("opening"); setTimeout(() => setState("open"), 2200); }
+  }
+  async function signOut() {
+    await post("/api/early/signout").catch(() => {});
+    setCollection((c) => (c ? { ...c, signedIn: false } : c));
+    setSaved(false);
   }
 
   const opened = state === "opening" || state === "open";
+  const signedIn = !!collection?.signedIn;
   return (
-    <div className="tg-early__card">
-      <p className="tg-early__q">
-        From the video: <strong>{chest.question} = ?</strong>
-      </p>
-      <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} />
+    <>
+      <div className="tg-early__card">
+        <p className="tg-early__q">From the video: <strong>{chest.question} = ?</strong></p>
+        <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} emoji={chest.emoji} />
 
-      {!opened && (
-        <form className="tg-early__form" onSubmit={unlock} noValidate>
-          <label htmlFor={inputId} className="tg-sr">Your answer</label>
-          <input
-            id={inputId}
-            className="tg-wl__input tg-early__input"
-            inputMode="decimal"
-            autoComplete="off"
-            placeholder="Your answer"
-            value={answer}
-            onChange={(e) => { setAnswer(e.target.value); if (state === "wrong") setState("locked"); }}
-          />
-          <button className="tb-btn tb-btn--primary tg-early__btn" type="submit">Unlock 🔓</button>
-        </form>
-      )}
-      {state === "wrong" && (
-        <p className="tg-early__wrong" role="alert">
-          Not quite! {tries >= 2 ? <>Hint: {chest.hint}</> : "Have another go."}
-        </p>
-      )}
-      {!opened && (
-        <div className="tg-early__watch">
-          <p>Haven&rsquo;t seen the video yet? It&rsquo;s on our TikTok.</p>
-          <SocialLinks variant="icons" />
-        </div>
-      )}
+        {!opened && (
+          <form className="tg-early__form" onSubmit={unlock} noValidate>
+            <label htmlFor={inputId} className="tg-sr">Your answer</label>
+            <input id={inputId} className="tg-wl__input tg-early__input" inputMode="decimal" autoComplete="off" placeholder="Your answer"
+              value={answer} onChange={(e) => { setAnswer(e.target.value); if (state === "wrong") setState("locked"); }} />
+            <button className="tb-btn tb-btn--primary tg-early__btn" type="submit" disabled={busy}>{busy ? "…" : "Unlock 🔓"}</button>
+          </form>
+        )}
+        {error && <p className="tg-early__wrong" role="alert">{error}</p>}
+        {state === "wrong" && <p className="tg-early__wrong" role="alert">Not quite! {tries >= 3 ? <>Hint: {chest.hint}</> : "Have another go."}</p>}
+        {!opened && (
+          <div className="tg-early__watch">
+            <p>Haven&rsquo;t seen the video yet? It&rsquo;s on our TikTok.</p>
+            <SocialLinks variant="icons" />
+          </div>
+        )}
+        {state === "opening" && <p className="tg-early__click" role="status">Click! 🔓</p>}
 
-      {state === "opening" && <p className="tg-early__click" role="status">Click! 🔓</p>}
-
-      {state === "open" && (
-        <div className="tg-early__open" ref={openRef}>
-          <p className="tg-early__found" role="status">You got it! You found 2 treasures 🎉</p>
-          <Treasures />
-          <h2 className="tb-h2 tg-early__claim">Claim them 👇</h2>
-          <p className="tb-lead tg-early__claim-lead">Join the app waitlist and they&rsquo;ll be waiting in your account when the Tuterly app comes out.</p>
-          <GlobalWaitlist
-            sourcePage={`/early/${chest.id}`}
-            showReward={false}
-            doneBody={<>Your Golden Vault Key 🔑 and Mystery Treasure Chest 🎁 are saved for you. They&rsquo;ll be waiting in the app when it comes out, and we&rsquo;ll email you when it&rsquo;s ready.</>}
-          />
-        </div>
-      )}
-    </div>
+        {state === "open" && (
+          <div className="tg-early__open" ref={openRef}>
+            <div className="tg-treasure tg-treasure--item">
+              <span className="tg-treasure__emoji" aria-hidden="true">{chest.emoji}</span>
+              <div>
+                <p className="tg-treasure__tag">{saved ? "✓ In your collection" : "You found"}</p>
+                <p className="tg-treasure__title">{chest.name}</p>
+                <p className="tg-treasure__body">An accessory for Quinn from the {chest.video.toLowerCase()} video.</p>
+              </div>
+            </div>
+            {!saved && !signedIn && <SignIn chest={chest} answer={answer} onDone={(c) => { setCollection(c); setSaved(true); }} />}
+          </div>
+        )}
+      </div>
+      {signedIn && <Collection data={collection} current={chest.id} onSignOut={signOut} />}
+    </>
   );
 }
