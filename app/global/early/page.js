@@ -38,9 +38,10 @@ export default async function Early({ searchParams }) {
     id: c.id, video: c.video, question: c.question, hint: c.hint, name: c.item_name, emoji: c.item_emoji, image: c.item_image, cover: c.cover, url: c.video_url,
   }));
   const fromLink = chests.find((c) => c.id === params.chest);
+  const prefill = typeof params.a === "string" ? params.a.trim().slice(0, 30) : "";
   return (
     <div className="tg">
-      <GlobalHeader />
+      <GlobalHeader active="early" />
       <main>
         <section className="tg-hero tg-early">
           <div className="tb-wrap tb-wrap--narrow">
@@ -53,7 +54,7 @@ export default async function Early({ searchParams }) {
               <li><span>2</span>Tap Unlock to open its chest</li>
               <li><span>3</span>Save your item with your email. It&rsquo;s yours when the app launches</li>
             </ol>
-            {chests.length ? <EarlyChest chests={chests} initial={(fromLink || chests[0]).id} pickedAtStart={!!fromLink} /> : <p className="tb-lead">The next chest is on its way. Check back after our next video!</p>}
+            {chests.length ? <EarlyChest chests={chests} initial={(fromLink || chests[0]).id} pickedAtStart={!!fromLink} prefill={prefill} from={typeof params.from === "string" ? params.from.slice(0, 20) : ""} /> : <p className="tb-lead">The next chest is on its way. Check back after our next video!</p>}
           </div>
         </section>
       </main>
