@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+  <!-- Number 11 jersey: Quinn's item from the 3-digit × 11 video. A sporty jersey with a big 11. -->
+  <defs><linearGradient id="j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33C7F6"/><stop offset="1" stop-color="#1C8FD6"/></linearGradient></defs>
+  <path d="M110 70 L60 92 L20 150 L66 176 L90 146 L90 280 L230 280 L230 146 L254 176 L300 150 L260 92 L210 70 Q160 106 110 70 Z" fill="url(#j)" stroke="#0B5E8A" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 70 Q160 106 210 70" fill="none" stroke="#FFC800" stroke-width="10"/>
+  <path d="M20 150 L66 176 M300 150 L254 176" stroke="#FFC800" stroke-width="10"/>
+  <text x="160" y="236" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="104" fill="#FFFFFF" stroke="#0B5E8A" stroke-width="5" paint-order="stroke">11</text>
+</svg>
