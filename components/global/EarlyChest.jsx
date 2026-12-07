@@ -10,11 +10,17 @@ import { trackEvent } from "@/lib/analytics";
 // otherwise a short sign-in (who's collecting, an email, the emailed code) saves it. Under-13s use a
 // parent's email. The collection grid below shows every video's accessory, collected or not.
 
-function Chest({ state, emoji }) {
+// An item's picture: its drawing when it has one (item_image), otherwise its emoji.
+function ItemArt({ image, emoji, className }) {
+  if (image) return <img className={`${className} tg-itemart`} src={image} alt="" width="120" height="112" />;
+  return <span className={className}>{emoji}</span>;
+}
+
+function Chest({ state, emoji, image }) {
   return (
     <div className={`tg-chest tg-chest--${state}`} aria-hidden="true">
       <div className="tg-chest__rays" />
-      <span className="tg-chest__loot tg-chest__loot--key">{emoji}</span>
+      <ItemArt className="tg-chest__loot tg-chest__loot--key" image={image} emoji={emoji} />
       <span className="tg-chest__loot tg-chest__loot--gift">✨</span>
       <svg className="tg-chest__svg" viewBox="0 0 300 260">
         <defs>
@@ -141,7 +147,7 @@ function Collection({ data, current, onSignOut }) {
         </li>
         {data.items.map((i) => (
           <li key={i.chest} className={`tg-item ${i.unlocked ? "tg-item--got" : "tg-item--locked"} ${i.chest === current ? "tg-item--now" : ""}`}>
-            <span className="tg-item__emoji">{i.unlocked ? i.emoji : "?"}</span>
+            {i.unlocked ? <ItemArt className="tg-item__emoji" image={i.image} emoji={i.emoji} /> : <span className="tg-item__emoji">?</span>}
             <span className="tg-item__name">{i.unlocked ? i.name : "Locked"}</span>
             <span className="tg-item__video">{i.unlocked ? (i.earlyBird ? "⭐ Early bird" : i.video) : <a href={`/early?chest=${i.chest}`}>{i.video}</a>}</span>
           </li>
@@ -259,7 +265,7 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
             <p className="tg-early__qbig">{chest.question} = ?</p>
           </div>
         </div>}
-        <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} emoji={chest.emoji} />
+        <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} emoji={chest.emoji} image={chest.image} />
 
         {!opened && (
           <form className="tg-early__form" onSubmit={unlock} noValidate>
@@ -284,7 +290,7 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
           <div className="tg-early__open" ref={openRef}>
             {(otherVideo || !picked) && answer && <p className="tg-early__found">That&rsquo;s the answer from the <strong>{chest.video}</strong> video! 🎉</p>}
             <div className="tg-treasure tg-treasure--item">
-              <span className="tg-treasure__emoji" aria-hidden="true">{chest.emoji}</span>
+              <span className="tg-treasure__emoji" aria-hidden="true"><ItemArt className="tg-treasure__art" image={chest.image} emoji={chest.emoji} /></span>
               <div>
                 <p className="tg-treasure__tag">{saved ? "✓ In your collection" : "You found"}</p>
                 <p className="tg-treasure__title">{chest.name}</p>

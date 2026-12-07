@@ -35,7 +35,7 @@ export const metadata = {
 export default async function Early({ searchParams }) {
   const params = (await searchParams) || {};
   const chests = (await liveChests().catch(() => [])).map((c) => ({
-    id: c.id, video: c.video, question: c.question, hint: c.hint, name: c.item_name, emoji: c.item_emoji, cover: c.cover, url: c.video_url,
+    id: c.id, video: c.video, question: c.question, hint: c.hint, name: c.item_name, emoji: c.item_emoji, image: c.item_image, cover: c.cover, url: c.video_url,
   }));
   const fromLink = chests.find((c) => c.id === params.chest);
   return (

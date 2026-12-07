@@ -417,3 +417,9 @@ a.tg-picker__item { text-decoration: none; color: inherit; }
 .tg-early__steps li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
 .tg-early__steps span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #0a7088; color: #fff; font-weight: 900; font-size: 15px; }
 .tg-early__notthis { margin-top: 6px; padding: 0; text-align: left; }
+
+/* an item's drawing, where it has one, in place of its emoji */
+img.tg-itemart { display: block; object-fit: contain; }
+img.tg-chest__loot { width: clamp(70px, 20vw, 96px); height: auto; }
+.tg-treasure__emoji img.tg-itemart { width: 62px; height: auto; }
+img.tg-item__emoji { width: 52px; height: auto; margin: 0 auto; }
