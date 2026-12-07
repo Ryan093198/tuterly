@@ -408,3 +408,9 @@ a.tg-soon strong { color: var(--brand-text); }
 .tg-fromvideo__q { display: block; font-weight: 700; color: var(--muted); font-size: 15px; }
 .tg-fromvideo strong { display: block; color: var(--brand-text); font-weight: 900; font-size: 17px; }
 @media (prefers-reduced-motion: reduce) { .tg-fromvideo, .tg-fromvideo:hover, .tg-fromvideo:active { transition: none; transform: none; } }
+
+/* /early: the three steps, in the order the page goes in */
+.tg-early__steps { list-style: none; margin: 14px auto 22px; padding: 0; display: flex; flex-direction: column; gap: 8px; max-width: 460px; text-align: left; }
+.tg-early__steps li { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+.tg-early__steps span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #0a7088; color: #fff; font-weight: 900; font-size: 15px; }
+.tg-early__notthis { margin-top: 6px; padding: 0; text-align: left; }

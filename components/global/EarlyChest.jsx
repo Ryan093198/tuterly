@@ -161,7 +161,7 @@ function Picker({ chests, current, onPick }) {
   const others = chests.filter((c) => c.id !== current);
   if (!others.length) return null;
   return (
-    <div className="tg-picker">
+    <div className="tg-picker" id="tg-picker">
       <p className="tg-picker__title">Watched a different video? Pick it here 👇</p>
       <ul className="tg-picker__row">
         {others.map((c) => (
@@ -261,6 +261,7 @@ export default function EarlyChest({ chests, initial, pickedAtStart }) {
             <p className="tg-early__vname">{chest.video}</p>
             {chest.url && <a className="tg-early__watchlink" href={chest.url} target="_blank" rel="noopener noreferrer">▶ Watch the video</a>}
             <p className="tg-early__qbig">{chest.question} = ?</p>
+            {many && !opened && <button type="button" className="tg-early__link tg-early__notthis" onClick={() => document.getElementById("tg-picker")?.scrollIntoView({ behavior: "smooth", block: "start" })}>Not this video? Pick yours ↓</button>}
           </div>
         </div>
         <Chest state={state === "wrong" ? "wrong" : opened ? "open" : "locked"} emoji={chest.emoji} />
