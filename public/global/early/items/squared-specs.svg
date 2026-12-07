@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+  <!-- Squared specs: Quinn's item from the squares-ending-in-5 video. Chunky square glasses with a little ² on one lens. -->
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98CFF"/><stop offset="1" stop-color="#8A5CF0"/></linearGradient>
+    <linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9FDFF"/><stop offset="1" stop-color="#9FE6F2"/></linearGradient>
+  </defs>
+  <!-- a sparkle burst behind -->
+  <g fill="#FFE27A" opacity="0.95">
+    <path d="M160 18 L172 56 L210 40 L188 74 L226 88 L186 96 L196 132 L160 110 L124 132 L134 96 L94 88 L132 74 L110 40 L148 56 Z"/>
+  </g>
+  <!-- arms of the glasses -->
+  <path d="M30 150 L8 132" stroke="#5B3CB0" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M290 150 L312 132" stroke="#5B3CB0" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- the two square frames and the bridge -->
+  <g stroke="#3E2590" stroke-width="7" stroke-linejoin="round">
+    <rect x="24" y="112" width="120" height="112" rx="22" fill="url(#f)"/>
+    <rect x="176" y="112" width="120" height="112" rx="22" fill="url(#f)"/>
+    <path d="M144 150 Q160 134 176 150" fill="none" stroke-width="14" stroke="#3E2590"/>
+    <path d="M144 150 Q160 136 176 150" fill="none" stroke-width="7" stroke="#B98CFF"/>
+    <rect x="42" y="130" width="84" height="76" rx="12" fill="url(#l)"/>
+    <rect x="194" y="130" width="84" height="76" rx="12" fill="url(#l)"/>
+  </g>
+  <!-- lens shine -->
+  <path d="M56 146 L84 146 M56 160 L70 160" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M208 146 L236 146 M208 160 L222 160" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <!-- the little ² badge on the right lens -->
+  <circle cx="282" cy="114" r="26" fill="#FFC800" stroke="#B47B00" stroke-width="5"/>
+  <text x="282" y="127" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#4A3200">²</text>
+  <g fill="#FFFFFF"><circle cx="160" cy="70" r="6"/><circle cx="92" cy="44" r="4"/><circle cx="232" cy="46" r="5"/></g>
+</svg>
