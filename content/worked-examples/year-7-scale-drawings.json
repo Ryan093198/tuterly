@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Finding a real distance from a map",
+   "question": "A bushwalking map has a scale of $1 : 50\\,000$. The track from the car park to the lookout measures $6.4$ cm on the map. How long is the track in real life, in kilometres?",
+   "solution": "**Key idea:** $1 : 50\\,000$ means $1$ cm on the map stands for $50\\,000$ cm in real life. Multiply to go from the map to real life, then convert the units.\n\n1. Map to real life, so multiply by $50\\,000$:\n$$6.4 \\times 50\\,000 = 320\\,000 \\text{ cm}$$\n2. Convert to metres ($100$ cm $= 1$ m):\n$$320\\,000 \\div 100 = 3200 \\text{ m}$$\n3. Convert to kilometres ($1000$ m $= 1$ km):\n$$3200 \\div 1000 = 3.2 \\text{ km}$$\n4. Shortcut for this scale: $50\\,000$ cm $= 500$ m $= 0.5$ km, so each map centimetre is half a kilometre, and $6.4 \\times 0.5 = 3.2$ km. ✓\n\n**Answer:** $3.2$ km",
+   "answer": "$3.2$ km"
+  },
+  {
+   "title": "Drawing a room to scale on a floor plan",
+   "question": "A rectangular lounge room is $4.8$ m long and $3.6$ m wide. It is drawn on a floor plan with a scale of $1 : 50$. What are the length and width of the room on the plan, in centimetres?",
+   "solution": "**Key idea:** Going from real life to the drawing makes things smaller, so divide by $50$. Change the real lengths to centimetres first, so the answer comes out in centimetres.\n\n1. Convert to centimetres: $4.8$ m $= 480$ cm and $3.6$ m $= 360$ cm.\n2. Divide each by $50$:\n$$480 \\div 50 = 9.6 \\text{ cm}$$\n$$360 \\div 50 = 7.2 \\text{ cm}$$\n3. Check by going back: $9.6 \\times 50 = 480$ cm $= 4.8$ m. ✓\n4. The plan keeps the shape: $9.6 : 7.2$ and $4.8 : 3.6$ both simplify to $4 : 3$.\n\n**Answer:** $9.6$ cm long and $7.2$ cm wide",
+   "answer": "$9.6$ cm by $7.2$ cm"
+  },
+  {
+   "title": "Working out the scale of a drawing",
+   "question": "In a picture book, a $12$ m long bus is drawn $8$ cm long. Write the scale of the drawing in the form $1 : n$.",
+   "solution": "**Key idea:** A scale compares two lengths in the **same units**, written drawing : real.\n\n1. Convert the real length to centimetres: $12$ m $= 1200$ cm.\n2. Write the ratio drawing : real:\n$$8 : 1200$$\n3. Divide both parts by $8$ to make the first part $1$:\n$$1 : 150$$\n4. Check: $8 \\times 150 = 1200$ cm $= 12$ m. ✓\n5. Writing $8 : 12$ would be wrong, because it mixes centimetres with metres.\n\n**Answer:** $1 : 150$",
+   "answer": "$1 : 150$"
+  },
+  {
+   "title": "What a scale does to an area",
+   "question": "A house plan has a scale of $1 : 100$. A bedroom is a rectangle measuring $3.5$ cm by $3$ cm on the plan.\n\n(a) Find the real length and width of the bedroom in metres. (b) Find the real floor area. (c) How many times bigger is the real area than the area on the plan?",
+   "solution": "**Key idea:** The scale applies to **lengths**. Find the real lengths first, then the area. Every length is $100$ times bigger, so an area is $100 \\times 100 = 10\\,000$ times bigger.\n\n1. (a) $3.5 \\times 100 = 350$ cm $= 3.5$ m, and $3 \\times 100 = 300$ cm $= 3$ m.\n2. (b) Real area:\n$$3.5 \\times 3 = 10.5 \\text{ m}^2$$\n3. (c) Area on the plan: $3.5 \\times 3 = 10.5$ cm². In the same units, the real area is $10.5$ m² $= 10.5 \\times 10\\,000 = 105\\,000$ cm², because $1$ m² $= 100 \\times 100 = 10\\,000$ cm².\n$$105\\,000 \\div 10.5 = 10\\,000$$\n4. So a length scale of $1 : 100$ gives an area scale of $1 : 10\\,000$. Multiplying the plan area by $100$ would give only $1050$ cm², far too small.\n\n**Answer:** (a) $3.5$ m by $3$ m (b) $10.5$ m² (c) $10\\,000$ times",
+   "answer": "(a) $3.5$ m by $3$ m (b) $10.5$ m² (c) $10\\,000$ times"
+  },
+  {
+   "title": "What a scale does to a volume",
+   "question": "An engineer builds a model of a rainwater tank at a scale of $1 : 10$. The model holds $2$ L of water. How much will the real tank hold?",
+   "solution": "**Key idea:** Volume has three dimensions: length, width and height. Each one is $10$ times bigger in real life, so the volume is $10 \\times 10 \\times 10 = 1000$ times bigger.\n\n1. Volume scale factor:\n$$10 \\times 10 \\times 10 = 1000$$\n2. Real capacity:\n$$2 \\times 1000 = 2000 \\text{ L}$$\n3. Check with a box: a model $10$ cm by $10$ cm by $20$ cm holds $2000$ cm³ $= 2$ L. The real box is $100$ cm by $100$ cm by $200$ cm $= 2\\,000\\,000$ cm³ $= 2000$ L. ✓\n\n**Answer:** $2000$ L",
+   "answer": "$2000$ L"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Forgetting to convert the units",
+   "wrong": "On a $1 : 50\\,000$ map, $6.4$ cm is written as $320\\,000$ km.",
+   "fix": "The answer to $6.4 \\times 50\\,000$ is in the **same unit** as the map measurement: $320\\,000$ **cm**. Divide by $100$ for metres ($3200$ m) and by $1000$ again for kilometres ($3.2$ km)."
+  },
+  {
+   "title": "Multiplying when you should divide",
+   "wrong": "A $4.8$ m wall on a $1 : 50$ plan is drawn $4.8 \\times 50 = 240$ m long.",
+   "fix": "Real life to drawing makes things smaller, so **divide**: $480$ cm $\\div 50 = 9.6$ cm. Drawing to real life makes things bigger, so multiply."
+  },
+  {
+   "title": "Mixing units inside the scale",
+   "wrong": "An $8$ cm drawing of a $12$ m bus has scale $8 : 12$, so $1 : 1.5$.",
+   "fix": "Both parts of a scale must be in the same unit. $12$ m $= 1200$ cm, so the scale is $8 : 1200 = 1 : 150$."
+  },
+  {
+   "title": "Using the length scale for an area",
+   "wrong": "A plan at $1 : 100$ shows a room of $10.5$ cm², so the real room is $10.5 \\times 100 = 1050$ cm².",
+   "fix": "Areas scale by the length factor **squared**: $100^2 = 10\\,000$. The real room is $105\\,000$ cm² $= 10.5$ m². Safest of all: scale each length first, then work out the area."
+  },
+  {
+   "title": "Reading the scale back to front",
+   "wrong": "\"$1 : 25\\,000$ means $25\\,000$ cm on the map is $1$ cm in real life.\"",
+   "fix": "The first number is the drawing and the second is real life. $1$ cm on the map stands for $25\\,000$ cm $= 250$ m on the ground."
+  }
+ ],
+ "practice": {
+  "question": "A model car is built to a scale of $1 : 18$.\n\n(a) The model is $25$ cm long. How long is the real car, in metres? (b) The real car is $1.8$ m wide. How wide is the model, in centimetres? (c) The roof of the model has an area of $150$ cm². What is the area of the real roof, in m²?",
+  "answer": "(a) $4.5$ m (b) $10$ cm (c) $4.86$ m²",
+  "solution": "**Key idea:** Multiply by $18$ to go from the model to the real car, divide by $18$ to go the other way, and use $18^2$ for an area.\n\n1. (a) $25 \\times 18 = 450$ cm $= 4.5$ m.\n2. (b) $1.8$ m $= 180$ cm, and $180 \\div 18 = 10$ cm.\n3. (c) The area factor is $18 \\times 18 = 324$:\n$$150 \\times 324 = 48\\,600 \\text{ cm}^2$$\n4. Convert: $1$ m² $= 10\\,000$ cm², so $48\\,600 \\div 10\\,000 = 4.86$ m².\n\n**Answer:** (a) $4.5$ m (b) $10$ cm (c) $4.86$ m²"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you use a scale on a map or scale drawing?",
+  "a": "A scale such as $1 : 50\\,000$ means $1$ unit on the drawing stands for $50\\,000$ of the same unit in real life. To find a real length, multiply the drawing length by $50\\,000$, then convert to metres or kilometres. To draw a real length, convert it to the drawing's units and divide by $50\\,000$. Areas change by the scale factor squared and volumes by the scale factor cubed."
+ },
+ "turn": {
+  "question": "A map's scale bar shows that $1$ cm represents $2.5$ km. Two towns are $7.2$ cm apart on the map. How far apart are they in real life, in kilometres?",
+  "kind": "number",
+  "accept": {
+   "value": 18,
+   "tol": 0,
+   "unit": "km"
+  },
+  "answer_display": "$18$ km",
+  "hint": "Every centimetre on the map is worth $2.5$ km, so multiply the map distance by $2.5$.",
+  "solution": "**Key idea:** A scale bar tells you the real distance for each centimetre on the map.\n\n1. $7.2$ cm on the map, at $2.5$ km per cm:\n$$7.2 \\times 2.5 = 18 \\text{ km}$$\n2. Check: $7$ cm is $17.5$ km and $0.2$ cm is $0.5$ km, which add to $18$ km. ✓\n\n**Answer:** $18$ km"
+ },
+ "turn_checked": {
+  "my_answer": "18",
+  "attempts": 1
+ }
+}

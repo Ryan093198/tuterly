@@ -122,6 +122,7 @@ const STATIC_PAGES = [
   { path: "/maths/volume-of-a-cylinder", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/volume-of-a-cone", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/volume-of-a-sphere", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/surface-area-of-a-sphere", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/area-of-a-parallelogram", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/negative-numbers", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/order-of-operations", priority: 0.8, changeFrequency: "monthly" },
