@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Simulating a family of three children with coins",
+   "question": "A family plans to have three children. Assume a boy and a girl are equally likely each time. To simulate this, Mia tosses three coins at once, with heads standing for a girl. She repeats this $20$ times and records the number of heads in each trial:\n\n| Number of heads | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|\n| Number of trials | $2$ | $7$ | $8$ | $3$ |\n\n(a) Use the simulation to estimate the probability that a family of three has at least two girls. (b) Find the theoretical probability and compare.",
+   "solution": "**Key idea:** One **trial** is one complete family, which is one toss of all three coins. Divide by the number of trials ($20$), not the number of coins tossed ($60$).\n\n1. (a) At least two girls means $2$ or $3$ heads:\n$$8 + 3 = 11 \\text{ trials}$$\n2. Estimated probability:\n$$\\frac{11}{20} = 0.55$$\n3. (b) List the sample space for three children: BBB, BBG, BGB, GBB, BGG, GBG, GGB, GGG. That is $8$ equally likely outcomes.\n4. Outcomes with at least two girls: BGG, GBG, GGB, GGG, so $4$ of them:\n$$\\frac{4}{8} = 0.5$$\n5. The simulation's estimate of $0.55$ is close to $0.5$. With only $20$ trials a difference like this is expected, and more trials would usually bring the estimate closer.\n\n**Answer:** (a) $0.55$ (b) $0.5$; the estimate is close but not exact",
+   "answer": "(a) $0.55$ (b) $0.5$"
+  },
+  {
+   "title": "Designing a simulation with a die",
+   "question": "A netballer scores $2$ out of every $3$ shots. Explain how to simulate two shots with a standard six-sided die, then use these results to estimate the probability she scores both shots.\n\nIn $30$ trials of the simulation, she scored both shots in $13$ trials.",
+   "solution": "**Key idea:** Choose die faces so the chance of each outcome matches the real chance. Scoring is $\\frac{2}{3} = \\frac{4}{6}$, so give scoring $4$ of the $6$ faces.\n\n1. Let a roll of $1$, $2$, $3$ or $4$ stand for a goal and $5$ or $6$ stand for a miss. Then $P(\\text{goal}) = \\frac{4}{6} = \\frac{2}{3}$. ✓\n2. One trial is **two rolls**, one for each shot. Record whether both rolls are $4$ or less.\n3. Estimated probability from the results:\n$$\\frac{13}{30} \\approx 0.43$$\n4. Compare with the theory: the shots are independent, so\n$$P(\\text{both}) = \\frac{2}{3} \\times \\frac{2}{3} = \\frac{4}{9} \\approx 0.44$$\n5. The simulation gives a good estimate. The point of a simulation is that it works even when you can't calculate the answer directly.\n\n**Answer:** Faces $1$ to $4$ = goal, $5$ and $6$ = miss, two rolls per trial; estimate $\\frac{13}{30} \\approx 0.43$",
+   "answer": "$\\frac{13}{30} \\approx 0.43$"
+  },
+  {
+   "title": "Simulating a cereal box collection",
+   "question": "Each box of a cereal contains one of $4$ different toys, all equally likely. Jack simulates buying boxes by rolling a die: $1$, $2$, $3$ and $4$ stand for the four toys, and he rolls again on a $5$ or $6$. One trial ends when he has all four toys. The number of boxes needed in his $10$ trials was:\n\n$$6, \\; 9, \\; 7, \\; 12, \\; 5, \\; 8, \\; 10, \\; 7, \\; 11, \\; 8$$\n\n(a) Estimate the mean number of boxes needed to collect all four toys. (b) Estimate the probability that a family needs more than $8$ boxes.",
+   "solution": "**Key idea:** A simulation can estimate things that are hard to calculate, such as an average number of boxes. Rerolling $5$ and $6$ keeps the four toys equally likely.\n\n1. (a) Add the results:\n$$6 + 9 + 7 + 12 + 5 + 8 + 10 + 7 + 11 + 8 = 83$$\n2. Mean:\n$$\\frac{83}{10} = 8.3 \\text{ boxes}$$\n3. (b) Trials needing more than $8$ boxes: $9$, $12$, $10$ and $11$. That is $4$ trials. ($8$ itself is not more than $8$.)\n$$\\frac{4}{10} = 0.4$$\n4. Ten trials is a small number, so these are rough estimates. A spreadsheet could run hundreds of trials in seconds.\n\n**Answer:** (a) about $8.3$ boxes (b) about $0.4$",
+   "answer": "(a) $8.3$ boxes (b) $0.4$"
+  },
+  {
+   "title": "Running a simulation in a spreadsheet",
+   "question": "Priya types =RANDBETWEEN(1,6)+RANDBETWEEN(1,6) into a spreadsheet and fills it down $200$ rows to simulate $200$ rolls of two dice. A total of $7$ appears $31$ times.\n\n(a) Estimate the probability of rolling a total of $7$. (b) Use your estimate to predict how many times a total of $7$ would appear in $600$ rolls. (c) Compare with the theoretical probability.",
+   "solution": "**Key idea:** Each row is one trial. The relative frequency $\\frac{\\text{times the event happened}}{\\text{number of trials}}$ is the estimate, and multiplying it by a new number of trials gives a prediction.\n\n1. (a) Relative frequency:\n$$\\frac{31}{200} = 0.155$$\n2. (b) Expected number in $600$ rolls:\n$$0.155 \\times 600 = 93$$\n3. (c) Two dice give $6 \\times 6 = 36$ equally likely outcomes. A total of $7$ comes from $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$, so $6$ outcomes:\n$$\\frac{6}{36} = \\frac{1}{6} \\approx 0.167$$\n4. In theory, $600$ rolls would give about $\\frac{1}{6} \\times 600 = 100$ sevens. The simulation's $93$ is in the same range. Pressing F9 to rerun the spreadsheet would give a slightly different count each time.\n\n**Answer:** (a) $0.155$ (b) $93$ times (c) theoretical $\\frac{1}{6} \\approx 0.167$, close to the estimate",
+   "answer": "(a) $0.155$ (b) $93$ (c) $\\frac{1}{6}$"
+  },
+  {
+   "title": "Why more trials give a better estimate",
+   "question": "Ava and Ben each simulate tossing two coins and count how often both coins land heads. Ava does $20$ trials and gets two heads $8$ times. Ben does $400$ trials and gets two heads $104$ times.\n\n(a) Find each estimate of $P(\\text{two heads})$. (b) Find the theoretical probability. (c) Whose estimate should you trust more, and why?",
+   "solution": "**Key idea:** Results from a few trials can vary a lot by chance. Over many trials the relative frequency settles down close to the true probability.\n\n1. (a) Ava: $\\frac{8}{20} = 0.4$. Ben: $\\frac{104}{400} = 0.26$.\n2. (b) Outcomes for two coins: HH, HT, TH, TT. Only HH works:\n$$P(\\text{two heads}) = \\frac{1}{4} = 0.25$$\n3. (c) Ben's estimate of $0.26$ is much closer to $0.25$. That isn't luck: with $400$ trials, a few unusual results barely move the total, while with $20$ trials just two extra double heads change the estimate by $0.1$.\n\n**Answer:** (a) Ava $0.4$, Ben $0.26$ (b) $0.25$ (c) Ben's, because it is based on many more trials",
+   "answer": "(a) $0.4$ and $0.26$ (b) $0.25$ (c) Ben's"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Dividing by the number of coins instead of the number of trials",
+   "wrong": "Three coins were tossed $20$ times, so $P(\\text{at least two heads}) = \\frac{11}{60}$.",
+   "fix": "One trial is one toss of **all three** coins, and there were $20$ trials. The estimate is $\\frac{11}{20} = 0.55$."
+  },
+  {
+   "title": "Choosing a device that doesn't match the probability",
+   "wrong": "To simulate a $\\frac{2}{3}$ chance of scoring, toss a coin: heads = score, tails = miss.",
+   "fix": "A coin only models a $\\frac{1}{2}$ chance. Use a die with $4$ of the $6$ faces for a score, since $\\frac{4}{6} = \\frac{2}{3}$, or =RANDBETWEEN(1,3) with $1$ and $2$ for a score."
+  },
+  {
+   "title": "Treating a simulation result as the exact answer",
+   "wrong": "The simulation gave $\\frac{13}{30}$, so the probability of scoring both shots **is** $\\frac{13}{30}$.",
+   "fix": "A simulation gives an **estimate**. Running it again gives a different result. Say \"about $0.43$\", and compare with the theoretical $\\frac{4}{9}$ when it can be calculated."
+  },
+  {
+   "title": "Not saying what one trial is",
+   "wrong": "\"Roll a die to simulate two shots\", then counting single rolls as trials.",
+   "fix": "State what one trial is and when it ends: here, **two** rolls, one for each shot. Record the result of the whole trial before starting the next."
+  },
+  {
+   "title": "Trusting a small number of trials",
+   "wrong": "In $20$ trials two heads came up $8$ times, so $P(\\text{two heads}) = 0.4$ and the coins must be unfair.",
+   "fix": "Twenty trials is too few to judge. The theoretical probability is $0.25$, and with hundreds of trials the relative frequency would usually come out close to it."
+  }
+ ],
+ "practice": {
+  "question": "A quiz has $4$ true or false questions and Leo guesses every answer. To simulate this, toss $4$ coins, with heads standing for a correct answer. In $50$ trials the number of heads was:\n\n| Number of heads | $0$ | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|---|\n| Number of trials | $3$ | $11$ | $19$ | $13$ | $4$ |\n\n(a) Estimate the probability that Leo gets at least $3$ correct. (b) The theoretical probability is $\\frac{5}{16}$. Write it as a decimal and compare. (c) Use your estimate from (a) to predict how many times out of $200$ quizzes Leo would get at least $3$ correct.",
+  "answer": "(a) $0.34$ (b) $0.3125$, close to the estimate (c) $68$ times",
+  "solution": "**Key idea:** One trial is one whole quiz, which is one toss of all $4$ coins, so divide by $50$.\n\n1. (a) At least $3$ correct means $3$ or $4$ heads: $13 + 4 = 17$ trials.\n$$\\frac{17}{50} = 0.34$$\n2. (b) $\\frac{5}{16} = 0.3125$. The estimate of $0.34$ is close, and a difference this size is normal for $50$ trials.\n3. (c) Expected number:\n$$0.34 \\times 200 = 68$$\n\n**Answer:** (a) $0.34$ (b) $0.3125$ (c) $68$ times"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you use a simulation to find a probability?",
+  "a": "Choose a device whose outcomes have the same chances as the real situation, such as a coin for $\\frac{1}{2}$, a die for sixths, or =RANDBETWEEN in a spreadsheet. Decide what one trial is, run many trials, and count how often the event happens. The estimated probability is the number of times the event happened divided by the number of trials. More trials give a more reliable estimate."
+ },
+ "turn": {
+  "question": "A footy team wins $3$ out of every $5$ games. A simulation of the team's next two games was run $80$ times, and the team won both games in $26$ of the trials. Use the simulation to estimate how many times out of $400$ pairs of games the team would win both.",
+  "kind": "number",
+  "accept": {
+   "value": 130,
+   "tol": 0,
+   "unit": "times"
+  },
+  "answer_display": "$130$ times",
+  "hint": "First find the relative frequency: the number of trials where the team won both, divided by the number of trials. Then multiply by $400$.",
+  "solution": "**Key idea:** The relative frequency from the simulation is the estimate of the probability. Multiply it by the new number of trials.\n\n1. Relative frequency:\n$$\\frac{26}{80} = 0.325$$\n2. Expected number in $400$ pairs of games:\n$$0.325 \\times 400 = 130$$\n3. Check with the theory: $\\frac{3}{5} \\times \\frac{3}{5} = 0.36$, which would give $144$. The simulation's estimate is in the same range. ✓\n\n**Answer:** $130$ times"
+ },
+ "turn_checked": {
+  "my_answer": "130",
+  "attempts": 1
+ }
+}
