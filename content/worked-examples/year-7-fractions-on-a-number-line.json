@@ -1,0 +1,87 @@
+{
+ "examples": [
+  {
+   "title": "Placing a mixed number",
+   "question": "A number line runs from $0$ to $4$, and the space between each pair of whole numbers is split into quarters. Mark $2\\frac{3}{4}$ on it. How many tick marks to the right of $0$ is it?",
+   "solution": "**Key idea:** The denominator tells you how many equal gaps each whole is split into. The numerator tells you how many of those gaps to count.\n\n1. The whole number part takes you to $2$.\n2. Each whole is split into $4$ gaps, so $\\frac{3}{4}$ means $3$ more gaps past $2$.\n3. $2\\frac{3}{4}$ sits one gap before $3$.\n4. Counting from $0$: $2$ wholes is $2 \\times 4 = 8$ gaps, plus $3$ more is $11$ gaps.\n5. Check: $2\\frac{3}{4} = \\frac{11}{4}$, and $\\frac{11}{4}$ means $11$ quarters. ✓\n\n**Answer:** $11$ tick marks to the right of $0$, one quarter short of $3$",
+   "answer": "$11$ tick marks right of $0$"
+  },
+  {
+   "title": "Reading a negative fraction",
+   "question": "A number line is marked in thirds. Point $P$ is $5$ tick marks to the **left** of $0$. Write $P$ as an improper fraction and as a mixed number.",
+   "solution": "**Key idea:** Left of $0$ means negative. Each tick mark is one third.\n\n1. $5$ thirds to the left of $0$ is $-\\frac{5}{3}$.\n2. Three of those thirds make one whole, so the first $3$ gaps take you to $-1$.\n3. There are $2$ gaps left over, so you go another $\\frac{2}{3}$ further left:\n$$-\\frac{5}{3} = -1\\frac{2}{3}$$\n4. Check the position: $-1\\frac{2}{3}$ is between $-1$ and $-2$, closer to $-2$. ✓\n\n**Answer:** $P = -\\frac{5}{3} = -1\\frac{2}{3}$",
+   "answer": "$-\\frac{5}{3} = -1\\frac{2}{3}$"
+  },
+  {
+   "title": "Working out the size of each gap",
+   "question": "On a number line, $1$ and $2$ are labelled and there are $4$ tick marks between them, equally spaced. Point $Q$ is on the third of those tick marks after $1$. Write $Q$ as a decimal, a mixed number and an improper fraction.",
+   "solution": "**Key idea:** Count the **gaps**, not the tick marks. Then divide the distance between the labels by the number of gaps.\n\n1. $4$ tick marks between $1$ and $2$ make $5$ equal gaps.\n2. The distance from $1$ to $2$ is $1$, so each gap is $1 \\div 5 = \\frac{1}{5} = 0.2$.\n3. $Q$ is $3$ gaps past $1$:\n$$1 + 3 \\times 0.2 = 1.6$$\n4. As a mixed number: $1\\frac{3}{5}$. As an improper fraction: $\\frac{8}{5}$.\n5. Check: $1.6 = 1 + \\frac{6}{10} = 1 + \\frac{3}{5}$. ✓\n\n**Answer:** $Q = 1.6 = 1\\frac{3}{5} = \\frac{8}{5}$",
+   "answer": "$1.6 = 1\\frac{3}{5} = \\frac{8}{5}$"
+  },
+  {
+   "title": "Ordering positive and negative numbers",
+   "question": "Write these numbers in order from smallest to largest: $-0.6$, $-\\frac{3}{4}$, $\\frac{1}{2}$, $-\\frac{1}{3}$, $0.45$",
+   "solution": "**Key idea:** Change everything to decimals so they are easy to compare, then picture them on a number line. Further left means smaller.\n\n1. Convert: $-\\frac{3}{4} = -0.75$, $\\frac{1}{2} = 0.5$, $-\\frac{1}{3} \\approx -0.33$.\n2. The negatives are $-0.75$, $-0.6$ and $-0.33$. The one furthest from $0$ is the smallest, so the order is $-0.75$, $-0.6$, $-0.33$.\n3. The positives are $0.45$ and $0.5$, so $0.45$ comes before $0.5$.\n4. Write the numbers in their original form.\n\n**Answer:** $-\\frac{3}{4}$, $-0.6$, $-\\frac{1}{3}$, $0.45$, $\\frac{1}{2}$",
+   "answer": "$-\\frac{3}{4}, -0.6, -\\frac{1}{3}, 0.45, \\frac{1}{2}$"
+  },
+  {
+   "title": "Finding the number halfway between",
+   "question": "Find the number exactly halfway between $-1\\frac{1}{4}$ and $-\\frac{1}{2}$ on a number line.",
+   "solution": "**Key idea:** Write both numbers with the same denominator, then find the mark in the middle.\n\n1. Change to improper fractions: $-1\\frac{1}{4} = -\\frac{5}{4}$ and $-\\frac{1}{2} = -\\frac{2}{4}$.\n2. Quarters are too big to show a middle point between $-\\frac{5}{4}$ and $-\\frac{2}{4}$, so use eighths: $-\\frac{10}{8}$ and $-\\frac{4}{8}$.\n3. From $-\\frac{10}{8}$ to $-\\frac{4}{8}$ is $6$ eighths. Half of that is $3$ eighths.\n4. Move $3$ eighths right from $-\\frac{10}{8}$:\n$$-\\frac{10}{8} + \\frac{3}{8} = -\\frac{7}{8}$$\n5. Check: from $-\\frac{7}{8}$ to $-\\frac{4}{8}$ is also $3$ eighths. ✓ As a decimal, $-\\frac{7}{8} = -0.875$.\n\n**Answer:** $-\\frac{7}{8}$",
+   "answer": "$-\\frac{7}{8}$"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Thinking a smaller fraction makes a smaller negative",
+   "wrong": "$-\\frac{1}{4}$ is smaller than $-\\frac{1}{2}$, because $\\frac{1}{4}$ is smaller than $\\frac{1}{2}$.",
+   "fix": "On a number line, $-\\frac{1}{2}$ is further left than $-\\frac{1}{4}$, so $-\\frac{1}{2} < -\\frac{1}{4}$. For negatives, the number further from $0$ is the **smaller** one."
+  },
+  {
+   "title": "Counting tick marks instead of gaps",
+   "wrong": "There are $4$ tick marks between $0$ and $1$, so each one is worth $\\frac{1}{4}$.",
+   "fix": "$4$ tick marks between the labels make $5$ gaps, so each gap is $\\frac{1}{5}$. Count the spaces, or count the tick marks and add $1$."
+  },
+  {
+   "title": "Moving the wrong way from a negative whole number",
+   "wrong": "To place $-1\\frac{2}{3}$, go to $-1$ and move $\\frac{2}{3}$ to the right.",
+   "fix": "$-1\\frac{2}{3}$ means $-1$ and then **another** $\\frac{2}{3}$ in the negative direction, so move left. Moving right lands on $-\\frac{1}{3}$, which is a different number."
+  },
+  {
+   "title": "Assuming every mark is a tenth",
+   "wrong": "A line from $0$ to $2$ has $8$ equal gaps, so the first mark is $0.1$.",
+   "fix": "Divide the distance by the number of gaps: $2 \\div 8 = 0.25$. Only assume tenths when there are $10$ gaps for each whole."
+  },
+  {
+   "title": "Thinking a bigger denominator means a bigger fraction",
+   "wrong": "$\\frac{1}{8}$ is bigger than $\\frac{1}{5}$ because $8$ is bigger than $5$.",
+   "fix": "A bigger denominator splits the whole into **more, smaller** pieces. $\\frac{1}{8} = 0.125$ and $\\frac{1}{5} = 0.2$, so $\\frac{1}{5}$ is bigger."
+  }
+ ],
+ "practice": {
+  "question": "(a) A number line is marked in quarters. Point $R$ is $7$ tick marks to the left of $0$. Write $R$ as a mixed number. (b) Which is greater, $-\\frac{2}{5}$ or $-\\frac{3}{8}$? (c) Write in order from smallest to largest: $0.7$, $-1\\frac{1}{2}$, $\\frac{3}{4}$, $-1.4$, $\\frac{2}{3}$",
+  "answer": "(a) $-1\\frac{3}{4}$ (b) $-\\frac{3}{8}$ (c) $-1\\frac{1}{2}$, $-1.4$, $\\frac{2}{3}$, $0.7$, $\\frac{3}{4}$",
+  "solution": "**Key idea:** Left of $0$ is negative, and the further left a number is, the smaller it is. Decimals make comparing quick.\n\n1. (a) $7$ quarters to the left is $-\\frac{7}{4}$. Four quarters make $-1$, with $3$ quarters left over, so $R = -1\\frac{3}{4}$.\n2. (b) $-\\frac{2}{5} = -0.4$ and $-\\frac{3}{8} = -0.375$. $-0.375$ is closer to $0$, so $-\\frac{3}{8}$ is greater.\n3. (c) Convert: $-1\\frac{1}{2} = -1.5$, $\\frac{3}{4} = 0.75$, $\\frac{2}{3} \\approx 0.67$.\n4. Order the decimals: $-1.5$, $-1.4$, $0.67$, $0.7$, $0.75$.\n\n**Answer:** (a) $-1\\frac{3}{4}$ (b) $-\\frac{3}{8}$ (c) $-1\\frac{1}{2}$, $-1.4$, $\\frac{2}{3}$, $0.7$, $\\frac{3}{4}$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you put fractions on a number line?",
+  "a": "Split each whole into as many equal gaps as the denominator, then count as many gaps as the numerator, moving right for positive numbers and left for negative ones. To place a mixed number such as $-1\\frac{2}{3}$, go to the whole number first, then move the fraction part further in the same direction. Numbers further left are always smaller."
+ },
+ "turn": {
+  "question": "A number line is marked in fifths. Point $T$ is $8$ tick marks to the left of $0$. Write $T$ as a decimal.",
+  "kind": "number",
+  "accept": {
+   "value": -1.6,
+   "tol": 0
+  },
+  "answer_display": "$-1.6$",
+  "hint": "Each tick mark is $\\frac{1}{5} = 0.2$. Left of $0$ means the answer is negative.",
+  "solution": "**Key idea:** Each tick mark is one fifth, which is $0.2$.\n\n1. $8$ fifths to the left of $0$ is $-\\frac{8}{5}$.\n2. As a decimal: $8 \\times 0.2 = 1.6$, so $T = -1.6$.\n3. Check: $-1\\frac{3}{5}$ is between $-1$ and $-2$, and $\\frac{3}{5} = 0.6$. ✓\n\n**Answer:** $-1.6$"
+ },
+ "turn_checked": {
+  "my_answer": "-1.6",
+  "attempts": 1
+ }
+}

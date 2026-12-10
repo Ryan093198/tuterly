@@ -143,6 +143,7 @@ const STATIC_PAGES = [
   { path: "/maths/area-of-a-trapezium", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/bearings", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/cosine-rule", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/sine-rule", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/probability", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/fractions-to-decimals", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/similar-triangles", priority: 0.8, changeFrequency: "monthly" },
