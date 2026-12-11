@@ -124,6 +124,8 @@ const STATIC_PAGES = [
   { path: "/maths/volume-of-a-sphere", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/surface-area-of-a-sphere", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/area-of-a-parallelogram", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/area-of-a-rhombus-and-kite", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/volume-of-a-pyramid", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/negative-numbers", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/order-of-operations", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/compound-interest", priority: 0.8, changeFrequency: "monthly" },
