@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300">
+  <!-- Lucky quarter necklace: Quinn's item from the × 25 video. A gold chain with a big 25¢ coin. -->
+  <defs>
+    <linearGradient id="q" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FB"/><stop offset="1" stop-color="#B9C6D0"/></linearGradient>
+  </defs>
+  <path d="M48 26 Q62 150 160 158 Q258 150 272 26" fill="none" stroke="#B8892A" stroke-width="17" stroke-linecap="round"/>
+  <path d="M48 26 Q62 150 160 158 Q258 150 272 26" fill="none" stroke="#FFD24A" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 17"/>
+  <circle cx="160" cy="154" r="15" fill="none" stroke="#B8892A" stroke-width="9"/>
+  <circle cx="160" cy="218" r="68" fill="#8794A0"/>
+  <circle cx="160" cy="214" r="68" fill="#AEBBC6"/>
+  <circle cx="160" cy="214" r="58" fill="url(#q)" stroke="#8FA0AD" stroke-width="3"/>
+  <text x="160" y="232" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="50" fill="#51606D">25¢</text>
+  <path d="M252 168 l7 19 19 7 -19 7 -7 19 -7 -19 -19 -7 19 -7 z" fill="#FFE45C"/>
+</svg>
