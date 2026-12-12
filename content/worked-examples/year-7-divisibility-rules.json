@@ -1,0 +1,87 @@
+{
+ "examples": [
+  {
+   "title": "Testing one number against every rule",
+   "question": "Use divisibility tests to decide which of $2, 3, 4, 5, 6, 8, 9$ and $10$ divide $4716$ exactly.",
+   "solution": "**Key idea:** Each test only looks at part of the number, so you never have to do the full division.\n\n1. **By 2:** the last digit is $6$, which is even. ✓\n2. **By 3:** the digit sum is $4 + 7 + 1 + 6 = 18$, a multiple of $3$. ✓\n3. **By 4:** the last two digits make $16$, and $16 \\div 4 = 4$. ✓\n4. **By 5:** the last digit is not $0$ or $5$. ✗\n5. **By 6:** it passes the tests for both $2$ and $3$. ✓\n6. **By 8:** the last three digits make $716$, and $716 \\div 8 = 89.5$. ✗\n7. **By 9:** the digit sum $18$ is a multiple of $9$. ✓\n8. **By 10:** the last digit is not $0$. ✗\n9. Check one of them: $4716 \\div 9 = 524$ ✓\n\n**Answer:** $4716$ is divisible by $2$, $3$, $4$, $6$ and $9$, but not by $5$, $8$ or $10$",
+   "answer": "$2, 3, 4, 6, 9$"
+  },
+  {
+   "title": "Finding a missing digit",
+   "question": "The number $2\\square16$ is divisible by $9$. Which digits could go in the box?",
+   "solution": "**Key idea:** A number is divisible by $9$ when its digit sum is a multiple of $9$. Let the missing digit be $d$.\n\n1. Digit sum: $2 + d + 1 + 6 = 9 + d$.\n2. $d$ is a single digit from $0$ to $9$, so $9 + d$ is between $9$ and $18$.\n3. The multiples of $9$ in that range are $9$ and $18$.\n4. $9 + d = 9$ gives $d = 0$. $9 + d = 18$ gives $d = 9$.\n5. Check: $2016 \\div 9 = 224$ and $2916 \\div 9 = 324$. ✓\n\n**Answer:** $d = 0$ or $d = 9$, giving $2016$ or $2916$",
+   "answer": "$0$ or $9$"
+  },
+  {
+   "title": "The test for 8",
+   "question": "Is $13\\,528$ divisible by $8$? Is it divisible by $6$?",
+   "solution": "**Key idea:** For $8$, only the last three digits matter, because $1000$ is a multiple of $8$. For $6$, the number must pass the tests for $2$ **and** $3$.\n\n1. Last three digits: $528$.\n2. $528 \\div 8 = 66$ exactly, so $13\\,528$ is divisible by $8$.\n3. For $6$: it is even, so it passes the test for $2$.\n4. Digit sum: $1 + 3 + 5 + 2 + 8 = 19$. $19$ is not a multiple of $3$, so it fails the test for $3$.\n5. It fails one of the two tests, so it is not divisible by $6$.\n6. Check: $13\\,528 \\div 8 = 1691$ ✓\n\n**Answer:** Yes, it is divisible by $8$. No, it is not divisible by $6$",
+   "answer": "By $8$: yes. By $6$: no"
+  },
+  {
+   "title": "Using the tests to find prime factors",
+   "question": "Use divisibility tests to write $1260$ as a product of prime factors.",
+   "solution": "**Key idea:** The tests tell you which small primes to divide by, so you can break the number down quickly.\n\n1. It ends in $0$, so divide by $10 = 2 \\times 5$: $1260 = 2 \\times 5 \\times 126$.\n2. $126$ is even, so divide by $2$: $126 = 2 \\times 63$.\n3. $63$ has digit sum $9$, so it is divisible by $9 = 3 \\times 3$: $63 = 3 \\times 3 \\times 7$.\n4. $7$ is prime, so stop.\n5. Collect the factors: $1260 = 2 \\times 2 \\times 3 \\times 3 \\times 5 \\times 7$.\n6. Check: $4 \\times 9 \\times 5 \\times 7 = 36 \\times 35 = 1260$ ✓\n\n**Answer:** $1260 = 2^2 \\times 3^2 \\times 5 \\times 7$",
+   "answer": "$2^2 \\times 3^2 \\times 5 \\times 7$"
+  },
+  {
+   "title": "A sharing problem",
+   "question": "A school has $144$ Year 7 students for a sports day. Can they be split into equal teams of $4$? Of $5$? Of $8$? Of $9$?",
+   "solution": "**Key idea:** Equal teams with nobody left over means the team size must divide $144$ exactly.\n\n1. **Teams of 4:** the last two digits make $44$, and $44 \\div 4 = 11$. ✓\n2. **Teams of 5:** $144$ ends in $4$, not $0$ or $5$. ✗\n3. **Teams of 8:** the last three digits are $144$, and $144 \\div 8 = 18$. ✓\n4. **Teams of 9:** the digit sum is $1 + 4 + 4 = 9$. ✓\n5. Count the teams: $144 \\div 4 = 36$, $144 \\div 8 = 18$, $144 \\div 9 = 16$.\n\n**Answer:** Teams of $4$ (36 teams), $8$ (18 teams) or $9$ (16 teams) work. Teams of $5$ would leave $4$ students over",
+   "answer": "$4$, $8$ and $9$ work; $5$ does not"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Using the last digit to test for 3",
+   "wrong": "$73$ ends in $3$, so it is divisible by $3$.",
+   "fix": "The test for $3$ uses the **digit sum**: $7 + 3 = 10$, which is not a multiple of $3$, so $73$ is not divisible by $3$. Only the tests for $2$, $5$ and $10$ use the last digit alone."
+  },
+  {
+   "title": "Checking only the last digit for 4",
+   "wrong": "$314$ ends in $4$, so it is divisible by $4$.",
+   "fix": "The test for $4$ uses the **last two digits**. $14 \\div 4 = 3.5$, so $314$ is not divisible by $4$. In the same way, the test for $8$ needs the last three digits."
+  },
+  {
+   "title": "Checking only one half of the test for 6",
+   "wrong": "$1 + 5 = 6$, so $15$ is divisible by $6$.",
+   "fix": "A number is divisible by $6$ only if it passes the tests for **both** $2$ and $3$. $15$ passes the test for $3$ but it is odd, so it is not divisible by $6$."
+  },
+  {
+   "title": "Combining two tests that overlap",
+   "wrong": "$12$ is divisible by $2$ and by $4$, so it must be divisible by $8$.",
+   "fix": "Combining tests only works when the two numbers share no common factor, like $2$ and $3$ for $6$, or $3$ and $4$ for $12$. $2$ and $4$ share the factor $2$, and $12 \\div 8 = 1.5$."
+  },
+  {
+   "title": "Mixing up the tests for 3 and 9",
+   "wrong": "The digit sum of $312$ is $6$, so $312$ is divisible by $9$.",
+   "fix": "A digit sum that is a multiple of $3$ only proves divisibility by $3$. For $9$, the digit sum must be a multiple of $9$. $6$ is not, so $312$ is not divisible by $9$ ($312 \\div 9 \\approx 34.67$)."
+  }
+ ],
+ "practice": {
+  "question": "(a) Which of $2, 3, 4, 5, 6, 8, 9$ and $10$ divide $3960$ exactly? (b) Find every digit that can go in the box so that $4\\square5$ is divisible by $9$. (c) Is $7314$ divisible by $6$? Explain using divisibility tests.",
+  "answer": "(a) All eight of them (b) $0$ or $9$ ($405$ or $495$) (c) Yes, it is even and its digit sum $15$ is a multiple of $3$",
+  "solution": "**Key idea:** Use the right part of the number for each test: last digit for $2$, $5$ and $10$, last two digits for $4$, last three for $8$, digit sum for $3$ and $9$.\n\n1. (a) $3960$ ends in $0$, so it is divisible by $2$, $5$ and $10$. The last two digits make $60$, and $60 \\div 4 = 15$, so $4$ works. The last three digits make $960$, and $960 \\div 8 = 120$, so $8$ works. The digit sum is $3 + 9 + 6 + 0 = 18$, so $3$ and $9$ work. It passes $2$ and $3$, so $6$ works too.\n2. (b) The digit sum is $4 + d + 5 = 9 + d$. This must be $9$ or $18$, so $d = 0$ or $d = 9$. Check: $405 \\div 9 = 45$ and $495 \\div 9 = 55$.\n3. (c) $7314$ ends in $4$, so it is even. Its digit sum is $7 + 3 + 1 + 4 = 15$, a multiple of $3$. It passes both tests, so it is divisible by $6$. Check: $7314 \\div 6 = 1219$.\n\n**Answer:** (a) All eight (b) $0$ or $9$ (c) Yes"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What are the divisibility rules?",
+  "a": "A number is divisible by $2$ if it ends in an even digit, by $5$ if it ends in $0$ or $5$, and by $10$ if it ends in $0$. Use the last two digits for $4$ and the last three for $8$. For $3$ or $9$, add the digits and check the total. For $6$, it must pass the tests for both $2$ and $3$."
+ },
+ "turn": {
+  "question": "What is the smallest digit that can go in the box so that $52\\square$ is divisible by $3$?",
+  "kind": "number",
+  "accept": {
+   "value": 2,
+   "tol": 0
+  },
+  "answer_display": "$2$",
+  "hint": "Add the digits you know, then find the smallest digit that makes the total a multiple of $3$.",
+  "solution": "**Key idea:** A number is divisible by $3$ when its digit sum is a multiple of $3$.\n\n1. The digits you know add to $5 + 2 = 7$.\n2. The next multiple of $3$ after $7$ is $9$, so the missing digit is $9 - 7 = 2$.\n3. Check: $522 \\div 3 = 174$ ✓\n\n**Answer:** $2$"
+ },
+ "turn_checked": {
+  "my_answer": "2",
+  "attempts": 1
+ }
+}
