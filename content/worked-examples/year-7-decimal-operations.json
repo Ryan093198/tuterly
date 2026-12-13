@@ -1,0 +1,87 @@
+{
+  "examples": [
+    {
+      "title": "Adding decimals with different numbers of decimal places",
+      "question": "Calculate $12.6 + 3.48 + 0.9$ without a calculator.",
+      "solution": "**Key idea:** Line up the decimal points, then fill the gaps with zeros so every number has the same number of decimal places.\n\n1. Estimate first: about $13 + 3 + 1 = 17$.\n2. Write each number with 2 decimal places: $12.60$, $3.48$ and $0.90$.\n3. Add the hundredths: $0 + 8 + 0 = 8$.\n4. Add the tenths: $6 + 4 + 9 = 19$. Write $9$ and carry $1$ to the ones.\n5. Add the ones: $2 + 3 + 0 + 1 = 6$, then the tens: $1$.\n6. Bring the decimal point straight down: $$12.60 + 3.48 + 0.90 = 16.98$$\n7. Check against the estimate: $16.98$ is close to $17$. ✓\n\n**Answer:** $16.98$",
+      "answer": "$16.98$"
+    },
+    {
+      "title": "Subtracting a decimal from a whole number",
+      "question": "Calculate $20 - 7.35$ without a calculator.",
+      "solution": "**Key idea:** A whole number has a decimal point at the end. Write $20$ as $20.00$ so both numbers have 2 decimal places.\n\n1. Estimate first: $20 - 7 = 13$, so the answer is a bit less than $13$.\n2. Set it out: $20.00 - 7.35$.\n3. Hundredths: $0 - 5$ can't be done, and the tenths and ones are also $0$, so trade from the tens. $20.00$ becomes $1$ ten, $9$ ones, $9$ tenths and $10$ hundredths.\n4. Hundredths: $10 - 5 = 5$.\n5. Tenths: $9 - 3 = 6$.\n6. Ones: $9 - 7 = 2$, and tens: $1 - 0 = 1$.\n7. So $$20.00 - 7.35 = 12.65$$\n8. Check by adding back: $12.65 + 7.35 = 20$ ✓\n\n**Answer:** $12.65$",
+      "answer": "$12.65$"
+    },
+    {
+      "title": "Multiplying two decimals",
+      "question": "Calculate $4.2 \\times 0.36$ without a calculator.",
+      "solution": "**Key idea:** Multiply as if there were no decimal points, then give the answer as many decimal places as the two numbers have altogether.\n\n1. Estimate first: $4 \\times 0.36$ is a little under $1.5$, so expect an answer near $1.5$.\n2. Ignore the decimal points: $42 \\times 36$.\n3. $42 \\times 36 = 42 \\times 30 + 42 \\times 6 = 1260 + 252 = 1512$.\n4. Count the decimal places: $4.2$ has $1$ and $0.36$ has $2$, so the answer has $1 + 2 = 3$.\n5. Place the point $3$ digits from the right: $$4.2 \\times 0.36 = 1.512$$\n6. Check against the estimate: $1.512$ is close to $1.5$. ✓\n\n**Answer:** $1.512$",
+      "answer": "$1.512$"
+    },
+    {
+      "title": "Dividing by a decimal",
+      "question": "Calculate $7.56 \\div 0.3$ without a calculator.",
+      "solution": "**Key idea:** Multiply both numbers by the same power of $10$ so that you divide by a whole number. The answer stays the same.\n\n1. $0.3$ has $1$ decimal place, so multiply both numbers by $10$: $$7.56 \\div 0.3 = 75.6 \\div 3$$\n2. Short division: $7 \\div 3 = 2$ remainder $1$.\n3. Carry the $1$ to make $15$: $15 \\div 3 = 5$.\n4. Bring the decimal point up into the answer, then $6 \\div 3 = 2$.\n5. So $$75.6 \\div 3 = 25.2$$\n6. Check by multiplying: $25.2 \\times 0.3 = 7.56$ ✓\n\n**Answer:** $25.2$",
+      "answer": "$25.2$"
+    },
+    {
+      "title": "A money problem using more than one operation",
+      "question": "Mia buys $3$ notebooks at \\$2.85 each and a pen for \\$1.40. She pays with a \\$20 note. How much change does she get?",
+      "solution": "**Key idea:** Write the calculation in steps: the cost of the notebooks, the total cost, then the change.\n\n1. Notebooks: $3 \\times 2.85$. Work out $3 \\times 285 = 855$, then place the point $2$ digits from the right: $8.55$. So the notebooks cost \\$8.55.\n2. Total cost: $8.55 + 1.40 = 9.95$, so \\$9.95.\n3. Change: $20.00 - 9.95 = 10.05$.\n4. Check by estimating: the notebooks are about $3 \\times 3 = 9$ dollars, plus about $1$ for the pen makes about $10$, so the change is about $20 - 10 = 10$ dollars. ✓\n\n**Answer:** \\$10.05",
+      "answer": "\\$10.05"
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Lining up the last digits instead of the decimal points",
+      "wrong": "$5.3 + 2.45 = 2.98$, from lining up the $3$ under the $5$ at the end of $2.45$, as if $5.3$ were $0.53$.",
+      "fix": "Line up the **decimal points**, not the right-hand ends. Write $5.3$ as $5.30$, then $5.30 + 2.45 = 7.75$. A quick estimate ($5 + 2 = 7$) shows that $2.98$ can't be right."
+    },
+    {
+      "title": "Putting too few decimal places in a product",
+      "wrong": "$0.4 \\times 0.2 = 0.8$",
+      "fix": "$4 \\times 2 = 8$, but there are $1 + 1 = 2$ decimal places in the question, so the answer needs $2$: $0.4 \\times 0.2 = 0.08$. Multiplying by $0.2$ takes a fifth of $0.4$, so the answer must be smaller than $0.4$."
+    },
+    {
+      "title": "Thinking division always makes a number smaller",
+      "wrong": "$6 \\div 0.5 = 3$",
+      "fix": "Dividing by $0.5$ asks how many halves fit into $6$. Multiply both numbers by $10$: $60 \\div 5 = 12$. Dividing by a number between $0$ and $1$ gives a **bigger** answer."
+    },
+    {
+      "title": "Subtracting from a whole number without writing the zeros",
+      "wrong": "$9 - 2.7 = 7.3$, because $9 - 2 = 7$ and the $.7$ was copied down.",
+      "fix": "Write $9$ as $9.0$ and trade: $9.0 - 2.7 = 6.3$. Check by adding back: $6.3 + 2.7 = 9$."
+    },
+    {
+      "title": "Adding a zero to multiply by 10",
+      "wrong": "$3.5 \\times 10 = 3.50$",
+      "fix": "Adding a zero after the decimal point doesn't change a number: $3.50$ is the same as $3.5$. Multiplying by $10$ moves every digit one place to the left: $3.5 \\times 10 = 35$."
+    }
+  ],
+  "practice": {
+    "question": "Calculate each of these without a calculator. (a) $8.07 + 15.6 + 0.43$ (b) $30 - 12.48$ (c) $0.25 \\times 1.6$ (d) $9.6 \\div 0.04$ (e) Petrol costs \\$1.95 per litre. How much does it cost to buy $42$ litres?",
+    "answer": "(a) $24.1$ (b) $17.52$ (c) $0.4$ (d) $240$ (e) \\$81.90",
+    "solution": "**Key idea:** Line up the decimal points to add and subtract, count decimal places to multiply, and make the divisor a whole number before dividing.\n\n1. (a) Write each with 2 decimal places: $8.07 + 15.60 + 0.43 = 24.10$, which is $24.1$.\n2. (b) Write $30$ as $30.00$: $30.00 - 12.48 = 17.52$. Check: $17.52 + 12.48 = 30$.\n3. (c) $25 \\times 16 = 400$. There are $2 + 1 = 3$ decimal places, so the answer is $0.400$, which is $0.4$.\n4. (d) Multiply both numbers by $100$: $9.6 \\div 0.04 = 960 \\div 4 = 240$.\n5. (e) $42 \\times 1.95$: $42 \\times 195 = 8190$. There are $2$ decimal places, so the answer is $81.90$. Estimate: $42 \\times 2 = 84$, a little more than $81.90$. ✓\n\n**Answer:** (a) $24.1$ (b) $17.52$ (c) $0.4$ (d) $240$ (e) \\$81.90"
+  },
+  "checked": true,
+  "attempts": 1,
+  "summary": {
+    "q": "How do you add, subtract, multiply and divide decimals?",
+    "a": "To add or subtract, line up the decimal points and fill gaps with zeros. To multiply, multiply as whole numbers, then give the answer as many decimal places as the question has altogether. To divide by a decimal, multiply both numbers by $10$ or $100$ until you are dividing by a whole number."
+  },
+  "turn": {
+    "question": "Calculate $2.4 \\times 0.15$ without a calculator.",
+    "kind": "number",
+    "accept": {
+      "value": 0.36,
+      "tol": 0
+    },
+    "answer_display": "$0.36$",
+    "hint": "Multiply $24 \\times 15$ first, then count the decimal places in the question.",
+    "solution": "**Key idea:** Multiply as whole numbers, then place the decimal point.\n\n1. $24 \\times 15 = 360$.\n2. $2.4$ has $1$ decimal place and $0.15$ has $2$, so the answer has $3$: $0.360$.\n3. $0.360$ is the same as $0.36$.\n4. Check: $2.4 \\times 0.15$ is a bit more than $2 \\times 0.15 = 0.3$. ✓\n\n**Answer:** $0.36$"
+  },
+  "turn_checked": {
+    "my_answer": "0.36",
+    "attempts": 1
+  }
+}
