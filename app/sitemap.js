@@ -128,6 +128,7 @@ const STATIC_PAGES = [
   { path: "/maths/volume-of-a-pyramid", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/surface-area-of-a-cone", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/percentage-error", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/square-roots-and-cube-roots", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/negative-numbers", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/order-of-operations", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/compound-interest", priority: 0.8, changeFrequency: "monthly" },

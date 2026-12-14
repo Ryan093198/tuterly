@@ -1,0 +1,87 @@
+{
+  "examples": [
+    {
+      "title": "Building a frequency table from raw data",
+      "question": "Students counted the number of people in each of $20$ cars dropping off at school:\n\n$1, 2, 1, 3, 1, 4, 2, 1, 2, 5, 1, 2, 3, 1, 2, 1, 4, 2, 1, 3$\n\nOrganise the data into a frequency table, then find the mode and the range.",
+      "solution": "**Key idea:** List each possible value once, tally how many times it appears, then check that the frequencies add to the number of data values.\n\n1. The values run from $1$ to $5$, so the table has a row for each of $1, 2, 3, 4, 5$.\n2. Go through the list once, making a tally mark in the right row for each value and crossing the value off, then count the tallies:\n\n| People ($x$) | Frequency ($f$) |\n|---|---|\n| $1$ | $8$ |\n| $2$ | $6$ |\n| $3$ | $3$ |\n| $4$ | $2$ |\n| $5$ | $1$ |\n\n3. Check the total: $8 + 6 + 3 + 2 + 1 = 20$ ✓\n4. **Mode:** the value with the highest frequency. The highest frequency is $8$, for $1$ person, so the mode is $1$.\n5. **Range:** largest value minus smallest value: $5 - 1 = 4$.\n\n**Answer:** frequencies $8, 6, 3, 2, 1$; mode $= 1$ person; range $= 4$ people",
+      "answer": "Mode $= 1$, range $= 4$"
+    },
+    {
+      "title": "The mean from a frequency table",
+      "question": "The table shows the number of goals a netball team's goal shooter scored in each quarter over a season.\n\n| Goals ($x$) | $0$ | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|---|\n| Frequency ($f$) | $3$ | $5$ | $6$ | $4$ | $2$ |\n\nFind the mean number of goals per quarter.",
+      "solution": "**Key idea:** Each value counts as many times as its frequency, so multiply each value by its frequency before adding. Divide by the total frequency, not by the number of columns.\n\n1. Total frequency (the number of quarters): $3 + 5 + 6 + 4 + 2 = 20$.\n2. Work out $f \\times x$ for each value:\n\n| Goals ($x$) | $f$ | $f \\times x$ |\n|---|---|---|\n| $0$ | $3$ | $0$ |\n| $1$ | $5$ | $5$ |\n| $2$ | $6$ | $12$ |\n| $3$ | $4$ | $12$ |\n| $4$ | $2$ | $8$ |\n| **Total** | $20$ | $37$ |\n\n3. Total goals: $0 + 5 + 12 + 12 + 8 = 37$.\n4. Mean: $$\\frac{37}{20} = 1.85$$\n5. Sense check: the mean must sit between the smallest value ($0$) and the largest ($4$), and most quarters had $1$ to $3$ goals, so $1.85$ is sensible. ✓\n\n**Answer:** $1.85$ goals per quarter",
+      "answer": "$1.85$"
+    },
+    {
+      "title": "The median when the total frequency is even",
+      "question": "Twenty students recorded how many books they read over the summer holidays.\n\n| Books ($x$) | $2$ | $3$ | $4$ | $5$ | $6$ |\n|---|---|---|---|---|---|\n| Frequency ($f$) | $3$ | $7$ | $5$ | $4$ | $1$ |\n\nFind the median number of books.",
+      "solution": "**Key idea:** Add a cumulative (running total) column. It shows which value sits in each position when the data is listed in order.\n\n1. Total frequency: $3 + 7 + 5 + 4 + 1 = 20$, an even number.\n2. With $20$ values, the median is halfway between the $10$th and $11$th values, because $\\frac{20 + 1}{2} = 10.5$.\n3. Add a cumulative frequency column:\n\n| Books ($x$) | $f$ | Cumulative $f$ | Positions |\n|---|---|---|---|\n| $2$ | $3$ | $3$ | $1$st to $3$rd |\n| $3$ | $7$ | $10$ | $4$th to $10$th |\n| $4$ | $5$ | $15$ | $11$th to $15$th |\n| $5$ | $4$ | $19$ | $16$th to $19$th |\n| $6$ | $1$ | $20$ | $20$th |\n\n4. The $10$th value is $3$ and the $11$th value is $4$.\n5. Median: $$\\frac{3 + 4}{2} = 3.5$$\n\n**Answer:** $3.5$ books",
+      "answer": "$3.5$"
+    },
+    {
+      "title": "Finding a missing frequency from the mean",
+      "question": "A cafe recorded how many coffees each customer bought one morning. The mean number of coffees per customer was $2.4$. Find the value of $k$.\n\n| Coffees ($x$) | $1$ | $2$ | $3$ | $4$ |\n|---|---|---|---|---|\n| Frequency ($f$) | $4$ | $k$ | $6$ | $2$ |",
+      "solution": "**Key idea:** Write the mean as (total of $f \\times x$) $\\div$ (total frequency), with $k$ in both, then solve the equation.\n\n1. Total frequency: $4 + k + 6 + 2 = 12 + k$.\n2. Total of $f \\times x$: $4 \\times 1 + k \\times 2 + 6 \\times 3 + 2 \\times 4 = 4 + 2k + 18 + 8 = 30 + 2k$.\n3. Set up the equation: $$\\frac{30 + 2k}{12 + k} = 2.4$$\n4. Multiply both sides by $12 + k$: $$30 + 2k = 2.4(12 + k) = 28.8 + 2.4k$$\n5. Subtract $2k$ and $28.8$ from both sides: $$1.2 = 0.4k$$\n6. Divide by $0.4$: $k = 3$.\n7. Check: total frequency $= 15$, total coffees $= 30 + 6 = 36$, and $36 \\div 15 = 2.4$ ✓\n\n**Answer:** $k = 3$",
+      "answer": "$k = 3$"
+    },
+    {
+      "title": "Comparing two data sets",
+      "question": "Two Year 8 classes sat the same $5$-mark quiz.\n\n| Score ($x$) | $1$ | $2$ | $3$ | $4$ | $5$ |\n|---|---|---|---|---|---|\n| Class A ($f$) | $2$ | $3$ | $5$ | $6$ | $4$ |\n| Class B ($f$) | $0$ | $1$ | $10$ | $8$ | $1$ |\n\nFind the mean, median and range for each class, and compare the two classes.",
+      "solution": "**Key idea:** Find the same statistics for both classes, then compare a measure of centre (mean or median) and a measure of spread (range).\n\n1. Each class has $20$ students: $2 + 3 + 5 + 6 + 4 = 20$ and $0 + 1 + 10 + 8 + 1 = 20$.\n2. **Class A mean:** $1 \\times 2 + 2 \\times 3 + 3 \\times 5 + 4 \\times 6 + 5 \\times 4 = 2 + 6 + 15 + 24 + 20 = 67$, so the mean is $67 \\div 20 = 3.35$.\n3. **Class B mean:** $1 \\times 0 + 2 \\times 1 + 3 \\times 10 + 4 \\times 8 + 5 \\times 1 = 0 + 2 + 30 + 32 + 5 = 69$, so the mean is $69 \\div 20 = 3.45$.\n4. **Medians** (halfway between the $10$th and $11$th scores): Class A's running totals are $2, 5, 10, 16, 20$, so the $10$th score is $3$ and the $11$th is $4$, giving a median of $3.5$. Class B's running totals are $0, 1, 11, 19, 20$, so the $10$th and $11$th scores are both $3$, giving a median of $3$.\n5. **Ranges:** Class A scored from $1$ to $5$, so the range is $5 - 1 = 4$. No one in Class B scored $1$ (its frequency is $0$), so Class B's lowest score is $2$ and the range is $5 - 2 = 3$.\n6. **Compare:** the classes have similar centres. Class B's mean is slightly higher ($3.45$ against $3.35$), but Class A's median is higher ($3.5$ against $3$). Class B's scores are less spread out (range $3$ against $4$), with half the class scoring exactly $3$.\n\n**Answer:** A: mean $3.35$, median $3.5$, range $4$. B: mean $3.45$, median $3$, range $3$. Similar centres; Class B is more consistent.",
+      "answer": "A: $3.35$, $3.5$, $4$; B: $3.45$, $3$, $3$"
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Dividing by the number of rows",
+      "wrong": "Mean goals $= 37 \\div 5 = 7.4$, dividing by the $5$ columns in the table.",
+      "fix": "Divide by the **total frequency**, the number of data values: $37 \\div 20 = 1.85$. A mean of $7.4$ can't be right when no quarter had more than $4$ goals."
+    },
+    {
+      "title": "Averaging the values and ignoring the frequencies",
+      "wrong": "Mean goals $= \\frac{0 + 1 + 2 + 3 + 4}{5} = 2$",
+      "fix": "Each value has to be counted as many times as it occurred. Use the $f \\times x$ column: $\\frac{37}{20} = 1.85$."
+    },
+    {
+      "title": "Giving the frequency as the mode",
+      "wrong": "The mode is $6$, because $6$ is the biggest number in the frequency row.",
+      "fix": "The mode is the **value** with the highest frequency. In the goals table the highest frequency is $6$, for $2$ goals, so the mode is $2$ goals."
+    },
+    {
+      "title": "Taking the middle row as the median",
+      "wrong": "The books table has $5$ rows, so the median is the middle row, $4$ books.",
+      "fix": "The median is the middle **data value**, not the middle row. Use running totals to find the $10$th and $11$th values: $3$ and $4$, so the median is $3.5$."
+    },
+    {
+      "title": "Finding the range of the frequencies",
+      "wrong": "Range of books read $= 7 - 1 = 6$, the biggest frequency minus the smallest.",
+      "fix": "The range uses the **values**: $6 - 2 = 4$ books. Also leave out any value with a frequency of $0$, because nobody had that value."
+    }
+  ],
+  "practice": {
+    "question": "A Year 8 class rated a school lunch out of $10$.\n\n| Rating ($x$) | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ |\n|---|---|---|---|---|---|---|\n| Frequency ($f$) | $1$ | $3$ | $6$ | $5$ | $4$ | $2$ |\n\n(a) How many students gave a rating? (b) Find the mode. (c) Find the range. (d) Find the median. (e) Find the mean, correct to $2$ decimal places. (f) How many students rated the lunch $8$ or more?",
+    "answer": "(a) $21$ (b) $7$ (c) $5$ (d) $8$ (e) $7.67$ (f) $11$",
+    "solution": "**Key idea:** Total the frequencies first; you need that number for the median and the mean.\n\n1. (a) $1 + 3 + 6 + 5 + 4 + 2 = 21$ students.\n2. (b) The highest frequency is $6$, for a rating of $7$, so the mode is $7$.\n3. (c) $10 - 5 = 5$.\n4. (d) With $21$ values the median is the $\\frac{21 + 1}{2} = 11$th value. The running totals are $1, 4, 10, 15, 19, 21$. The $10$th value is the last $7$, so the $11$th value is $8$. Median $= 8$.\n5. (e) $f \\times x$: $5 + 18 + 42 + 40 + 36 + 20 = 161$. Mean $= \\frac{161}{21} = 7.666\\ldots \\approx 7.67$.\n6. (f) $5 + 4 + 2 = 11$ students.\n\n**Answer:** (a) $21$ (b) $7$ (c) $5$ (d) $8$ (e) $7.67$ (f) $11$"
+  },
+  "checked": true,
+  "attempts": 1,
+  "summary": {
+    "q": "How do you find the mean, median, mode and range from a frequency table?",
+    "a": "For the mean, add an $f \\times x$ column, total it, and divide by the total frequency. For the median, use running totals to find the middle data value. The mode is the value with the highest frequency, and the range is the largest value minus the smallest value that actually occurred."
+  },
+  "turn": {
+    "question": "Find the mean of the data in this frequency table.\n\n| Value ($x$) | $1$ | $2$ | $3$ |\n|---|---|---|---|\n| Frequency ($f$) | $2$ | $5$ | $3$ |",
+    "kind": "number",
+    "accept": {
+      "value": 2.1,
+      "tol": 0
+    },
+    "answer_display": "$2.1$",
+    "hint": "Multiply each value by its frequency and add, then divide by the total frequency.",
+    "solution": "**Key idea:** Mean $=$ total of $f \\times x$ $\\div$ total frequency.\n\n1. Total frequency: $2 + 5 + 3 = 10$.\n2. $f \\times x$: $1 \\times 2 + 2 \\times 5 + 3 \\times 3 = 2 + 10 + 9 = 21$.\n3. Mean: $21 \\div 10 = 2.1$.\n\n**Answer:** $2.1$"
+  },
+  "turn_checked": {
+    "my_answer": "2.1",
+    "attempts": 1
+  }
+}
