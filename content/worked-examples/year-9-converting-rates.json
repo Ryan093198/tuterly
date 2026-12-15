@@ -1,0 +1,87 @@
+{
+  "examples": [
+    {
+      "title": "Kilometres per hour to metres per second",
+      "question": "A magpie swoops at $54$ km/h. Write this speed in metres per second.",
+      "solution": "**Key idea:** A rate has two units, so convert them one at a time. Change the kilometres to metres first, then change \"per hour\" to \"per second\".\n\n1. Kilometres to metres: $54$ km $= 54 \\times 1000 = 54\\,000$ m, so the speed is $54\\,000$ m per hour.\n2. Hours to seconds: $1$ hour $= 60 \\times 60 = 3600$ seconds.\n3. The magpie covers $54\\,000$ m in $3600$ s, so divide: $$\\frac{54\\,000}{3600} = 15$$\n4. Shortcut check: multiplying by $1000$ and dividing by $3600$ is the same as dividing by $3.6$, and $54 \\div 3.6 = 15$ ✓\n\n**Answer:** $15$ m/s",
+      "answer": "$15$ m/s"
+    },
+    {
+      "title": "Metres per second to kilometres per hour",
+      "question": "A sprinter reaches a top speed of $9.5$ m/s. Would she break the $40$ km/h limit in a school zone?",
+      "solution": "**Key idea:** To compare two rates, write them in the same units. Going from seconds to hours, you cover **more** ground in the longer time, so multiply by $3600$.\n\n1. In $1$ second she runs $9.5$ m.\n2. In $1$ hour ($3600$ s) at that speed she would run $9.5 \\times 3600 = 34\\,200$ m.\n3. Metres to kilometres: $34\\,200 \\div 1000 = 34.2$ km, so her speed is $34.2$ km/h.\n4. Compare: $34.2 < 40$, so she is under the limit.\n5. Shortcut check: $9.5 \\times 3.6 = 34.2$ ✓\n\n**Answer:** no, $9.5$ m/s is $34.2$ km/h, which is under $40$ km/h",
+      "answer": "No: $34.2$ km/h"
+    },
+    {
+      "title": "Flow rates: L/min to mL/s and to kL/h",
+      "question": "A garden hose delivers $18$ L/min. Write this flow rate in (a) mL/s and (b) kL/h.",
+      "solution": "**Key idea:** The same flow can be described with a small unit over a short time or a big unit over a long time. Convert the volume, then the time.\n\n1. **(a)** Litres to millilitres: $18 \\times 1000 = 18\\,000$ mL per minute.\n2. Per minute to per second: less water flows in $1$ second than in $1$ minute, so divide by $60$: $$18\\,000 \\div 60 = 300 \\text{ mL/s}$$\n3. **(b)** Per minute to per hour: more water flows in an hour, so multiply by $60$: $18 \\times 60 = 1080$ L per hour.\n4. Litres to kilolitres: $1080 \\div 1000 = 1.08$ kL/h.\n5. Check (a) against (b): $300$ mL/s is $300 \\times 3600 = 1\\,080\\,000$ mL in an hour, which is $1080$ L ✓\n\n**Answer:** (a) $300$ mL/s (b) $1.08$ kL/h",
+      "answer": "(a) $300$ mL/s (b) $1.08$ kL/h"
+    },
+    {
+      "title": "Density: grams per cubic centimetre to kilograms per cubic metre",
+      "question": "Aluminium has a density of $2.7$ g/cm³. Write this in kg/m³.",
+      "solution": "**Key idea:** The second unit is a volume, so its conversion factor is cubed. There are $100$ cm in $1$ m, but $100 \\times 100 \\times 100 = 1\\,000\\,000$ cm³ in $1$ m³.\n\n1. $1$ cm³ of aluminium has a mass of $2.7$ g.\n2. $1$ m³ is $1\\,000\\,000$ cm³, so its mass is $2.7 \\times 1\\,000\\,000 = 2\\,700\\,000$ g.\n3. Grams to kilograms: $2\\,700\\,000 \\div 1000 = 2700$ kg.\n4. Pattern: multiplying by $1\\,000\\,000$ and dividing by $1000$ is multiplying by $1000$ overall, and $2.7 \\times 1000 = 2700$ ✓\n\n**Answer:** $2700$ kg/m³",
+      "answer": "$2700$ kg/m³"
+    },
+    {
+      "title": "Comparing two rates given in different units",
+      "question": "Two pumps can fill a $13.5$ kL backyard pool. Pump A moves $0.75$ L/s and Pump B moves $2.5$ kL/h. Which pump is faster, and how much sooner does it finish?",
+      "solution": "**Key idea:** The pool is in kilolitres and the answer will be in hours, so kL/h is the most useful unit. Convert Pump A to match.\n\n1. Pump A in litres per hour: $0.75 \\times 3600 = 2700$ L/h.\n2. In kilolitres: $2700 \\div 1000 = 2.7$ kL/h.\n3. Compare: $2.7 > 2.5$, so Pump A is faster.\n4. Time for Pump A: $13.5 \\div 2.7 = 5$ hours.\n5. Time for Pump B: $13.5 \\div 2.5 = 5.4$ hours.\n6. Difference: $5.4 - 5 = 0.4$ hours, and $0.4 \\times 60 = 24$ minutes.\n\n**Answer:** Pump A, by $24$ minutes",
+      "answer": "Pump A, by $24$ minutes"
+    }
+  ],
+  "mistakes": [
+    {
+      "title": "Multiplying by 3.6 when you should divide",
+      "wrong": "$72$ km/h $= 72 \\times 3.6 = 259.2$ m/s",
+      "fix": "Divide to go from km/h to m/s: $72 \\div 3.6 = 20$ m/s. Check the size of your answer: $259.2$ m/s would cover a $100$ m track in under half a second, which no car on a highway can do."
+    },
+    {
+      "title": "Converting only one of the two units",
+      "wrong": "$12$ L/min $= 12 \\times 1000 = 12\\,000$ mL/s",
+      "fix": "That is $12\\,000$ mL per **minute**. The time still has to change, so divide by $60$: $12\\,000 \\div 60 = 200$ mL/s."
+    },
+    {
+      "title": "Using 60 instead of 3600 between hours and seconds",
+      "wrong": "$90$ km/h $= 90\\,000$ m/h $= 90\\,000 \\div 60 = 1500$ m/s",
+      "fix": "Dividing by $60$ only gets you to metres per **minute**. An hour has $60 \\times 60 = 3600$ seconds: $90\\,000 \\div 3600 = 25$ m/s."
+    },
+    {
+      "title": "Going the wrong way with the time unit",
+      "wrong": "A printer does $30$ pages per minute, so it does $30 \\div 60 = 0.5$ pages per hour.",
+      "fix": "An hour is longer than a minute, so more pages come out: $30 \\times 60 = 1800$ pages per hour. A longer \"per\" unit means a bigger number."
+    },
+    {
+      "title": "Forgetting to cube the length conversion",
+      "wrong": "$8$ g/cm³: $1$ m³ $= 100$ cm³, so the mass of $1$ m³ is $8 \\times 100 = 800$ g.",
+      "fix": "$1$ m³ $= 100 \\times 100 \\times 100 = 1\\,000\\,000$ cm³, so the mass is $8\\,000\\,000$ g $= 8000$ kg. The density is $8000$ kg/m³."
+    }
+  ],
+  "practice": {
+    "question": "Convert each rate to the units shown.\n\n(a) $126$ km/h to m/s\n\n(b) $22$ m/s to km/h\n\n(c) $4.5$ L/min to mL/s\n\n(d) $250$ mL/s to kL/h\n\n(e) $7.5$ L per $100$ km to mL per km\n\n(f) $1.2$ g/cm³ to kg/m³",
+    "answer": "(a) $35$ m/s (b) $79.2$ km/h (c) $75$ mL/s (d) $0.9$ kL/h (e) $75$ mL/km (f) $1200$ kg/m³",
+    "solution": "**Key idea:** Convert one unit at a time, and ask each time whether the number should get bigger or smaller.\n\n1. (a) $126 \\times 1000 = 126\\,000$ m per hour, then $126\\,000 \\div 3600 = 35$ m/s.\n2. (b) $22 \\times 3600 = 79\\,200$ m per hour, then $79\\,200 \\div 1000 = 79.2$ km/h.\n3. (c) $4.5 \\times 1000 = 4500$ mL per minute, then $4500 \\div 60 = 75$ mL/s.\n4. (d) $250 \\times 3600 = 900\\,000$ mL per hour. Divide by $1000$ for litres ($900$ L), then by $1000$ again for kilolitres: $0.9$ kL/h.\n5. (e) $7.5$ L $= 7500$ mL for $100$ km, so $7500 \\div 100 = 75$ mL per km.\n6. (f) $1$ m³ $= 1\\,000\\,000$ cm³ has a mass of $1\\,200\\,000$ g, which is $1200$ kg, so $1200$ kg/m³.\n\n**Answer:** (a) $35$ m/s (b) $79.2$ km/h (c) $75$ mL/s (d) $0.9$ kL/h (e) $75$ mL/km (f) $1200$ kg/m³"
+  },
+  "checked": true,
+  "attempts": 1,
+  "summary": {
+    "q": "How do you convert a rate to different units?",
+    "a": "Convert the two units one at a time. Change the top unit first (such as km to m), then the \"per\" unit (such as hours to seconds). A longer time unit gives a bigger number and a shorter one gives a smaller number. For speed, divide km/h by $3.6$ to get m/s, and multiply m/s by $3.6$ to get km/h."
+  },
+  "turn": {
+    "question": "A tram travels at $45$ km/h. What is its speed in m/s?",
+    "kind": "number",
+    "accept": {
+      "value": 12.5,
+      "tol": 0
+    },
+    "answer_display": "$12.5$ m/s",
+    "hint": "Change $45$ km to metres, then divide by the number of seconds in an hour.",
+    "solution": "**Key idea:** Convert the distance, then the time.\n\n1. $45$ km $= 45\\,000$ m, so the tram covers $45\\,000$ m each hour.\n2. $1$ hour $= 3600$ s.\n3. Speed: $45\\,000 \\div 3600 = 12.5$ m/s.\n\n**Answer:** $12.5$ m/s"
+  },
+  "turn_checked": {
+    "my_answer": "12.5",
+    "attempts": 1
+  }
+}
