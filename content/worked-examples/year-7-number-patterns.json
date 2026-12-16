@@ -1,0 +1,87 @@
+{
+ "examples": [
+  {
+   "title": "Adding or subtracting the same number",
+   "question": "Trams leave a stop at these minutes past the hour: $4, 13, 22, 31, \\ldots$ Describe the rule and find the next two terms.",
+   "solution": "**Key idea:** Look at the **gap** between neighbouring terms. If every gap is the same, the pattern adds or subtracts that number.\n\n1. Gaps: $13 - 4 = 9$, $22 - 13 = 9$ and $31 - 22 = 9$.\n2. Every gap is $9$, so the rule is \"start at $4$ and add $9$\".\n3. Next term: $31 + 9 = 40$.\n4. The one after: $40 + 9 = 49$.\n\n**Answer:** start at $4$ and add $9$ each time; the next two terms are $40$ and $49$",
+   "answer": "Start at $4$ and add $9$; next are $40$ and $49$"
+  },
+  {
+   "title": "Multiplying or dividing by the same number",
+   "question": "Find the rule and the next two terms: (a) $5, 15, 45, 135, \\ldots$ (b) $640, 320, 160, 80, \\ldots$",
+   "solution": "**Key idea:** If the gaps keep changing, divide each term by the one before it. The same answer every time means the pattern multiplies (or divides) by that number.\n\n1. **(a)** The gaps are $10$, $30$ and $90$, so it isn't adding.\n2. Divide: $15 \\div 5 = 3$, $45 \\div 15 = 3$ and $135 \\div 45 = 3$. The rule is \"start at $5$ and multiply by $3$\".\n3. Next terms: $135 \\times 3 = 405$ and $405 \\times 3 = 1215$.\n4. **(b)** Each term is half the one before: $640 \\div 2 = 320$, $320 \\div 2 = 160$ and $160 \\div 2 = 80$.\n5. The rule is \"start at $640$ and divide by $2$\". Next terms: $80 \\div 2 = 40$ and $40 \\div 2 = 20$.\n\n**Answer:** (a) multiply by $3$: $405$ and $1215$ (b) divide by $2$: $40$ and $20$",
+   "answer": "(a) $\\times 3$: $405, 1215$ (b) $\\div 2$: $40, 20$"
+  },
+  {
+   "title": "Finding missing terms in the middle",
+   "question": "The same number is added each time in this pattern. Find the missing terms $a$ and $b$: $11, a, b, 32, 39$",
+   "solution": "**Key idea:** Two terms that sit next to each other give you the gap straight away. Then work backwards from a term you know.\n\n1. $32$ and $39$ are neighbours, so the gap is $39 - 32 = 7$.\n2. Work back from $32$: $b = 32 - 7 = 25$.\n3. Back once more: $a = 25 - 7 = 18$.\n4. Check from the start: $11 + 7 = 18$ ✓, then $18 + 7 = 25$ ✓\n\n**Answer:** $a = 18$ and $b = 25$",
+   "answer": "$a = 18$ and $b = 25$"
+  },
+  {
+   "title": "Patterns where the gap changes",
+   "question": "Find the next two terms in each pattern: (a) $3, 4, 6, 9, 13, \\ldots$ (b) $2, 5, 7, 12, 19, \\ldots$",
+   "solution": "**Key idea:** When neither adding nor multiplying by one number works, look for a pattern **in the gaps**, or check whether each term is made from the two before it.\n\n1. **(a)** The gaps are $1, 2, 3, 4$. They go up by $1$ each time, so the next gaps are $5$ and $6$.\n2. Next terms: $13 + 5 = 18$, then $18 + 6 = 24$.\n3. **(b)** The gaps are $3, 2, 5, 7$, which don't grow steadily. Try adding neighbours: $2 + 5 = 7$, $5 + 7 = 12$ and $7 + 12 = 19$. Each term is the sum of the two before it.\n4. Next terms: $12 + 19 = 31$, then $19 + 31 = 50$.\n\n**Answer:** (a) $18$ and $24$ (b) $31$ and $50$",
+   "answer": "(a) $18, 24$ (b) $31, 50$"
+  },
+  {
+   "title": "Writing a rule for any term",
+   "question": "A farmer builds a fence from posts and rails. $1$ section uses $5$ pieces of timber, $2$ sections use $9$, $3$ sections use $13$ and $4$ sections use $17$. (a) Write a rule for the number of pieces $P$ in $n$ sections. (b) How many pieces do $25$ sections need? (c) Can a fence use exactly $79$ pieces?",
+   "solution": "**Key idea:** The gap tells you what to multiply $n$ by. Then compare with the first term to see what to add or subtract.\n\n| Sections, $n$ | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Pieces, $P$ | 5 | 9 | 13 | 17 |\n\n1. **(a)** Each extra section adds $4$ pieces, so start with $4 \\times n$.\n2. When $n = 1$, $4 \\times 1 = 4$, but there are $5$ pieces. That is $1$ more, so $P = 4n + 1$.\n3. Check with $n = 4$: $4 \\times 4 + 1 = 17$ ✓\n4. **(b)** $P = 4 \\times 25 + 1 = 101$ pieces.\n5. **(c)** Solve $4n + 1 = 79$. Take away $1$: $4n = 78$, so $n = 78 \\div 4 = 19.5$. You can't build half a section, so no.\n\n**Answer:** (a) $P = 4n + 1$ (b) $101$ (c) no, because $n$ would be $19.5$",
+   "answer": "(a) $P = 4n + 1$ (b) $101$ (c) No"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Deciding the rule from the first two terms only",
+   "wrong": "$2, 4, 8, \\ldots$ goes up by $2$ at the start, so the rule is \"add $2$\" and the next term is $10$.",
+   "fix": "Test the rule on **every** pair. $4 + 2 = 6$, not $8$, so it isn't \"add $2$\". Each term is double the one before, so the next term is $8 \\times 2 = 16$."
+  },
+  {
+   "title": "Giving the rule without a starting number",
+   "wrong": "The rule for $7, 12, 17, 22$ is \"add $5$\".",
+   "fix": "\"Add $5$\" also describes $1, 6, 11, 16$. Say where the pattern begins: \"start at $7$ and add $5$ each time\"."
+  },
+  {
+   "title": "Using the gap as the number you add in the general rule",
+   "wrong": "$5, 8, 11, 14$ goes up by $3$, so the rule is $n + 3$.",
+   "fix": "The gap is what you **multiply** by. Start with $3n$, then compare with the first term: $3 \\times 1 = 3$ and you need $5$, so the rule is $3n + 2$. Check: $3 \\times 4 + 2 = 14$ ✓"
+  },
+  {
+   "title": "Doubling a term to jump ahead",
+   "wrong": "The $5$th term of $4, 7, 10, 13, 16$ is $16$, so the $10$th term is $32$.",
+   "fix": "That only works for times tables starting from the first multiple. Here the rule is $3n + 1$, so the $10$th term is $3 \\times 10 + 1 = 31$."
+  },
+  {
+   "title": "Adding one gap too many",
+   "wrong": "The $20$th term of $6, 10, 14, \\ldots$ is $6 + 20 \\times 4 = 86$.",
+   "fix": "You are already on the $1$st term, so there are only $19$ jumps to the $20$th: $6 + 19 \\times 4 = 82$."
+  }
+ ],
+ "practice": {
+  "question": "Find the next two terms in (a) to (d).\n\n(a) $8, 14, 20, 26, \\ldots$\n\n(b) $100, 93, 86, 79, \\ldots$\n\n(c) $4, 8, 16, 32, \\ldots$\n\n(d) $1, 4, 9, 16, \\ldots$\n\n(e) The same number is added each time. Find the missing terms $a$ and $b$: $9, a, b, 30$\n\n(f) Write a rule for the $n$th term of $7, 10, 13, 16, \\ldots$ and use it to find the $50$th term.",
+  "answer": "(a) $32, 38$ (b) $72, 65$ (c) $64, 128$ (d) $25, 36$ (e) $a = 16, b = 23$ (f) $3n + 4$; $154$",
+  "solution": "**Key idea:** Check the gaps first. If they aren't equal, try multiplying, then look for a pattern in the gaps.\n\n1. (a) Add $6$: $26 + 6 = 32$, then $32 + 6 = 38$.\n2. (b) Subtract $7$: $79 - 7 = 72$, then $72 - 7 = 65$.\n3. (c) Multiply by $2$: $32 \\times 2 = 64$, then $64 \\times 2 = 128$.\n4. (d) These are square numbers, $1^2, 2^2, 3^2, 4^2$, so next are $5^2 = 25$ and $6^2 = 36$. The gaps $3, 5, 7$ also show it.\n5. (e) It takes $3$ equal jumps to get from $9$ to $30$. Each jump is $(30 - 9) \\div 3 = 7$, so $a = 16$ and $b = 23$.\n6. (f) The gap is $3$, so start with $3n$. When $n = 1$, $3n = 3$ and you need $7$, so the rule is $3n + 4$. The $50$th term is $3 \\times 50 + 4 = 154$.\n\n**Answer:** (a) $32, 38$ (b) $72, 65$ (c) $64, 128$ (d) $25, 36$ (e) $a = 16, b = 23$ (f) $3n + 4$; $154$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you find the rule for a number pattern?",
+  "a": "Find the gap between each pair of neighbouring terms. If the gaps are all the same, the rule is to add (or subtract) that number. If not, divide each term by the one before it to see whether the pattern multiplies. For a rule that gives any term, multiply $n$ by the gap, then adjust to match the first term: $5, 8, 11, 14$ is $3n + 2$."
+ },
+ "turn": {
+  "question": "What is the $12$th term of the pattern $2, 8, 14, 20, \\ldots$?",
+  "kind": "number",
+  "accept": {
+   "value": 68,
+   "tol": 0
+  },
+  "answer_display": "$68$",
+  "hint": "The gap is $6$, so start with $6n$. What do you need to subtract so the first term is $2$?",
+  "solution": "**Key idea:** Multiply $n$ by the gap, then adjust to match the first term.\n\n1. Gap: $8 - 2 = 6$, and it stays the same, so start with $6n$.\n2. When $n = 1$, $6n = 6$, but the first term is $2$. Subtract $4$: the rule is $6n - 4$.\n3. $12$th term: $6 \\times 12 - 4 = 72 - 4 = 68$.\n4. Check by jumping: $11$ jumps of $6$ from $2$ is $2 + 66 = 68$ ✓\n\n**Answer:** $68$"
+ },
+ "turn_checked": {
+  "my_answer": "68",
+  "attempts": 1
+ }
+}

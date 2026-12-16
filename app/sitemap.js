@@ -129,6 +129,7 @@ const STATIC_PAGES = [
   { path: "/maths/surface-area-of-a-cone", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/percentage-error", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/straight-line-graphs", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/equation-of-a-circle", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/square-roots-and-cube-roots", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/negative-numbers", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/order-of-operations", priority: 0.8, changeFrequency: "monthly" },
