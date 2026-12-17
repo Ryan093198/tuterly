@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Normal pay plus time and a half",
+   "question": "Mia works at a plant nursery for \\$24.60 an hour. One week she works $38$ normal hours and $4$ hours of overtime at time and a half. Find her total pay.",
+   "solution": "**Key idea:** Work out normal pay and overtime pay separately, then add. Time and a half means each overtime hour is paid at $1.5$ times the normal rate.\n\n1. Normal pay: $38 \\times 24.60 = 934.80$, so \\$934.80.\n2. Overtime rate: $1.5 \\times 24.60 = 36.90$, so \\$36.90 an hour.\n3. Overtime pay: $4 \\times 36.90 = 147.60$, so \\$147.60.\n4. Total: $934.80 + 147.60 = 1082.40$\n5. Check: $4$ hours at time and a half is the same as $4 \\times 1.5 = 6$ normal hours. That makes $44$ normal hours, and $44 \\times 24.60 = 1082.40$ ✓\n\n**Answer:** \\$1082.40",
+   "answer": "\\$1082.40"
+  },
+  {
+   "title": "Reading a timesheet with time and a half and double time",
+   "question": "Tran earns \\$28 an hour. He works from 8:30 am to 4:45 pm, Monday to Friday, with a $45$-minute unpaid lunch break each day. On Saturday he works from 9 am to 2 pm with no break. Saturday pays time and a half for the first $2$ hours and double time after that. Find his pay for the week.",
+   "solution": "**Key idea:** Turn the clock times into decimal hours first. Then sort the hours by pay rate.\n\n1. Each weekday: 8:30 am to 4:45 pm is $8$ h $15$ min. Take off $45$ min to get $7$ h $30$ min, which is $7.5$ hours.\n2. Five weekdays: $5 \\times 7.5 = 37.5$ normal hours.\n3. Saturday: 9 am to 2 pm is $5$ hours, so $2$ hours at time and a half and $3$ hours at double time.\n4. Normal pay: $37.5 \\times 28 = 1050$\n5. Time and a half is $1.5 \\times 28 = 42$ dollars an hour: $2 \\times 42 = 84$\n6. Double time is $2 \\times 28 = 56$ dollars an hour: $3 \\times 56 = 168$\n7. Total: $1050 + 84 + 168 = 1302$\n\n**Answer:** \\$1302",
+   "answer": "\\$1302"
+  },
+  {
+   "title": "Changing a yearly salary into fortnightly, monthly and hourly pay",
+   "question": "A trainee surveyor is offered a salary of \\$70 200 a year. Find the pay (a) per fortnight, (b) per month, and (c) per hour for a $37.5$-hour week. Use $52$ weeks in a year.",
+   "solution": "**Key idea:** Go through the year each time. A year has $52$ weeks, $26$ fortnights and $12$ months. A month is longer than $4$ weeks, so don't swap between weeks and months directly.\n\n1. **(a)** Fortnight: $70\\,200 \\div 26 = 2700$, so \\$2700.\n2. **(b)** Month: $70\\,200 \\div 12 = 5850$, so \\$5850.\n3. **(c)** Start with one week: $70\\,200 \\div 52 = 1350$, so \\$1350 a week.\n4. Divide by the hours in the week: $1350 \\div 37.5 = 36$, so \\$36 an hour.\n5. Check: two weeks at \\$1350 is \\$2700, which matches part (a) ✓\n\n**Answer:** (a) \\$2700 (b) \\$5850 (c) \\$36 an hour",
+   "answer": "(a) \\$2700 (b) \\$5850 (c) \\$36 an hour"
+  },
+  {
+   "title": "A retainer plus commission on sales over a set amount",
+   "question": "Elena sells furniture. She is paid a retainer of \\$480 a week plus $3.5\\%$ commission on any sales above \\$5000. (a) Find her pay in a week when she sells \\$17 200 of furniture. (b) How much does she need to sell to earn \\$1040 in a week?",
+   "solution": "**Key idea:** Commission here is only paid on the part of the sales **above** \\$5000. Subtract the \\$5000 before you use the percentage.\n\n1. **(a)** Sales that earn commission: $17\\,200 - 5000 = 12\\,200$\n2. Commission: $0.035 \\times 12\\,200 = 427$, so \\$427.\n3. Total pay: $480 + 427 = 907$, so \\$907.\n4. **(b)** Work backwards. Commission needed: $1040 - 480 = 560$\n5. Let the sales above \\$5000 be $x$. Then $0.035x = 560$, so $x = 560 \\div 0.035 = 16\\,000$.\n6. Total sales: $16\\,000 + 5000 = 21\\,000$\n\n**Answer:** (a) \\$907 (b) \\$21 000",
+   "answer": "(a) \\$907 (b) \\$21 000"
+  },
+  {
+   "title": "Working backwards to find the overtime hours",
+   "question": "A baker earns \\$26.40 an hour for a $35$-hour week. Any extra hours are paid at time and a half. Last week he was paid \\$1082.40. How many hours of overtime did he work?",
+   "solution": "**Key idea:** Take away the normal pay first. Whatever is left must be overtime.\n\n1. Normal pay: $35 \\times 26.40 = 924$, so \\$924.\n2. Overtime pay: $1082.40 - 924 = 158.40$, so \\$158.40.\n3. Overtime rate: $1.5 \\times 26.40 = 39.60$, so \\$39.60 an hour.\n4. Overtime hours: $158.40 \\div 39.60 = 4$\n\n**Answer:** $4$ hours",
+   "answer": "$4$ hours"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Adding 1.5 to the hourly rate",
+   "wrong": "Time and a half on \\$24 is $24 + 1.5 = 25.50$ dollars an hour.",
+   "fix": "\"Time and a half\" means **multiply** by $1.5$: $24 \\times 1.5 = 36$, so \\$36 an hour. That is the normal \\$24 plus half of it again, \\$12."
+  },
+  {
+   "title": "Writing minutes as a decimal without converting",
+   "wrong": "A shift of $7$ hours $30$ minutes at \\$30 an hour pays $7.3 \\times 30 = 219$ dollars.",
+   "fix": "Divide the minutes by $60$: $30 \\div 60 = 0.5$, so the shift is $7.5$ hours and the pay is $7.5 \\times 30 = 225$, or \\$225."
+  },
+  {
+   "title": "Using 4 weeks for every month",
+   "wrong": "\\$5200 a month is $5200 \\div 4 = 1300$ dollars a week.",
+   "fix": "Twelve months of $4$ weeks is only $48$ weeks. Go through the year: $5200 \\times 12 = 62\\,400$, then $62\\,400 \\div 52 = 1200$, so \\$1200 a week."
+  },
+  {
+   "title": "Paying every hour at the overtime rate",
+   "wrong": "$42$ hours at \\$25 an hour with overtime after $38$ hours is $42 \\times 37.50 = 1575$ dollars.",
+   "fix": "Only the hours after $38$ are overtime. Normal pay is $38 \\times 25 = 950$ and overtime is $4 \\times 37.50 = 150$, so the total is \\$1100."
+  },
+  {
+   "title": "Taking commission on all the sales when there is a threshold",
+   "wrong": "$2\\%$ commission on sales above \\$4000, with sales of \\$9000, is $0.02 \\times 9000 = 180$ dollars.",
+   "fix": "Subtract the threshold first: $9000 - 4000 = 5000$, then $0.02 \\times 5000 = 100$, so the commission is \\$100."
+  }
+ ],
+ "practice": {
+  "question": "(a) Find the pay for $32$ hours at \\$23.80 an hour.\n\n(b) The normal rate is \\$26 an hour. Find the pay for $5$ hours at time and a half.\n\n(c) A salary is \\$81 900 a year. Find the pay per fortnight.\n\n(d) Letterbox deliverers are paid \\$45 for every $1000$ leaflets. How much is earned for delivering $3400$ leaflets?\n\n(e) Ash normally earns \\$1120 a week. He takes $4$ weeks of annual leave and gets leave loading of $17.5\\%$ on top of his normal pay for those weeks. Find his total holiday pay.\n\n(f) Gross pay is \\$1284. Deductions are \\$212 in tax and \\$14.50 in union fees. Find the net pay.",
+  "answer": "(a) \\$761.60 (b) \\$195 (c) \\$3150 (d) \\$153 (e) \\$5264 (f) \\$1057.50",
+  "solution": "**Key idea:** Decide how the person is paid (by the hour, the year, the item or the sale), then match the calculation to it.\n\n1. (a) $32 \\times 23.80 = 761.60$\n2. (b) Overtime rate: $1.5 \\times 26 = 39$. Pay: $5 \\times 39 = 195$.\n3. (c) There are $26$ fortnights in a year: $81\\,900 \\div 26 = 3150$.\n4. (d) $3400 \\div 1000 = 3.4$ lots of $1000$, and $3.4 \\times 45 = 153$.\n5. (e) Four weeks of normal pay: $4 \\times 1120 = 4480$. Loading: $0.175 \\times 4480 = 784$. Total: $4480 + 784 = 5264$.\n6. (f) Deductions: $212 + 14.50 = 226.50$. Net pay: $1284 - 226.50 = 1057.50$.\n\n**Answer:** (a) \\$761.60 (b) \\$195 (c) \\$3150 (d) \\$153 (e) \\$5264 (f) \\$1057.50"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you calculate overtime pay?",
+  "a": "Multiply the normal hourly rate by $1.5$ for time and a half, or by $2$ for double time. Multiply that by the overtime hours, then add it to the normal pay. At \\$24 an hour, $3$ hours at time and a half pays $3 \\times 36 = 108$, so \\$108 on top of the normal wage."
+ },
+ "turn": {
+  "question": "Jordan earns \\$27.20 an hour. This week he worked $36$ normal hours and $3$ hours at double time. What is his total pay, in dollars?",
+  "kind": "number",
+  "accept": {
+   "value": 1142.4,
+   "tol": 0.005,
+   "unit": "dollars"
+  },
+  "answer_display": "\\$1142.40",
+  "hint": "Find the pay for the $36$ normal hours first. Then work out the double time rate before you multiply by $3$.",
+  "solution": "**Key idea:** Normal pay and overtime pay are separate calculations, added at the end.\n\n1. Normal pay: $36 \\times 27.20 = 979.20$\n2. Double time rate: $2 \\times 27.20 = 54.40$\n3. Overtime pay: $3 \\times 54.40 = 163.20$\n4. Total: $979.20 + 163.20 = 1142.40$\n5. Check: $3$ hours at double time counts as $6$ normal hours, and $42 \\times 27.20 = 1142.40$ ✓\n\n**Answer:** \\$1142.40"
+ },
+ "turn_checked": {
+  "my_answer": "1142.40",
+  "attempts": 1
+ }
+}
