@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Describing the trend and the seasonal pattern",
+   "question": "A beach kiosk records its sales each quarter, in thousands of dollars (made-up data).\n\n| Quarter | Q1 | Q2 | Q3 | Q4 |\n|---|---|---|---|---|\n| 2024 | 62 | 31 | 18 | 45 |\n| 2025 | 68 | 35 | 21 | 52 |\n\n(a) Describe the seasonal pattern. (b) Is there a trend? (c) Find the total sales for each year and the percentage increase, to $1$ decimal place.",
+   "solution": "**Key idea:** A seasonal pattern repeats at the same time every year. The trend is the long-run direction, so compare each quarter with the **same** quarter a year earlier, not with the quarter just before it.\n\n1. **(a)** Both years peak in Q1 (January to March, summer) and are lowest in Q3 (July to September, winter). The pattern repeats each year, so it is seasonal.\n2. **(b)** Same quarter, a year apart: Q1 rose $68 - 62 = 6$, Q2 rose $35 - 31 = 4$, Q3 rose $21 - 18 = 3$ and Q4 rose $52 - 45 = 7$. Every quarter went up, so the trend is upward.\n3. **(c)** 2024 total: $62 + 31 + 18 + 45 = 156$, so \\$156 000.\n4. 2025 total: $68 + 35 + 21 + 52 = 176$, so \\$176 000.\n5. Increase: $176 - 156 = 20$. Percentage increase: $\\dfrac{20}{156} \\times 100\\% \\approx 12.8\\%$\n\n**Answer:** (a) high in Q1 and low in Q3 every year (b) an upward trend (c) \\$156 000 and \\$176 000, an increase of about $12.8\\%$",
+   "answer": "(a) Peaks in Q1, lowest in Q3 each year (b) Upward trend (c) \\$156 000, \\$176 000, about $12.8\\%$"
+  },
+  {
+   "title": "Average rate of change between two years",
+   "question": "A swimming club had $240$ members in 2018 and $372$ members in 2024. Find (a) the average rate of change in members per year and (b) the percentage increase over the whole period.",
+   "solution": "**Key idea:** The average rate of change is the change in the value divided by the change in time. Count the **years between** the two dates, not the number of data points.\n\n1. Change in members: $372 - 240 = 132$\n2. Change in time: $2024 - 2018 = 6$ years.\n3. **(a)** $\\dfrac{132}{6} = 22$ members per year.\n4. **(b)** Percentage increase uses the **starting** value: $\\dfrac{132}{240} \\times 100\\% = 55\\%$\n5. Check: $240 + 6 \\times 22 = 372$ ✓\n\n**Answer:** (a) $22$ members per year (b) $55\\%$",
+   "answer": "(a) $22$ members per year (b) $55\\%$"
+  },
+  {
+   "title": "Using a trend line to make a prediction",
+   "question": "A town's population is graphed each year from 2016 to 2024. A trend line drawn through the points passes through $(2016, 8400)$ and $(2024, 10\\,000)$. (a) Find the equation of the trend line, using $t$ for the number of years after 2016. (b) Use it to predict the population in 2030. (c) In which year does the trend line reach $12\\,000$? (d) How reliable is the prediction in (b)?",
+   "solution": "**Key idea:** Time is the independent variable, so it goes on the horizontal axis. Counting years from the start (2016 is $t = 0$) keeps the numbers small, and the starting value becomes the intercept.\n\n1. **(a)** 2024 is $t = 8$. Gradient: $\\dfrac{10\\,000 - 8400}{8 - 0} = \\dfrac{1600}{8} = 200$ people per year.\n2. At $t = 0$ the population is $8400$, so $P = 200t + 8400$.\n3. **(b)** 2030 is $t = 14$: $P = 200 \\times 14 + 8400 = 2800 + 8400 = 11\\,200$\n4. **(c)** $200t + 8400 = 12\\,000$, so $200t = 3600$ and $t = 18$. That is $2016 + 18 = 2034$.\n5. **(d)** 2030 is outside the years in the data, so this is extrapolation. It assumes the town keeps growing by about $200$ a year, which a new housing estate or a factory closing could change.\n\n**Answer:** (a) $P = 200t + 8400$ (b) about $11\\,200$ (c) 2034 (d) extrapolation, so treat it as a rough estimate",
+   "answer": "(a) $P = 200t + 8400$ (b) about $11\\,200$ (c) 2034 (d) Extrapolation, so only a rough estimate"
+  },
+  {
+   "title": "Comparing two time series",
+   "question": "Two cafés record their yearly sales. Café A went from \\$180 000 in 2021 to \\$252 000 in 2025. Café B went from \\$90 000 to \\$144 000 over the same years. Which café grew more, and which grew faster?",
+   "solution": "**Key idea:** When two series start at different sizes, the dollar change and the percentage change can point to different winners. Work out both.\n\n1. Café A increase: $252\\,000 - 180\\,000 = 72\\,000$. Percentage: $\\dfrac{72\\,000}{180\\,000} \\times 100\\% = 40\\%$\n2. Café B increase: $144\\,000 - 90\\,000 = 54\\,000$. Percentage: $\\dfrac{54\\,000}{90\\,000} \\times 100\\% = 60\\%$\n3. Per year over $4$ years: A grew $72\\,000 \\div 4 = 18\\,000$ dollars a year and B grew $54\\,000 \\div 4 = 13\\,500$ dollars a year.\n4. A added more dollars, but B grew by a bigger proportion of its starting sales.\n\n**Answer:** Café A grew more in dollars (\\$72 000 against \\$54 000). Café B grew faster as a percentage ($60\\%$ against $40\\%$).",
+   "answer": "A grew more in dollars (\\$72 000), B grew faster as a percentage ($60\\%$ against $40\\%$)"
+  },
+  {
+   "title": "Smoothing a time series with moving means",
+   "question": "A library records its website visitors each week, in hundreds: $12, 18, 15, 21, 24, 21, 27$ for weeks $1$ to $7$. Find the three-point moving means and describe what they show.",
+   "solution": "**Key idea:** A three-point moving mean averages each group of three neighbouring values, then slides along one place. Each mean belongs to the **middle** week of its three, so the smoothed series starts at week $2$.\n\n1. Weeks 1 to 3: $(12 + 18 + 15) \\div 3 = 45 \\div 3 = 15$, placed at week $2$.\n2. Weeks 2 to 4: $(18 + 15 + 21) \\div 3 = 54 \\div 3 = 18$, placed at week $3$.\n3. Weeks 3 to 5: $(15 + 21 + 24) \\div 3 = 60 \\div 3 = 20$, placed at week $4$.\n4. Weeks 4 to 6: $(21 + 24 + 21) \\div 3 = 66 \\div 3 = 22$, placed at week $5$.\n5. Weeks 5 to 7: $(24 + 21 + 27) \\div 3 = 72 \\div 3 = 24$, placed at week $6$.\n6. The raw data goes up and down from week to week, but the moving means rise every time: $15, 18, 20, 22, 24$.\n\n**Answer:** $15, 18, 20, 22, 24$ at weeks $2$ to $6$. They smooth out the ups and downs and show a steady upward trend.",
+   "answer": "$15, 18, 20, 22, 24$ at weeks $2$ to $6$, showing an upward trend"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Mistaking a seasonal dip for a downward trend",
+   "wrong": "The kiosk's sales fell from $68$ in Q1 2025 to $35$ in Q2 2025, so business is getting worse.",
+   "fix": "Q2 is always lower than Q1 because of the seasons. Compare like with like: Q2 2024 was $31$ and Q2 2025 was $35$, so sales are actually up."
+  },
+  {
+   "title": "Dividing by the new value for a percentage change",
+   "wrong": "Members went from $240$ to $372$, so the increase is $\\dfrac{132}{372} \\times 100\\% \\approx 35.5\\%$.",
+   "fix": "Percentage change is always compared with where you **started**: $\\dfrac{132}{240} \\times 100\\% = 55\\%$."
+  },
+  {
+   "title": "Counting data points instead of years",
+   "wrong": "There are $7$ values from 2018 to 2024, so the rate is $132 \\div 7 \\approx 18.9$ members a year.",
+   "fix": "From 2018 to 2024 is $2024 - 2018 = 6$ years, so the rate is $132 \\div 6 = 22$ members a year."
+  },
+  {
+   "title": "Spacing uneven years evenly on the time axis",
+   "wrong": "Data for 2010, 2015, 2020, 2022 and 2024 is plotted with equal gaps, so the last two jumps look as slow as the first two.",
+   "fix": "Space the time axis by the real years. A 2-year gap should be drawn less than half as wide as a 5-year gap, or the rate of change is misread."
+  },
+  {
+   "title": "Putting a moving mean at the end of its group",
+   "wrong": "The mean of weeks 1, 2 and 3 is plotted at week $3$.",
+   "fix": "A three-point moving mean belongs to the **middle** time, week $2$. Plotting it at the end shifts the whole smoothed line one week late."
+  }
+ ],
+ "practice": {
+  "question": "A household's gas bill each quarter, in dollars:\n\n| Quarter | Q1 | Q2 | Q3 | Q4 |\n|---|---|---|---|---|\n| 2024 | 180 | 420 | 510 | 240 |\n| 2025 | 195 | 450 | 540 | 255 |\n\n(a) Which quarter has the highest bill each year, and why might that be?\n\n(b) Find the total for each year.\n\n(c) Find the percentage increase in the yearly total, to $1$ decimal place.\n\n(d) Is there a trend? Give a reason.\n\n(e) Find the first two three-point moving means for 2024.\n\n(f) A café's yearly profit, in thousands of dollars, follows the trend line $P = 4.5t + 62$, where $t$ is years after 2020. Predict the profit in 2027.",
+  "answer": "(a) Q3 both years (b) \\$1350 and \\$1440 (c) $6.7\\%$ (d) Yes, upward (e) $370$ and $390$ (f) \\$93 500",
+  "solution": "**Key idea:** Look for the repeating seasonal shape first, then compare matching quarters to find the trend.\n\n1. (a) Q3 is July to September, winter in Australia, so heating pushes the bill up. It is the highest quarter in both years.\n2. (b) 2024: $180 + 420 + 510 + 240 = 1350$. 2025: $195 + 450 + 540 + 255 = 1440$.\n3. (c) $1440 - 1350 = 90$, and $\\dfrac{90}{1350} \\times 100\\% \\approx 6.7\\%$\n4. (d) Matching quarters rose by $15, 30, 30$ and $15$ dollars. Every quarter is higher, so there is an upward trend.\n5. (e) $(180 + 420 + 510) \\div 3 = 370$ and $(420 + 510 + 240) \\div 3 = 390$.\n6. (f) 2027 is $t = 7$: $P = 4.5 \\times 7 + 62 = 31.5 + 62 = 93.5$, so about \\$93 500."
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What is a time series?",
+  "a": "A time series is data collected at regular times, such as every month or every year, and graphed with time on the horizontal axis. You read it for the **trend**, the long-run direction, and any **seasonal** pattern that repeats at the same time each year. For example, ice cream sales rise each summer even when the overall trend is flat."
+ },
+ "turn": {
+  "question": "A school had $850$ students in 2019 and $1018$ students in 2025. What is the average rate of change, in students per year?",
+  "kind": "number",
+  "accept": {
+   "value": 28,
+   "tol": 0,
+   "unit": "students per year"
+  },
+  "answer_display": "$28$ students per year",
+  "hint": "Divide the change in students by the number of years between 2019 and 2025.",
+  "solution": "**Key idea:** Average rate of change is the change in value divided by the change in time.\n\n1. Change in students: $1018 - 850 = 168$\n2. Change in time: $2025 - 2019 = 6$ years.\n3. $168 \\div 6 = 28$\n\n**Answer:** $28$ students per year"
+ },
+ "turn_checked": {
+  "my_answer": "28",
+  "attempts": 1
+ }
+}
