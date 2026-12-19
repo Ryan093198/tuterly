@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Converting Australian dollars to another currency",
+   "question": "Suppose the exchange rate is A\\$1 = US\\$0.65. Lachlan changes A\\$480 into US dollars before a trip. How many US dollars does he get?",
+   "solution": "**Key idea:** The rate tells you what **one** Australian dollar is worth. Going from Australian dollars to the other currency, multiply by the rate.\n\n1. Each A\\$1 becomes US\\$0.65.\n2. $480 \\times 0.65 = 312$\n3. Check: the US dollar amount should be **smaller** than the Australian amount, because each Australian dollar buys less than one US dollar. $312 < 480$ ✓\n\n**Answer:** US\\$312",
+   "answer": "US\\$312"
+  },
+  {
+   "title": "Converting another currency back to Australian dollars",
+   "question": "Suppose A\\$1 = €0.60. A hotel in Rome charges €270 a night, and Priya's family stays for $3$ nights. What is the total cost in Australian dollars?",
+   "solution": "**Key idea:** Going **from** the other currency **to** Australian dollars, divide by the rate. Ask how many lots of €0.60 fit into the price: each lot is A\\$1.\n\n1. Total in euros: $270 \\times 3 = 810$, so €810.\n2. Convert: $810 \\div 0.60 = 1350$\n3. Check: $1350 \\times 0.60 = 810$ ✓\n\n**Answer:** A\\$1350",
+   "answer": "A\\$1350"
+  },
+  {
+   "title": "Finding an exchange rate and its reverse",
+   "question": "At an airport, Tom changes A\\$750 and receives NZ\\$810. (a) Find the exchange rate as A\\$1 = NZ\\$?. (b) Find how many Australian dollars NZ\\$1 is worth, to the nearest cent. (c) At the end of the trip he has NZ\\$54 left. At the same rate, how much is that in Australian dollars?",
+   "solution": "**Key idea:** An exchange rate is a rate like any other: divide to find the amount for **one** unit. The reverse rate is the reciprocal.\n\n1. **(a)** $810 \\div 750 = 1.08$, so A\\$1 = NZ\\$1.08.\n2. **(b)** $750 \\div 810 \\approx 0.9259$, so NZ\\$1 is worth about A\\$0.93.\n3. **(c)** Divide by the rate from (a), which is exact: $54 \\div 1.08 = 50$\n4. Using the rounded reverse rate instead gives $54 \\times 0.93 = 50.22$, which is 22 cents out. Keep the exact rate until the last step.\n\n**Answer:** (a) A\\$1 = NZ\\$1.08 (b) about A\\$0.93 (c) A\\$50",
+   "answer": "(a) A\\$1 = NZ\\$1.08 (b) about A\\$0.93 (c) A\\$50"
+  },
+  {
+   "title": "Comparing a price overseas with a local price",
+   "question": "A pair of headphones costs A\\$229 in an Australian shop. A US website sells them for US\\$149 plus US\\$12 shipping. Suppose A\\$1 = US\\$0.66. Which is cheaper, and by how much?",
+   "solution": "**Key idea:** You can only compare prices in the **same** currency. Include every cost, such as shipping, before converting.\n\n1. Total from the US site: $149 + 12 = 161$, so US\\$161.\n2. Convert to Australian dollars: $161 \\div 0.66 \\approx 243.939$, so about A\\$243.94.\n3. Compare: $243.94 - 229 = 14.94$\n4. Without the shipping, $149 \\div 0.66 \\approx 225.76$ would have looked cheaper. The shipping changes the answer.\n\n**Answer:** The Australian shop is cheaper by about A\\$14.94.",
+   "answer": "The Australian shop, by about A\\$14.94"
+  },
+  {
+   "title": "Exchange rates with a commission",
+   "question": "Suppose A\\$1 = ¥96 (Japanese yen). A currency exchange booth charges a $2\\%$ commission, taken from the Australian dollars before they are changed. Hannah hands over A\\$1500. (a) How much is the commission? (b) How many yen does she receive? (c) How many yen does the commission cost her?",
+   "solution": "**Key idea:** Take the fee off first, then convert what is left. Yen have no cents, so give yen as a whole number.\n\n1. **(a)** Commission: $2\\% \\times 1500 = 0.02 \\times 1500 = 30$, so A\\$30.\n2. Left to change: $1500 - 30 = 1470$, so A\\$1470.\n3. **(b)** $1470 \\times 96 = 141\\,120$, so ¥141 120.\n4. **(c)** With no commission she would get $1500 \\times 96 = 144\\,000$ yen. The commission costs her $144\\,000 - 141\\,120 = 2880$ yen, which is $30 \\times 96$ ✓\n\n**Answer:** (a) A\\$30 (b) ¥141 120 (c) ¥2880",
+   "answer": "(a) A\\$30 (b) ¥141 120 (c) ¥2880"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Multiplying when you should divide",
+   "wrong": "A\\$1 = €0.60, so €810 is $810 \\times 0.60 = 486$ Australian dollars.",
+   "fix": "Each A\\$1 only buys €0.60, so you need **more** Australian dollars than euros. Divide: $810 \\div 0.60 = 1350$, so A\\$1350. Ask whether the answer should be bigger or smaller before you choose."
+  },
+  {
+   "title": "Rounding the rate too early",
+   "wrong": "NZ\\$1 ≈ A\\$0.93, so NZ\\$54 is $54 \\times 0.93 = $ A\\$50.22.",
+   "fix": "Use the exact rate: $54 \\div 1.08 = 50$, so A\\$50. Round only the final money amount, to the nearest cent."
+  },
+  {
+   "title": "Comparing prices in different currencies",
+   "wrong": "The headphones are US\\$149 online and A\\$229 in the shop, and $149 < 229$, so online is cheaper.",
+   "fix": "Convert to one currency first, and include shipping: US\\$161 is about A\\$243.94, which is more than A\\$229."
+  },
+  {
+   "title": "Taking the fee off in the wrong currency",
+   "wrong": "A\\$1500 is ¥144 000, then take off the A\\$30 commission to get ¥143 970.",
+   "fix": "Keep each amount in its own currency. Take A\\$30 off the A\\$1500 first, then convert: $1470 \\times 96 = 141\\,120$ yen."
+  },
+  {
+   "title": "Mixing up the buying and selling rates",
+   "wrong": "Changing money back at the end of a trip uses the same rate as at the start, so you get back exactly what you would expect.",
+   "fix": "Exchange businesses use two rates and keep the difference. Read which rate applies when you are changing Australian dollars **into** the other currency and which applies when changing **back**."
+  }
+ ],
+ "practice": {
+  "question": "(a) Suppose A\\$1 = US\\$0.64. Convert A\\$350 to US dollars.\n\n(b) Suppose A\\$1 = £0.52. A theatre ticket in London costs £86. What is that in Australian dollars, to the nearest cent?\n\n(c) A\\$400 is changed into ₹22 000 (Indian rupees). Write the exchange rate as A\\$1 = ₹?.\n\n(d) Before a trip, Josh changes A\\$600 into US dollars at A\\$1 = US\\$0.64. He spends US\\$300. When he gets home, the booth buys his leftover US dollars at A\\$1 = US\\$0.68. How many Australian dollars does he get back, to the nearest cent?\n\n(e) A jacket costs A\\$180 here, or €105 plus €8 postage from a European site. Suppose A\\$1 = €0.60. Which is cheaper, and by how much?",
+  "answer": "(a) US\\$224 (b) A\\$165.38 (c) A\\$1 = ₹55 (d) A\\$123.53 (e) The local jacket, by about A\\$8.33",
+  "solution": "**Key idea:** Multiply by the rate to go from Australian dollars to the other currency, and divide by the rate to come back.\n\n1. (a) $350 \\times 0.64 = 224$, so US\\$224.\n2. (b) $86 \\div 0.52 \\approx 165.385$, so A\\$165.38.\n3. (c) $22\\,000 \\div 400 = 55$, so A\\$1 = ₹55.\n4. (d) He gets $600 \\times 0.64 = 384$ US dollars. After spending, $384 - 300 = 84$ US dollars are left. Changing back: $84 \\div 0.68 \\approx 123.529$, so A\\$123.53.\n5. (e) Online total: $105 + 8 = 113$ euros. In Australian dollars: $113 \\div 0.60 \\approx 188.333$, so about A\\$188.33. That is $188.33 - 180 = 8.33$ more than the local price, so the local jacket is cheaper by about A\\$8.33."
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you convert currency using an exchange rate?",
+  "a": "An exchange rate such as A\\$1 = US\\$0.65 says what one Australian dollar is worth in another currency. To change Australian dollars into the other currency, **multiply** by the rate: A\\$200 is $200 \\times 0.65 = $ US\\$130. To change back, **divide** by the rate: US\\$130 is $130 \\div 0.65 = $ A\\$200."
+ },
+ "turn": {
+  "question": "Suppose A\\$1 = US\\$0.65. How many US dollars do you get for A\\$260?",
+  "kind": "number",
+  "accept": {
+   "value": 169,
+   "tol": 0.005,
+   "unit": "US dollars"
+  },
+  "answer_display": "US\\$169",
+  "hint": "Each Australian dollar becomes US\\$0.65, so multiply.",
+  "solution": "**Key idea:** From Australian dollars to the other currency, multiply by the rate.\n\n1. $260 \\times 0.65 = 169$\n\n**Answer:** US\\$169"
+ },
+ "turn_checked": {
+  "my_answer": "169",
+  "attempts": 1
+ }
+}

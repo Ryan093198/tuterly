@@ -63,6 +63,7 @@ const TOPICS = [
   { href: "/maths/percentage-error", k: "Years 8 and 9", t: "Percentage error", x: "Absolute, relative and percentage error, half the smallest unit, limits of accuracy and comparing accuracy, with a calculator." },
   { href: "/maths/significant-figures", k: "Years 7 to 10", t: "Significant figures", x: "Which zeros count, rounding large numbers and small decimals, carrying over a 9, sig figs vs decimal places, with a rounder." },
   { href: "/maths/speed-distance-time", k: "Years 7 and 8", t: "Speed, distance and time", x: "The formula three ways, minutes and decimal hours, km/h to m/s, average speed and distance-time graphs." },
+  { href: "/maths/elapsed-time", k: "Years 7 and 8", t: "Elapsed time", x: "Counting on, 12- and 24-hour time, crossing midnight, start and finish times and decimal hours, with a calculator." },
   { href: "/maths/simple-interest", k: "Year 9", t: "Simple interest", x: "I = Prt, time in months, finding the rate, time or principal, and loan repayments." },
   { href: "/maths/compound-interest", k: "Year 10", t: "Compound interest", x: "A = P(1 + r)^n, monthly and quarterly compounding, finding the principal and depreciation." },
 ];
@@ -115,6 +116,7 @@ const CALCULATORS = [
   { href: "/maths/interior-angles-of-polygons#calculator", k: "Calculator", t: "Interior angles calculator", x: "Angle sum, each angle of a regular polygon, a missing angle or the number of sides, with a sketch and the working." },
   { href: "/maths/ratios#calculator", k: "Calculator", t: "Ratio calculator", x: "Simplify a ratio, divide an amount in a ratio or find the other shares from one share, with a bar model and the working." },
   { href: "/maths/speed-distance-time#calculator", k: "Calculator", t: "Speed, distance and time calculator", x: "Find the speed, distance or time from the other two in mixed units, with the conversions shown." },
+  { href: "/maths/elapsed-time#calculator", k: "Calculator", t: "Elapsed time calculator", x: "The time between two times, or a start or finish time from a duration, in 12- or 24-hour time, with every jump shown." },
   { href: "/maths/simple-interest#calculator", k: "Calculator", t: "Simple interest calculator", x: "Find the interest, principal, rate or time from the other three, with the working." },
   { href: "/maths/compound-interest#calculator", k: "Calculator", t: "Compound interest calculator", x: "Final amount and interest for any compounding period, with a year-by-year table." },
 ];
