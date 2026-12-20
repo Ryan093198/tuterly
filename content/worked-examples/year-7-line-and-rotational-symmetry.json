@@ -1,0 +1,94 @@
+{
+ "examples": [
+  {
+   "title": "Symmetry of regular polygons",
+   "question": "A regular hexagon has $6$ equal sides and $6$ equal angles. (a) How many lines of symmetry does it have? (b) What is its order of rotational symmetry? (c) What is the smallest angle you can turn it through so that it looks the same?",
+   "solution": "**Key idea:** A regular polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.\n\n1. **(a)** The lines of symmetry are of two kinds. $3$ lines join opposite vertices, and $3$ lines join the midpoints of opposite sides. That is $3 + 3 = 6$ lines.\n2. **(b)** As you turn the hexagon through a full turn, each vertex moves to the next one along. It matches its starting position $6$ times, so the order is $6$.\n3. **(c)** The $6$ matching positions share the full turn equally: $360° \\div 6 = 60°$.\n4. Check: turning $60°$ six times gives $6 \\times 60° = 360°$, a full turn ✓\n\n**Answer:** (a) $6$ lines (b) order $6$ (c) $60°$",
+   "answer": "(a) $6$ lines (b) order $6$ (c) $60°$"
+  },
+  {
+   "title": "Comparing the special quadrilaterals",
+   "question": "For each quadrilateral, give the number of lines of symmetry and the order of rotational symmetry: square, rectangle, rhombus, parallelogram, kite. Then name the one with rotational symmetry but no lines of symmetry.",
+   "solution": "**Key idea:** Test each possible mirror line by imagining a fold. Test rotation by imagining a half turn ($180°$) and a quarter turn ($90°$) about the centre.\n\n1. **Square:** $2$ lines through the midpoints of opposite sides and $2$ diagonals, so $4$ lines. It matches after every quarter turn, so order $4$.\n2. **Rectangle:** $2$ lines through the midpoints of opposite sides. The diagonals are **not** mirror lines, because the halves don't match when folded. It matches after a half turn, so order $2$.\n3. **Rhombus:** the $2$ diagonals are mirror lines, so $2$ lines. It matches after a half turn, so order $2$.\n4. **Parallelogram:** folding along any line, including a diagonal, leaves the halves mismatched, so $0$ lines. A half turn about the centre swaps the opposite sides, which are equal, so order $2$.\n5. **Kite:** $1$ line, the diagonal between the two pairs of equal sides. A half turn puts the sharper end where the blunter end was, so it only matches after a full turn: order $1$.\n\n| Shape | Lines | Order |\n|---|---|---|\n| Square | $4$ | $4$ |\n| Rectangle | $2$ | $2$ |\n| Rhombus | $2$ | $2$ |\n| Parallelogram | $0$ | $2$ |\n| Kite | $1$ | $1$ |\n\n**Answer:** The parallelogram has rotational symmetry (order $2$) but no lines of symmetry.",
+   "answer": "Square $4$, $4$; rectangle $2$, $2$; rhombus $2$, $2$; parallelogram $0$, $2$; kite $1$, $1$. The parallelogram."
+  },
+  {
+   "title": "Symmetry of triangles",
+   "question": "Give the number of lines of symmetry and the order of rotational symmetry of (a) an equilateral triangle, (b) an isosceles triangle that is not equilateral and (c) a scalene triangle.",
+   "solution": "**Key idea:** A mirror line has to send equal sides onto equal sides, so the more equal sides a triangle has, the more symmetry it has.\n\n1. **(a) Equilateral:** each line from a vertex to the midpoint of the opposite side is a mirror line, giving $3$ lines. Turning it $120°$ about its centre moves each vertex to the next, so it matches $3$ times in a full turn: order $3$.\n2. **(b) Isosceles:** the only mirror line runs from the vertex between the two equal sides to the midpoint of the third side, so $1$ line. Any turn less than $360°$ puts the odd side in a new place, so order $1$.\n3. **(c) Scalene:** all three sides are different, so no fold works: $0$ lines. Order $1$.\n4. Order $1$ means **no** rotational symmetry. It is never order $0$, because every shape matches itself after a full turn.\n\n**Answer:** (a) $3$ lines, order $3$ (b) $1$ line, order $1$ (c) $0$ lines, order $1$",
+   "answer": "(a) $3$ lines, order $3$ (b) $1$ line, order $1$ (c) $0$ lines, order $1$"
+  },
+  {
+   "title": "Working with the angle of rotation",
+   "question": "(a) A shape has rotational symmetry of order $8$. What is the smallest angle of rotation that makes it look the same? (b) A logo fits onto itself every time it is turned through $40°$. What is its order of rotational symmetry? (c) A regular polygon fits onto itself every $72°$. How many sides does it have, and how many lines of symmetry?",
+   "solution": "**Key idea:** $\\text{smallest angle} = 360° \\div \\text{order}$, and so $\\text{order} = 360° \\div \\text{smallest angle}$.\n\n1. **(a)** $360° \\div 8 = 45°$\n2. **(b)** $360 \\div 40 = 9$, so the order is $9$. Check: $9 \\times 40° = 360°$ ✓\n3. **(c)** Order: $360 \\div 72 = 5$. A regular polygon with order $5$ has $5$ sides, so it is a regular pentagon, and it has $5$ lines of symmetry.\n\n**Answer:** (a) $45°$ (b) order $9$ (c) $5$ sides (a regular pentagon), $5$ lines of symmetry",
+   "answer": "(a) $45°$ (b) order $9$ (c) $5$ sides, $5$ lines of symmetry"
+  },
+  {
+   "title": "Completing a symmetrical shape on the Cartesian plane",
+   "question": "A shape is drawn on the Cartesian plane and the line $x = 4$ is a line of symmetry. Half of the shape has vertices $A(1, 1)$, $B(3, 1)$ and $C(3, 5)$, all to the left of the mirror line. Find the coordinates of the matching vertices on the other side.",
+   "solution": "**Key idea:** Reflecting in a vertical line $x = 4$ keeps the $y$-coordinate the same. The point ends up the same distance from the line on the other side.\n\n1. $A(1, 1)$ is $4 - 1 = 3$ units left of the line, so its image is $3$ units right: $x = 4 + 3 = 7$. That gives $A'(7, 1)$.\n2. $B(3, 1)$ is $4 - 3 = 1$ unit left, so $x = 4 + 1 = 5$: $B'(5, 1)$.\n3. $C(3, 5)$ is also $1$ unit left, so $x = 5$: $C'(5, 5)$.\n4. Shortcut: the new $x$-coordinate is $2 \\times 4 - x$. For $A$: $8 - 1 = 7$ ✓\n\n**Answer:** $A'(7, 1)$, $B'(5, 1)$, $C'(5, 5)$",
+   "answer": "$(7, 1)$, $(5, 1)$ and $(5, 5)$"
+  },
+  {
+   "title": "Symmetry in capital letters",
+   "question": "Written in a plain block font with no curls, the capital letters are H, A, N, E, S and X. (a) Which have exactly one line of symmetry? (b) Which have rotational symmetry of order $2$? (c) Which have both line and rotational symmetry?",
+   "solution": "**Key idea:** Test a vertical mirror line, a horizontal one, then a half turn ($180°$) for each letter.\n\n| Letter | Lines of symmetry | Order |\n|---|---|---|\n| H | $2$ (vertical and horizontal) | $2$ |\n| A | $1$ (vertical) | $1$ |\n| N | $0$ | $2$ |\n| E | $1$ (horizontal) | $1$ |\n| S | $0$ | $2$ |\n| X | $2$ (vertical and horizontal) | $2$ |\n\n1. **(a)** One line only: A (vertical) and E (horizontal).\n2. **(b)** Upside down, H, N, S and X look the same, so they have order $2$.\n3. **(c)** H and X have both. N and S have rotational symmetry with no lines of symmetry, just like a parallelogram.\n\n**Answer:** (a) A, E (b) H, N, S, X (c) H, X",
+   "answer": "(a) A, E (b) H, N, S, X (c) H, X"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Using the diagonals of a rectangle as mirror lines",
+   "wrong": "A rectangle has $4$ lines of symmetry: $2$ through the middles of the sides and $2$ diagonals.",
+   "fix": "Fold a rectangle along a diagonal and the corners don't line up, so the diagonals are **not** lines of symmetry. A rectangle has $2$ lines. Only a square, where all sides are equal, has its diagonals as mirror lines too."
+  },
+  {
+   "title": "Giving a parallelogram a line of symmetry",
+   "wrong": "A parallelogram looks balanced, so it has $2$ lines of symmetry, like a rectangle.",
+   "fix": "No fold of a parallelogram makes the halves match, so it has $0$ lines of symmetry. What it does have is rotational symmetry of order $2$: it looks the same after a half turn."
+  },
+  {
+   "title": "Writing order 0 for no rotational symmetry",
+   "wrong": "A kite has no rotational symmetry, so its order is $0$.",
+   "fix": "Every shape matches itself once, after a full $360°$ turn, so the smallest possible order is $1$. A kite has order $1$, and order $1$ is how you say a shape has no rotational symmetry."
+  },
+  {
+   "title": "Using the number of sides for any polygon",
+   "wrong": "A kite has $4$ sides, so it has $4$ lines of symmetry and order $4$.",
+   "fix": "The rule '$n$ sides gives $n$ lines and order $n$' only works for **regular** polygons. For other shapes, test each possible fold and turn. A kite has $1$ line and order $1$."
+  },
+  {
+   "title": "Dividing the wrong way for the angle",
+   "wrong": "Order $8$, so the angle of rotation is $8 \\times 360° = 2880°$.",
+   "fix": "The order is how many matching positions share one full turn, so divide: $360° \\div 8 = 45°$. The angle should always be $360°$ or less."
+  }
+ ],
+ "practice": {
+  "question": "(a) Give the number of lines of symmetry and the order of rotational symmetry of a regular octagon.\n\n(b) What is the smallest angle of rotation for a regular octagon?\n\n(c) A shape has rotational symmetry of order $6$. What is the smallest angle of rotation?\n\n(d) Which of these have rotational symmetry of order $2$: rhombus, rectangle, kite, parallelogram, isosceles trapezium?\n\n(e) The line $x = 5$ is a line of symmetry of a shape, and one vertex is at $(2, 6)$. Find the matching vertex on the other side of the line.\n\n(f) A shape fits onto itself every $36°$. What is its order of rotational symmetry?",
+  "answer": "(a) $8$ lines, order $8$ (b) $45°$ (c) $60°$ (d) rhombus, rectangle, parallelogram (e) $(8, 6)$ (f) order $10$",
+  "solution": "**Key idea:** Regular polygons with $n$ sides have $n$ lines and order $n$; the smallest angle of rotation is $360°$ divided by the order.\n\n1. (a) A regular octagon has $8$ sides, so $8$ lines of symmetry and order $8$.\n2. (b) $360° \\div 8 = 45°$.\n3. (c) $360° \\div 6 = 60°$.\n4. (d) The rhombus, rectangle and parallelogram each look the same after a half turn, so they have order $2$. The kite and the isosceles trapezium only match after a full turn, so they have order $1$.\n5. (e) $(2, 6)$ is $5 - 2 = 3$ units left of $x = 5$, so its image is $3$ units right: $x = 5 + 3 = 8$. The $y$-coordinate stays $6$, giving $(8, 6)$.\n6. (f) $360 \\div 36 = 10$, so order $10$."
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What are line and rotational symmetry?",
+  "a": "A shape has **line symmetry** if a mirror line splits it into two matching halves. It has **rotational symmetry** if it looks the same after a turn of less than $360°$. The **order** is how many times it matches in one full turn, and the smallest angle of rotation is $360°$ divided by the order. A square has $4$ lines of symmetry and order $4$."
+ },
+ "turn": {
+  "question": "A regular polygon fits onto itself every time it is turned through $30°$. How many lines of symmetry does it have?",
+  "kind": "number",
+  "accept": {
+   "value": 12,
+   "tol": 0.005,
+   "unit": "lines"
+  },
+  "answer_display": "$12$ lines of symmetry",
+  "hint": "Find the order first: divide $360°$ by the angle. For a regular polygon, the order is also the number of lines of symmetry.",
+  "solution": "**Key idea:** $\\text{order} = 360° \\div \\text{smallest angle}$, and a regular polygon has as many lines of symmetry as its order.\n\n1. Order: $360 \\div 30 = 12$\n2. So it is a regular $12$-sided polygon (a dodecagon), with $12$ lines of symmetry.\n\n**Answer:** $12$ lines of symmetry"
+ },
+ "turn_checked": {
+  "my_answer": "12",
+  "attempts": 1
+ }
+}
