@@ -1,0 +1,94 @@
+{
+ "examples": [
+  {
+   "title": "Converting to the base unit",
+   "question": "Write each measurement in the base unit, in scientific notation. (a) A wind farm produces $4.2$ megawatts (MW). (b) A grain of sand is $250$ micrometres (μm) wide. (c) A camera flash lasts $1.5$ milliseconds (ms).",
+   "solution": "**Key idea:** Each prefix stands for a power of $10$. Replace the prefix with its power of $10$ and multiply.\n\n| Prefix | Symbol | Power of $10$ |\n|---|---|---|\n| mega | M | $10^{6}$ |\n| milli | m | $10^{-3}$ |\n| micro | $\\mu$ | $10^{-6}$ |\n\n1. **(a)** $4.2 \\text{ MW} = 4.2 \\times 10^{6}$ W, which is $4\\,200\\,000$ W.\n2. **(b)** $250\\ \\mu\\text{m} = 250 \\times 10^{-6}$ m. Write $250$ as $2.5 \\times 10^{2}$, then add the indices: $2.5 \\times 10^{2 + (-6)} = 2.5 \\times 10^{-4}$ m.\n3. **(c)** $1.5 \\text{ ms} = 1.5 \\times 10^{-3}$ s, which is $0.0015$ s.\n4. Check: a big prefix (mega) gives a big number of base units, and a small prefix (micro, milli) gives a small one ✓\n\n**Answer:** (a) $4.2 \\times 10^{6}$ W (b) $2.5 \\times 10^{-4}$ m (c) $1.5 \\times 10^{-3}$ s",
+   "answer": "(a) $4.2 \\times 10^{6}$ W (b) $2.5 \\times 10^{-4}$ m (c) $1.5 \\times 10^{-3}$ s"
+  },
+  {
+   "title": "Converting between two prefixes",
+   "question": "(a) Convert $0.6$ mm to micrometres. (b) Convert $4500$ megabytes (MB) to gigabytes (GB), using $1 \\text{ GB} = 1000 \\text{ MB}$. (c) Convert $3.2 \\times 10^{5}$ nanometres (nm) to millimetres.",
+   "solution": "**Key idea:** Compare the two powers of $10$. Going to a **smaller** unit, you need **more** of them, so multiply. Going to a **bigger** unit, you need fewer, so divide.\n\n1. **(a)** milli is $10^{-3}$ and micro is $10^{-6}$. The gap is $10^{-3} \\div 10^{-6} = 10^{3}$, so $1 \\text{ mm} = 1000\\ \\mu\\text{m}$. A micrometre is smaller, so multiply: $0.6 \\times 1000 = 600\\ \\mu\\text{m}$.\n2. **(b)** mega is $10^{6}$ and giga is $10^{9}$, a gap of $10^{3}$. A gigabyte is bigger, so divide: $4500 \\div 1000 = 4.5$ GB.\n3. **(c)** nano is $10^{-9}$ and milli is $10^{-3}$, a gap of $10^{6}$. A millimetre is bigger, so divide: $3.2 \\times 10^{5} \\div 10^{6} = 3.2 \\times 10^{-1} = 0.32$ mm.\n4. Check (c) through metres: $3.2 \\times 10^{5} \\times 10^{-9} = 3.2 \\times 10^{-4}$ m, and $3.2 \\times 10^{-4} \\div 10^{-3} = 0.32$ mm ✓\n\n**Answer:** (a) $600\\ \\mu$m (b) $4.5$ GB (c) $0.32$ mm",
+   "answer": "(a) $600\\ \\mu$m (b) $4.5$ GB (c) $0.32$ mm"
+  },
+  {
+   "title": "How many fit? Dividing very small measurements",
+   "question": "A computer chip carries out one operation every $2$ nanoseconds (ns). How many operations can it carry out in (a) $1$ second and (b) $1$ millisecond? Give your answers in scientific notation.",
+   "solution": "**Key idea:** Write both times in seconds, then divide the total time by the time for one operation.\n\n1. One operation takes $2 \\text{ ns} = 2 \\times 10^{-9}$ s.\n2. **(a)** $\\dfrac{1}{2 \\times 10^{-9}} = \\dfrac{1}{2} \\times 10^{9} = 0.5 \\times 10^{9} = 5 \\times 10^{8}$ operations.\n3. **(b)** $1 \\text{ ms} = 10^{-3}$ s, so $\\dfrac{10^{-3}}{2 \\times 10^{-9}} = 0.5 \\times 10^{-3 - (-9)} = 0.5 \\times 10^{6} = 5 \\times 10^{5}$ operations.\n4. Check: a millisecond is $\\frac{1}{1000}$ of a second, and $5 \\times 10^{8} \\div 1000 = 5 \\times 10^{5}$ ✓\n\n**Answer:** (a) $5 \\times 10^{8}$ (b) $5 \\times 10^{5}$",
+   "answer": "(a) $5 \\times 10^{8}$ operations (b) $5 \\times 10^{5}$ operations"
+  },
+  {
+   "title": "Ordering measurements with different prefixes",
+   "question": "Write these lengths in order from shortest to longest: $0.004$ km, $3.8$ m, $4200$ mm, $3.9 \\times 10^{6}\\ \\mu$m.",
+   "solution": "**Key idea:** You can only compare measurements in the same unit, so convert them all to metres first.\n\n1. $0.004 \\text{ km} = 0.004 \\times 10^{3} = 4$ m\n2. $3.8$ m is already in metres.\n3. $4200 \\text{ mm} = 4200 \\times 10^{-3} = 4.2$ m\n4. $3.9 \\times 10^{6}\\ \\mu\\text{m} = 3.9 \\times 10^{6} \\times 10^{-6} = 3.9 \\times 10^{0} = 3.9$ m\n5. In metres: $3.8 < 3.9 < 4 < 4.2$\n\n**Answer:** $3.8$ m, $3.9 \\times 10^{6}\\ \\mu$m, $0.004$ km, $4200$ mm",
+   "answer": "$3.8$ m, $3.9 \\times 10^{6}\\ \\mu$m, $0.004$ km, $4200$ mm"
+  },
+  {
+   "title": "Data storage with giga and tera",
+   "question": "A phone has $256$ GB of storage. Each photo takes up $4$ MB. Using $1 \\text{ GB} = 1000 \\text{ MB}$ and $1 \\text{ TB} = 1000 \\text{ GB}$: (a) How many photos fit on the phone? (b) A backup drive holds $2$ TB. How many full phones of $256$ GB could it back up?",
+   "solution": "**Key idea:** Get both amounts into the same unit before dividing.\n\n1. **(a)** $256 \\text{ GB} = 256 \\times 1000 = 256\\,000$ MB.\n2. Photos: $256\\,000 \\div 4 = 64\\,000$ photos.\n3. With powers of $10$: $\\dfrac{2.56 \\times 10^{11}}{4 \\times 10^{6}} = 0.64 \\times 10^{5} = 6.4 \\times 10^{4}$ ✓\n4. **(b)** $2 \\text{ TB} = 2000$ GB, and $2000 \\div 256 = 7.8125$.\n5. Only whole phones count, so round **down**: $7$ full phones.\n\n**Answer:** (a) $64\\,000$ photos (b) $7$ phones",
+   "answer": "(a) $64\\,000$ photos (b) $7$ full phones"
+  },
+  {
+   "title": "Comparing a very small length with nanometres",
+   "question": "A strand of spider silk is $3\\ \\mu$m thick and a virus particle is $120$ nm across. (a) Write both in metres in scientific notation. (b) How many times thicker is the silk than the virus is wide?",
+   "solution": "**Key idea:** Convert to the same unit, then divide the larger by the smaller to compare.\n\n1. **(a)** Silk: $3\\ \\mu\\text{m} = 3 \\times 10^{-6}$ m.\n2. Virus: $120 \\text{ nm} = 120 \\times 10^{-9} = 1.2 \\times 10^{2} \\times 10^{-9} = 1.2 \\times 10^{-7}$ m.\n3. **(b)** $\\dfrac{3 \\times 10^{-6}}{1.2 \\times 10^{-7}} = \\dfrac{3}{1.2} \\times 10^{-6 - (-7)} = 2.5 \\times 10^{1} = 25$\n4. Check in nanometres: $3\\ \\mu\\text{m} = 3000$ nm, and $3000 \\div 120 = 25$ ✓\n\n**Answer:** (a) silk $3 \\times 10^{-6}$ m, virus $1.2 \\times 10^{-7}$ m (b) $25$ times",
+   "answer": "(a) $3 \\times 10^{-6}$ m and $1.2 \\times 10^{-7}$ m (b) $25$ times"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Multiplying when you should divide",
+   "wrong": "$4500$ MB in GB: $4500 \\times 1000 = 4\\,500\\,000$ GB.",
+   "fix": "A gigabyte is a **bigger** unit than a megabyte, so you need **fewer** of them. Divide: $4500 \\div 1000 = 4.5$ GB. Ask yourself whether the answer should be a bigger or smaller number before you calculate."
+  },
+  {
+   "title": "Mixing up m (milli) and M (mega)",
+   "wrong": "$5$ Mm is $5$ millimetres, so it is $0.005$ m.",
+   "fix": "The case of the letter matters. Lower-case m is milli ($10^{-3}$) and capital M is mega ($10^{6}$). $5$ Mm is $5$ megametres, which is $5 \\times 10^{6}$ m. $5$ mm is $5 \\times 10^{-3}$ m."
+  },
+  {
+   "title": "Assuming every prefix step is 1000",
+   "wrong": "There are $1000$ millimetres in a centimetre, because the prefixes go up in thousands.",
+   "fix": "Most of the common prefixes are $1000$ apart (nano, micro, milli, base, kilo, mega, giga, tera), but centi ($10^{-2}$) sits between milli and the base unit. $1 \\text{ cm} = 10 \\text{ mm}$, and $1 \\text{ m} = 100 \\text{ cm}$. Use the powers of $10$, not a rule of thumb."
+  },
+  {
+   "title": "Subtracting the indices the wrong way round",
+   "wrong": "From milli ($10^{-3}$) to micro ($10^{-6}$) the gap is $-6 - (-3) = -3$, so $0.6 \\text{ mm} = 0.6 \\times 10^{-3}\\ \\mu\\text{m}$.",
+   "fix": "Work out how many of the new unit fit in one of the old unit: $10^{-3} \\div 10^{-6} = 10^{3}$. So $1 \\text{ mm} = 1000\\ \\mu\\text{m}$ and $0.6 \\text{ mm} = 600\\ \\mu\\text{m}$. A smaller unit always gives a bigger number."
+  },
+  {
+   "title": "Using the length factor for square units",
+   "wrong": "$1 \\text{ mm} = 10^{-3}$ m, so $1 \\text{ mm}^2 = 10^{-3} \\text{ m}^2$.",
+   "fix": "A square millimetre is $1$ mm by $1$ mm, so the factor is used twice: $1 \\text{ mm}^2 = 10^{-3} \\times 10^{-3} = 10^{-6} \\text{ m}^2$. For cubic units it is used three times: $1 \\text{ mm}^3 = 10^{-9} \\text{ m}^3$."
+  }
+ ],
+ "practice": {
+  "question": "(a) Convert $7.2$ kg to grams.\n\n(b) Write $3.1$ gigawatts (GW) in watts, in scientific notation.\n\n(c) Write $450$ nm in metres, in scientific notation.\n\n(d) Convert $0.025$ s to milliseconds.\n\n(e) Convert $8\\,400\\,000\\ \\mu$m to metres.\n\n(f) Convert $2.5$ terabytes (TB) to gigabytes, using $1 \\text{ TB} = 1000 \\text{ GB}$.\n\n(g) A blood cell is $12\\ \\mu$m wide. How many blood cells, side by side, would make a line $3$ mm long?",
+  "answer": "(a) $7200$ g (b) $3.1 \\times 10^{9}$ W (c) $4.5 \\times 10^{-7}$ m (d) $25$ ms (e) $8.4$ m (f) $2500$ GB (g) $250$",
+  "solution": "**Key idea:** Replace each prefix with its power of $10$, and check that a smaller unit gives a bigger number.\n\n1. (a) kilo is $10^{3}$: $7.2 \\times 1000 = 7200$ g.\n2. (b) giga is $10^{9}$: $3.1 \\times 10^{9}$ W.\n3. (c) $450 \\times 10^{-9} = 4.5 \\times 10^{2} \\times 10^{-9} = 4.5 \\times 10^{-7}$ m.\n4. (d) $1 \\text{ s} = 1000$ ms, so $0.025 \\times 1000 = 25$ ms.\n5. (e) $8\\,400\\,000 \\times 10^{-6} = 8.4$ m.\n6. (f) $2.5 \\times 1000 = 2500$ GB.\n7. (g) $3 \\text{ mm} = 3000\\ \\mu\\text{m}$, and $3000 \\div 12 = 250$ cells."
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What are metric prefixes?",
+  "a": "A **metric prefix** in front of a unit stands for a power of $10$. The large ones are kilo ($10^{3}$), mega ($10^{6}$), giga ($10^{9}$) and tera ($10^{12}$). The small ones are milli ($10^{-3}$), micro ($10^{-6}$) and nano ($10^{-9}$). So $5$ GW is $5 \\times 10^{9}$ W and $40$ nm is $4 \\times 10^{-8}$ m."
+ },
+ "turn": {
+  "question": "A bacterium is $2\\ \\mu$m long. How many of these bacteria, end to end, would make a line $1$ cm long?",
+  "kind": "number",
+  "accept": {
+   "value": 5000,
+   "tol": 0.005,
+   "unit": "bacteria"
+  },
+  "answer_display": "$5000$ bacteria",
+  "hint": "Write $1$ cm and $2\\ \\mu$m both in metres, then divide the line's length by one bacterium's length.",
+  "solution": "**Key idea:** Same units first, then divide.\n\n1. $1 \\text{ cm} = 10^{-2}$ m and $2\\ \\mu\\text{m} = 2 \\times 10^{-6}$ m.\n2. $\\dfrac{10^{-2}}{2 \\times 10^{-6}} = 0.5 \\times 10^{4} = 5000$\n\n**Answer:** $5000$ bacteria"
+ },
+ "turn_checked": {
+  "my_answer": "5000",
+  "attempts": 1
+ }
+}
