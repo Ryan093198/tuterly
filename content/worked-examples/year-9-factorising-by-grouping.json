@@ -1,0 +1,87 @@
+{
+ "examples": [
+  {
+   "title": "Grouping four terms in pairs",
+   "question": "Factorise $xy + 3x + 2y + 6$.",
+   "solution": "**Key idea:** There is no factor common to all four terms, so split them into two pairs. Factorise each pair, and if both pairs leave the **same bracket**, take that bracket out as the common factor.\n\n1. Group the first two terms and the last two terms: $(xy + 3x) + (2y + 6)$\n2. The first pair has a common factor of $x$: $xy + 3x = x(y + 3)$\n3. The second pair has a common factor of $2$: $2y + 6 = 2(y + 3)$\n4. Now the expression is $x(y + 3) + 2(y + 3)$. Both parts contain $(y + 3)$.\n5. Take $(y + 3)$ out: $(y + 3)(x + 2)$\n6. Check by expanding: $(y + 3)(x + 2) = xy + 2y + 3x + 6$, which is the same four terms ✓\n\n**Answer:** $(y + 3)(x + 2)$",
+   "answer": "$(y + 3)(x + 2)$"
+  },
+  {
+   "title": "Taking out a negative factor from the second pair",
+   "question": "Factorise $ab - 4a - 5b + 20$.",
+   "solution": "**Key idea:** When the third term is negative, take out a **negative** factor from the second pair so that the two brackets match.\n\n1. Group in pairs: $(ab - 4a) + (-5b + 20)$\n2. First pair: $ab - 4a = a(b - 4)$\n3. Second pair: take out $-5$. Then $-5b \\div (-5) = b$ and $20 \\div (-5) = -4$, so $-5b + 20 = -5(b - 4)$\n4. The expression is now $a(b - 4) - 5(b - 4)$, and both parts contain $(b - 4)$.\n5. Take out $(b - 4)$: $(b - 4)(a - 5)$\n6. Check: $(b - 4)(a - 5) = ab - 5b - 4a + 20$ ✓\n\n**Answer:** $(b - 4)(a - 5)$",
+   "answer": "$(b - 4)(a - 5)$"
+  },
+  {
+   "title": "Rearranging the terms before grouping",
+   "question": "Factorise $x^2 + 6y + 3x + 2xy$.",
+   "solution": "**Key idea:** If the first two terms have no common factor, the pairs won't work in this order. Rearrange the terms so each pair shares a factor.\n\n1. Try the order given: $x^2 + 6y$ has no common factor, so swap the middle terms.\n2. Rearrange: $x^2 + 3x + 2xy + 6y$\n3. First pair: $x^2 + 3x = x(x + 3)$\n4. Second pair: $2xy + 6y = 2y(x + 3)$\n5. Both contain $(x + 3)$, so the expression is $(x + 3)(x + 2y)$\n6. Check: $(x + 3)(x + 2y) = x^2 + 2xy + 3x + 6y$, the same four terms in a different order ✓\n\n**Answer:** $(x + 3)(x + 2y)$",
+   "answer": "$(x + 3)(x + 2y)$"
+  },
+  {
+   "title": "A quadratic written as four terms",
+   "question": "Factorise $x^2 + 5x + 4x + 20$ by grouping in pairs, then use your answer to factorise $x^2 + 9x + 20$.",
+   "solution": "**Key idea:** A quadratic trinomial can be split into four terms by writing the middle term as two parts. Grouping then gives the two brackets.\n\n1. Group in pairs: $(x^2 + 5x) + (4x + 20)$\n2. First pair: $x^2 + 5x = x(x + 5)$\n3. Second pair: $4x + 20 = 4(x + 5)$\n4. Take out $(x + 5)$: $(x + 5)(x + 4)$\n5. Collecting the like terms in the question, $5x + 4x = 9x$, so $x^2 + 5x + 4x + 20$ is the same expression as $x^2 + 9x + 20$.\n6. So $x^2 + 9x + 20 = (x + 5)(x + 4)$. Check: $5 \\times 4 = 20$ and $5 + 4 = 9$ ✓\n\n**Answer:** $(x + 5)(x + 4)$, so $x^2 + 9x + 20 = (x + 5)(x + 4)$",
+   "answer": "$(x + 5)(x + 4)$ for both"
+  },
+  {
+   "title": "Taking out the HCF first",
+   "question": "Fully factorise $2ab + 6a + 8b + 24$.",
+   "solution": "**Key idea:** Always check for a factor common to **all** the terms before you group. Otherwise the answer is not fully factorised.\n\n1. Every term is even, so take out $2$: $2(ab + 3a + 4b + 12)$\n2. Group the terms inside the bracket: $(ab + 3a) + (4b + 12)$\n3. First pair: $a(b + 3)$. Second pair: $4(b + 3)$\n4. Take out $(b + 3)$: $ab + 3a + 4b + 12 = (b + 3)(a + 4)$\n5. Put the $2$ back in front: $2(b + 3)(a + 4)$\n6. Check: $(b + 3)(a + 4) = ab + 4b + 3a + 12$, and doubling gives $2ab + 8b + 6a + 24$ ✓\n\n**Answer:** $2(b + 3)(a + 4)$",
+   "answer": "$2(b + 3)(a + 4)$"
+  },
+  {
+   "title": "Side lengths of a rectangle from its area",
+   "question": "A rectangle has an area of $3xy + 12x + y + 4$ square centimetres. (a) Factorise the expression to find expressions for the two side lengths. (b) Find the side lengths and the area when $x = 2$ and $y = 5$.",
+   "solution": "**Key idea:** Area of a rectangle is length times width, so the two factors of the area are the two side lengths. Watch the second pair: its common factor is $1$.\n\n1. **(a)** Group in pairs: $(3xy + 12x) + (y + 4)$\n2. First pair: $3xy + 12x = 3x(y + 4)$\n3. Second pair: $y + 4 = 1(y + 4)$. Writing the $1$ stops it disappearing.\n4. Take out $(y + 4)$: $3x(y + 4) + 1(y + 4) = (y + 4)(3x + 1)$\n5. The side lengths are $(y + 4)$ cm and $(3x + 1)$ cm.\n6. **(b)** When $x = 2$ and $y = 5$: $y + 4 = 9$ cm and $3x + 1 = 7$ cm.\n7. Area $= 9 \\times 7 = 63$ cm². Check with the original expression: $3(2)(5) + 12(2) + 5 + 4 = 30 + 24 + 5 + 4 = 63$ ✓\n\n**Answer:** (a) $(y + 4)$ cm and $(3x + 1)$ cm (b) $9$ cm and $7$ cm, area $63$ cm²",
+   "answer": "(a) $(y + 4)$ cm and $(3x + 1)$ cm (b) $9$ cm by $7$ cm, area $63$ cm²"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Getting two different brackets",
+   "wrong": "$ab - 4a - 5b + 20 = a(b - 4) - 5(b + 4)$, so the brackets don't match and it can't be factorised.",
+   "fix": "Taking out $-5$ changes the sign of **both** terms in the pair: $-5b \\div (-5) = b$ and $+20 \\div (-5) = -4$. So $-5b + 20 = -5(b - 4)$, which matches the first bracket. Expand your pair to check: $-5(b - 4) = -5b + 20$ ✓"
+  },
+  {
+   "title": "Losing the 1",
+   "wrong": "$3xy + 12x + y + 4 = 3x(y + 4) + (y + 4) = 3x(y + 4)$",
+   "fix": "When a whole pair is the common bracket, what's left is $1$, not nothing. Write $y + 4 = 1(y + 4)$, so the answer is $(y + 4)(3x + 1)$. Expanding $3x(y + 4)$ only gives $3xy + 12x$, so two terms would be missing."
+  },
+  {
+   "title": "Stopping halfway",
+   "wrong": "$xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3)$",
+   "fix": "This is still a sum of two parts, so it isn't factorised yet. Factorised means written as a product. Take out the common bracket to finish: $(y + 3)(x + 2)$."
+  },
+  {
+   "title": "Pairing terms that share nothing",
+   "wrong": "$x^2 + 6y + 3x + 2xy$: $x^2 + 6y$ has no common factor, so this expression doesn't factorise.",
+   "fix": "Change the order of the terms and try again. $x^2 + 3x + 2xy + 6y$ pairs up as $x(x + 3) + 2y(x + 3) = (x + 3)(x + 2y)$. If one pairing fails, try pairing the first term with the third or the fourth."
+  },
+  {
+   "title": "Not fully factorising",
+   "wrong": "$2ab + 6a + 8b + 24 = 2a(b + 3) + 8(b + 3) = (b + 3)(2a + 8)$",
+   "fix": "That product is equal to the expression, but $2a + 8$ still has a common factor of $2$. Take out the HCF of all four terms first: $2(ab + 3a + 4b + 12) = 2(b + 3)(a + 4)$."
+  }
+ ],
+ "practice": {
+  "question": "Factorise each expression fully.\n\n(a) $pq + 5p + 2q + 10$\n\n(b) $xy - 2x + 7y - 14$\n\n(c) $mn - 3m - 4n + 12$\n\n(d) $x^2 + 4x + 6x + 24$\n\n(e) $5ab + 10a + b + 2$\n\n(f) $x^2 - xy + 3x - 3y$\n\n(g) $4ac + 12a + 4bc + 12b$",
+  "answer": "(a) $(q + 5)(p + 2)$ (b) $(y - 2)(x + 7)$ (c) $(n - 3)(m - 4)$ (d) $(x + 4)(x + 6)$ (e) $(b + 2)(5a + 1)$ (f) $(x - y)(x + 3)$ (g) $4(c + 3)(a + b)$",
+  "solution": "**Key idea:** Take out any HCF of all the terms, group in pairs, factorise each pair so the brackets match, then take out the common bracket.\n\n1. (a) $p(q + 5) + 2(q + 5) = (q + 5)(p + 2)$\n2. (b) $x(y - 2) + 7(y - 2) = (y - 2)(x + 7)$\n3. (c) $m(n - 3) - 4(n - 3) = (n - 3)(m - 4)$\n4. (d) $x(x + 4) + 6(x + 4) = (x + 4)(x + 6)$\n5. (e) $5a(b + 2) + 1(b + 2) = (b + 2)(5a + 1)$\n6. (f) $x(x - y) + 3(x - y) = (x - y)(x + 3)$\n7. (g) Take out $4$ first: $4(ac + 3a + bc + 3b) = 4\\big(a(c + 3) + b(c + 3)\\big) = 4(c + 3)(a + b)$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What is factorising by grouping?",
+  "a": "**Factorising by grouping** is how you factorise four terms with no common factor. Split them into two pairs, factorise each pair, and take out the bracket they share. For example, $xy + 3x + 2y + 6 = x(y + 3) + 2(y + 3) = (y + 3)(x + 2)$. If the brackets don't match, rearrange the terms and try again."
+ },
+ "turn": {
+  "question": "Factorise $xy + 5x - 3y - 15$.",
+  "kind": "expression",
+  "accept": {"expr": "(y + 5)*(x - 3)", "vars": ["x", "y"]},
+  "answer_display": "$(y + 5)(x - 3)$",
+  "hint": "Take out $x$ from the first pair and $-3$ from the second pair, so both brackets are $(y + 5)$.",
+  "solution": "**Key idea:** Group in pairs and make the two brackets match.\n\n1. $(xy + 5x) + (-3y - 15)$\n2. $xy + 5x = x(y + 5)$ and $-3y - 15 = -3(y + 5)$\n3. $x(y + 5) - 3(y + 5) = (y + 5)(x - 3)$\n4. Check: $(y + 5)(x - 3) = xy - 3y + 5x - 15$ ✓\n\n**Answer:** $(y + 5)(x - 3)$"
+ },
+ "turn_checked": {"my_answer": "(y+5)(x-3)", "attempts": 1}
+}
