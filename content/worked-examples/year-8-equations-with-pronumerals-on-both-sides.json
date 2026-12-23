@@ -1,0 +1,93 @@
+{
+ "examples": [
+  {
+   "title": "Collecting the pronumerals on one side",
+   "question": "Solve $5x + 3 = 2x + 15$.",
+   "solution": "**Key idea:** The pronumeral is on both sides, so first move all the $x$ terms to one side by doing the same thing to both sides. Then it is an ordinary two-step equation.\n\n1. Subtract $2x$ from both sides: $$5x - 2x + 3 = 2x - 2x + 15 \\implies 3x + 3 = 15$$\n2. Subtract $3$ from both sides: $$3x = 12$$\n3. Divide both sides by $3$: $$x = 4$$\n4. Check by substituting into **both** sides: left $= 5(4) + 3 = 23$, right $= 2(4) + 15 = 23$ ✓\n\n**Answer:** $x = 4$",
+   "answer": "$x = 4$"
+  },
+  {
+   "title": "A negative pronumeral term",
+   "question": "Solve $7 - 2x = 3x - 8$.",
+   "solution": "**Key idea:** Collect the $x$ terms on the side where they will end up positive. Here $3x$ is bigger than $-2x$, so gather them on the right by adding $2x$ to both sides.\n\n1. Add $2x$ to both sides: $$7 = 5x - 8$$\n2. Add $8$ to both sides: $$15 = 5x$$\n3. Divide both sides by $5$: $$x = 3$$\n4. Check: left $= 7 - 2(3) = 1$, right $= 3(3) - 8 = 1$ ✓\n\n**Answer:** $x = 3$",
+   "answer": "$x = 3$"
+  },
+  {
+   "title": "Brackets on both sides",
+   "question": "Solve $3(x + 4) = 2(x + 9)$.",
+   "solution": "**Key idea:** Expand both brackets first, multiplying **every** term inside by the number in front. Then collect the pronumerals.\n\n1. Expand: $$3x + 12 = 2x + 18$$\n2. Subtract $2x$ from both sides: $$x + 12 = 18$$\n3. Subtract $12$ from both sides: $$x = 6$$\n4. Check: left $= 3(6 + 4) = 30$, right $= 2(6 + 9) = 30$ ✓\n\n**Answer:** $x = 6$",
+   "answer": "$x = 6$"
+  },
+  {
+   "title": "A negative answer",
+   "question": "Solve $4m - 5 = 9m + 10$.",
+   "solution": "**Key idea:** The larger coefficient, $9m$, is on the right, so subtract $4m$ from both sides to keep the $m$ term positive. The answer can still be negative.\n\n1. Subtract $4m$ from both sides: $$-5 = 5m + 10$$\n2. Subtract $10$ from both sides: $$-15 = 5m$$\n3. Divide both sides by $5$: $$m = -3$$\n4. Check: left $= 4(-3) - 5 = -17$, right $= 9(-3) + 10 = -17$ ✓\n\n**Answer:** $m = -3$",
+   "answer": "$m = -3$"
+  },
+  {
+   "title": "Subtracting a bracket",
+   "question": "Solve $6a - 2(a - 3) = a + 27$.",
+   "solution": "**Key idea:** The $-2$ multiplies both terms in the bracket, and $-2 \\times -3 = +6$. Simplify the left side fully before you collect terms.\n\n1. Expand: $-2(a - 3) = -2a + 6$, so the equation is $$6a - 2a + 6 = a + 27$$\n2. Collect like terms on the left: $$4a + 6 = a + 27$$\n3. Subtract $a$ from both sides: $$3a + 6 = 27$$\n4. Subtract $6$ from both sides: $$3a = 21$$\n5. Divide both sides by $3$: $$a = 7$$\n6. Check: left $= 6(7) - 2(7 - 3) = 42 - 8 = 34$, right $= 7 + 27 = 34$ ✓\n\n**Answer:** $a = 7$",
+   "answer": "$a = 7$"
+  },
+  {
+   "title": "When do two gym memberships cost the same?",
+   "question": "Gym A charges a \\$40 joining fee plus \\$15 per week. Gym B charges a \\$65 joining fee plus \\$10 per week. After how many weeks will the total cost be the same, and what is that cost?",
+   "solution": "**Key idea:** Write an expression for each total cost, set them equal, and solve. The pronumeral ends up on both sides because both costs depend on the number of weeks.\n\n1. Let $w$ be the number of weeks. Gym A costs $40 + 15w$ and Gym B costs $65 + 10w$.\n2. Set them equal: $$40 + 15w = 65 + 10w$$\n3. Subtract $10w$ from both sides: $$40 + 5w = 65$$\n4. Subtract $40$ from both sides: $$5w = 25$$\n5. Divide both sides by $5$: $$w = 5$$\n6. Cost after $5$ weeks: Gym A $= 40 + 15 \\times 5 = 115$ and Gym B $= 65 + 10 \\times 5 = 115$, so both cost \\$115 ✓\n\n**Answer:** After $5$ weeks, when both cost \\$115",
+   "answer": "$5$ weeks, \\$115"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Moving a term without changing its sign",
+   "wrong": "$5x + 3 = 2x + 15 \\implies 7x + 3 = 15$",
+   "fix": "To remove $2x$ from the right you **subtract** $2x$ from both sides, so the left becomes $5x - 2x = 3x$, not $7x$. Saying the step out loud (\"subtract $2x$ from both sides\") stops the sign slipping: $3x + 3 = 15$, so $x = 4$."
+  },
+  {
+   "title": "Losing the minus sign in the answer",
+   "wrong": "$4m - 5 = 9m + 10 \\implies -15 = 5m \\implies m = 3$",
+   "fix": "$-15 \\div 5 = -3$, so $m = -3$. Substituting checks it: $4(3) - 5 = 7$ but $9(3) + 10 = 37$, so $m = 3$ can't be right, while $m = -3$ gives $-17$ on both sides."
+  },
+  {
+   "title": "Expanding a negative bracket",
+   "wrong": "$6a - 2(a - 3) = 6a - 2a - 6$",
+   "fix": "The $-2$ multiplies the $-3$ as well, and a negative times a negative is positive: $-2 \\times -3 = +6$. So $6a - 2(a - 3) = 4a + 6$."
+  },
+  {
+   "title": "Expanding only the first term",
+   "wrong": "$3(x + 4) = 2(x + 9) \\implies 3x + 4 = 2x + 9$",
+   "fix": "The number in front multiplies **every** term in the bracket: $3(x + 4) = 3x + 12$ and $2(x + 9) = 2x + 18$. Then $x + 12 = 18$, so $x = 6$."
+  },
+  {
+   "title": "Dividing the wrong way at the end",
+   "wrong": "$15 = 5x \\implies x = \\dfrac{5}{15} = \\dfrac{1}{3}$",
+   "fix": "$15 = 5x$ means $5$ lots of $x$ make $15$, so divide both sides by $5$: $x = \\dfrac{15}{5} = 3$. The number with the pronumeral is the one you divide by, whichever side it is on."
+  }
+ ],
+ "practice": {
+  "question": "Solve each equation. Check your answer by substituting it into both sides.\n\n(a) $6x + 1 = 4x + 9$\n\n(b) $9x - 4 = 5x + 20$\n\n(c) $3x + 10 = 8x - 15$\n\n(d) $2(x + 5) = x + 13$\n\n(e) $4(x - 1) = 2(x + 3)$\n\n(f) $12 - x = 2x + 3$\n\n(g) $7x + 2 = 3x - 10$\n\n(h) $5x - 3(x + 2) = x + 1$\n\n(i) $3x + 4 = x + 9$",
+  "answer": "(a) $x = 4$ (b) $x = 6$ (c) $x = 5$ (d) $x = 3$ (e) $x = 5$ (f) $x = 3$ (g) $x = -3$ (h) $x = 7$ (i) $x = \\dfrac{5}{2} = 2.5$",
+  "solution": "**Key idea:** Expand any brackets, collect the pronumeral terms on the side with the larger coefficient, then solve the two-step equation that is left.\n\n1. (a) Subtract $4x$: $2x + 1 = 9$, so $2x = 8$ and $x = 4$\n2. (b) Subtract $5x$: $4x - 4 = 20$, so $4x = 24$ and $x = 6$\n3. (c) Subtract $3x$: $10 = 5x - 15$, so $25 = 5x$ and $x = 5$\n4. (d) Expand: $2x + 10 = x + 13$. Subtract $x$: $x + 10 = 13$, so $x = 3$\n5. (e) Expand: $4x - 4 = 2x + 6$. Subtract $2x$: $2x - 4 = 6$, so $2x = 10$ and $x = 5$\n6. (f) Add $x$: $12 = 3x + 3$, so $9 = 3x$ and $x = 3$\n7. (g) Subtract $3x$: $4x + 2 = -10$, so $4x = -12$ and $x = -3$\n8. (h) Expand: $5x - 3x - 6 = x + 1$, so $2x - 6 = x + 1$. Subtract $x$: $x - 6 = 1$, so $x = 7$\n9. (i) Subtract $x$: $2x + 4 = 9$, so $2x = 5$ and $x = \\dfrac{5}{2} = 2.5$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you solve an equation with pronumerals on both sides?",
+  "a": "Move all the pronumeral terms to one side by adding or subtracting the same term on **both** sides, then solve the two-step equation that is left. For example, $5x + 3 = 2x + 15$: subtract $2x$ to get $3x + 3 = 15$, so $3x = 12$ and $x = 4$. Collecting on the side with the larger coefficient keeps the working positive."
+ },
+ "turn": {
+  "question": "Solve $8x - 3 = 5x + 18$.",
+  "kind": "number",
+  "accept": {
+   "value": 7,
+   "tol": 0
+  },
+  "answer_display": "$x = 7$",
+  "hint": "Subtract $5x$ from both sides first, then add $3$ to both sides.",
+  "solution": "**Key idea:** Collect the $x$ terms on one side, then solve the two-step equation.\n\n1. Subtract $5x$ from both sides: $3x - 3 = 18$\n2. Add $3$ to both sides: $3x = 21$\n3. Divide both sides by $3$: $x = 7$\n4. Check: $8(7) - 3 = 53$ and $5(7) + 18 = 53$ ✓\n\n**Answer:** $x = 7$"
+ },
+ "turn_checked": {
+  "my_answer": "7",
+  "attempts": 1
+ }
+}
