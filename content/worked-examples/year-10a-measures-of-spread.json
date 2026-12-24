@@ -1,0 +1,93 @@
+{
+ "examples": [
+  {
+   "title": "Range, IQR and standard deviation of one data set",
+   "question": "The number of goals scored by a netball team in its last $7$ games were $3, 5, 6, 8, 9, 11, 14$. Find the range, the interquartile range and the population standard deviation.",
+   "solution": "**Key idea:** Each measure of spread uses a different part of the data. The range uses the two extremes, the IQR uses the middle half and the standard deviation uses every value.\n\n1. The data is already in order. Range $= 14 - 3 = 11$\n2. There are $7$ values, so the median is the 4th: $8$. Leave it out of both halves.\n3. Lower half $3, 5, 6$, so $Q_1 = 5$. Upper half $9, 11, 14$, so $Q_3 = 11$. $$\\text{IQR} = 11 - 5 = 6$$\n4. Mean: $$\\bar{x} = \\frac{3 + 5 + 6 + 8 + 9 + 11 + 14}{7} = \\frac{56}{7} = 8$$\n5. Squared deviations from $8$: $25, 9, 4, 0, 1, 9, 36$, which add to $84$.\n6. $$\\sigma = \\sqrt{\\frac{84}{7}} = \\sqrt{12} \\approx 3.46$$\n\n**Answer:** Range $= 11$, IQR $= 6$, $\\sigma \\approx 3.46$",
+   "answer": "Range $= 11$, IQR $= 6$, $\\sigma \\approx 3.46$"
+  },
+  {
+   "title": "What one outlier does to each measure",
+   "question": "Suppose the scorer had typed the last result as $42$ instead of $14$, so the data became $3, 5, 6, 8, 9, 11, 42$. Recalculate the range, IQR and standard deviation, and say which measure changed least.",
+   "solution": "**Key idea:** A measure is **resistant** to outliers if one extreme value barely changes it. Compare each new value with the previous example.\n\n1. Range $= 42 - 3 = 39$ (it was $11$)\n2. The median is still the 4th value, $8$. Lower half $3, 5, 6$ gives $Q_1 = 5$. Upper half $9, 11, 42$ gives $Q_3 = 11$. $$\\text{IQR} = 11 - 5 = 6 \\text{ (unchanged)}$$\n3. Mean: $$\\bar{x} = \\frac{84}{7} = 12$$\n4. Squared deviations from $12$: $81, 49, 36, 16, 9, 1, 900$, which add to $1092$.\n5. $$\\sigma = \\sqrt{\\frac{1092}{7}} = \\sqrt{156} \\approx 12.49 \\text{ (it was } 3.46)$$\n6. The IQR did not change at all, because the outlier only moved the top of the upper half. The range more than tripled and the standard deviation went up by a factor of about $3.6$.\n\n**Answer:** Range $= 39$, IQR $= 6$, $\\sigma \\approx 12.49$. The IQR changed least.",
+   "answer": "Range $39$, IQR $6$, $\\sigma \\approx 12.49$; the IQR is unchanged"
+  },
+  {
+   "title": "Choosing a measure for skewed data",
+   "question": "Nine students recorded their travel time to school in minutes: $12, 14, 15, 15, 16, 18, 20, 22, 75$. Find the median and IQR, check whether $75$ is an outlier, and explain which measure of spread best describes the data.",
+   "solution": "**Key idea:** When data is skewed or has an outlier, report the median with the IQR. The mean and standard deviation are dragged towards the extreme value.\n\n1. There are $9$ values, so the median is the 5th: $16$ minutes.\n2. Lower half $12, 14, 15, 15$: $Q_1 = \\dfrac{14 + 15}{2} = 14.5$. Upper half $18, 20, 22, 75$: $Q_3 = \\dfrac{20 + 22}{2} = 21$.\n3. $$\\text{IQR} = 21 - 14.5 = 6.5$$\n4. Upper fence: $$Q_3 + 1.5 \\times \\text{IQR} = 21 + 1.5 \\times 6.5 = 21 + 9.75 = 30.75$$\n5. $75 > 30.75$, so $75$ is an outlier.\n6. The data is positively skewed by one long trip, so the IQR ($6.5$ minutes) describes the spread of a typical student's trip much better than the range ($75 - 12 = 63$ minutes) or the standard deviation, which the $75$ would inflate.\n\n**Answer:** Median $16$ min, IQR $6.5$ min, $75$ is an outlier; use the median and IQR.",
+   "answer": "Median $= 16$, IQR $= 6.5$, $75$ is an outlier, so use the IQR"
+  },
+  {
+   "title": "Comparing consistency with the standard deviation",
+   "question": "Ari and Bea each sat five quizzes marked out of $20$. Ari scored $12, 14, 15, 16, 18$ and Bea scored $8, 11, 15, 19, 22$. Both have a mean of $15$. Use the population standard deviation to decide who is more consistent.",
+   "solution": "**Key idea:** When two symmetric data sets have the same mean, the one with the smaller standard deviation is more consistent, because its values sit closer to the mean.\n\n1. Ari's deviations from $15$: $-3, -1, 0, 1, 3$. Squares: $9, 1, 0, 1, 9$, total $20$. $$\\sigma_{\\text{Ari}} = \\sqrt{\\frac{20}{5}} = \\sqrt{4} = 2$$\n2. Bea's deviations from $15$: $-7, -4, 0, 4, 7$. Squares: $49, 16, 0, 16, 49$, total $130$. $$\\sigma_{\\text{Bea}} = \\sqrt{\\frac{130}{5}} = \\sqrt{26} \\approx 5.10$$\n3. $2 < 5.10$, so Ari's scores are spread less around the same mean.\n\n**Answer:** Ari is more consistent ($\\sigma = 2$ compared with $\\sigma \\approx 5.10$).",
+   "answer": "Ari ($\\sigma = 2$ vs $\\sigma \\approx 5.10$)"
+  },
+  {
+   "title": "Changing units: adding and multiplying every value",
+   "question": "A week of daily maximum temperatures has a range of $8\\,^\\circ\\text{C}$, an IQR of $3\\,^\\circ\\text{C}$ and a standard deviation of $2.5\\,^\\circ\\text{C}$. The temperatures are converted to Fahrenheit using $F = 1.8C + 32$. Find the range, IQR and standard deviation in $^\\circ\\text{F}$.",
+   "solution": "**Key idea:** Adding the same number to every value slides the whole data set along without spreading it out, so measures of spread don't change. Multiplying every value by $k$ (with $k > 0$) multiplies every measure of spread by $k$.\n\n1. The $+32$ shifts every value by the same amount, so it has no effect on the spread.\n2. The $\\times 1.8$ stretches every gap between values by $1.8$.\n3. Range: $1.8 \\times 8 = 14.4\\,^\\circ\\text{F}$\n4. IQR: $1.8 \\times 3 = 5.4\\,^\\circ\\text{F}$\n5. Standard deviation: $1.8 \\times 2.5 = 4.5\\,^\\circ\\text{F}$\n\n**Answer:** Range $14.4\\,^\\circ\\text{F}$, IQR $5.4\\,^\\circ\\text{F}$, standard deviation $4.5\\,^\\circ\\text{F}$",
+   "answer": "$14.4\\,^\\circ\\text{F}$, $5.4\\,^\\circ\\text{F}$, $4.5\\,^\\circ\\text{F}$"
+  },
+  {
+   "title": "Reading spread from a five-number summary",
+   "question": "A box plot of the heights of seedlings (in mm) has the five-number summary: minimum $20$, $Q_1 = 34$, median $40$, $Q_3 = 46$, maximum $80$. Find the range and IQR, and decide whether the minimum or the maximum is an outlier.",
+   "solution": "**Key idea:** The range and IQR come straight from the five-number summary. Outliers are values outside $Q_1 - 1.5 \\times \\text{IQR}$ and $Q_3 + 1.5 \\times \\text{IQR}$.\n\n1. Range $= 80 - 20 = 60$ mm\n2. $\\text{IQR} = 46 - 34 = 12$ mm\n3. $1.5 \\times 12 = 18$\n4. Lower fence: $34 - 18 = 16$. The minimum, $20$, is above it, so it is not an outlier.\n5. Upper fence: $46 + 18 = 64$. The maximum, $80$, is above it, so it is an outlier.\n\n**Answer:** Range $60$ mm, IQR $12$ mm; $80$ is an outlier, $20$ is not.",
+   "answer": "Range $60$, IQR $12$; the maximum ($80$) is an outlier"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Reporting the range when there is an outlier",
+   "wrong": "The travel times $12, 14, 15, 15, 16, 18, 20, 22, 75$ have a spread of $63$ minutes, so trips vary a lot.",
+   "fix": "The range uses only the two most extreme values, and here one of them is an outlier. The IQR, $6.5$ minutes, shows that most trips are actually within a few minutes of each other."
+  },
+  {
+   "title": "Finding quartiles from unordered data",
+   "wrong": "For $9, 3, 14, 6, 11, 5, 8$: lower half $9, 3, 14$, so $Q_1 = 3$",
+   "fix": "Order the data first: $3, 5, 6, 8, 9, 11, 14$. Then the lower half is $3, 5, 6$ and $Q_1 = 5$."
+  },
+  {
+   "title": "Thinking adding a constant changes the spread",
+   "wrong": "Every score goes up by $5$ bonus marks, so the standard deviation goes up by $5$.",
+   "fix": "Adding $5$ to every value moves the mean up by $5$ but keeps every deviation from the mean the same, so the standard deviation, range and IQR are all unchanged. Only multiplying every value changes the spread."
+  },
+  {
+   "title": "Forgetting the square root",
+   "wrong": "For $2, 4, 6, 8, 10$: $\\sigma = \\dfrac{40}{5} = 8$",
+   "fix": "$\\dfrac{40}{5} = 8$ is the **variance**. The standard deviation is its square root: $\\sigma = \\sqrt{8} \\approx 2.83$. Check that the answer is a sensible distance from the mean of $6$."
+  },
+  {
+   "title": "Pairing the standard deviation with the median",
+   "wrong": "The data is skewed, so I'll report the median and the standard deviation.",
+   "fix": "Keep the pairs together. The standard deviation measures spread around the **mean**, so it goes with the mean for roughly symmetric data. For skewed data report the median with the IQR."
+  }
+ ],
+ "practice": {
+  "question": "Use the population standard deviation and give answers to $2$ decimal places where needed.\n\n(a) Find the range and IQR of $4, 7, 9, 10, 12, 15, 17, 20$.\n\n(b) Find the standard deviation of $2, 4, 6, 8, 10$.\n\n(c) Is $40$ an outlier in $5, 6, 6, 7, 8, 9, 40$? Use the $1.5 \\times \\text{IQR}$ rule.\n\n(d) A data set has a standard deviation of $3.2$. Every value is increased by $10$. What is the new standard deviation?\n\n(e) A data set has a standard deviation of $3.2$ and an IQR of $2.5$. Every value is multiplied by $4$. Find the new standard deviation and IQR.\n\n(f) The weekly incomes of a group of workers include a few very high values. Which measure of spread should be reported, and with which measure of centre?\n\n(g) Two classes have the same mean test score. Class P has a standard deviation of $1.8$ and class Q has a standard deviation of $4.6$. Which class's results are more consistent?\n\n(h) A five-number summary is $12, 18, 25, 31, 52$. Find the range and IQR, and decide whether $52$ is an outlier.",
+  "answer": "(a) Range $16$, IQR $8$ (b) $\\sigma = \\sqrt{8} \\approx 2.83$ (c) Yes, $40 > 13.5$ (d) $3.2$ (e) $\\sigma = 12.8$, IQR $= 10$ (f) The IQR, with the median (g) Class P (h) Range $40$, IQR $13$, $52$ is an outlier ($52 > 50.5$)",
+  "solution": "**Key idea:** Order the data, split it at the median for the quartiles, and remember which measures are resistant to outliers.\n\n1. (a) Range $= 20 - 4 = 16$. With $8$ values the halves are $4, 7, 9, 10$ and $12, 15, 17, 20$, so $Q_1 = \\dfrac{7 + 9}{2} = 8$ and $Q_3 = \\dfrac{15 + 17}{2} = 16$. IQR $= 16 - 8 = 8$\n2. (b) Mean $= 6$. Squared deviations: $16, 4, 0, 4, 16$, total $40$. $\\sigma = \\sqrt{\\dfrac{40}{5}} = \\sqrt{8} \\approx 2.83$\n3. (c) Median $7$. Lower half $5, 6, 6$ gives $Q_1 = 6$; upper half $8, 9, 40$ gives $Q_3 = 9$. IQR $= 3$. Upper fence $= 9 + 1.5 \\times 3 = 13.5$. $40 > 13.5$, so $40$ is an outlier.\n4. (d) Adding $10$ to every value doesn't change the spread: $\\sigma = 3.2$\n5. (e) Multiplying by $4$ multiplies the spread by $4$: $\\sigma = 4 \\times 3.2 = 12.8$ and IQR $= 4 \\times 2.5 = 10$\n6. (f) The data is positively skewed, so report the IQR with the median. The standard deviation and mean would both be pulled up by the high incomes.\n7. (g) Class P, because a smaller standard deviation means the scores sit closer to the mean.\n8. (h) Range $= 52 - 12 = 40$. IQR $= 31 - 18 = 13$. Upper fence $= 31 + 1.5 \\times 13 = 50.5$. $52 > 50.5$, so $52$ is an outlier."
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "Which measure of spread should you use?",
+  "a": "Use the **interquartile range** (with the median) when the data is skewed or has outliers, because it only measures the middle half and barely changes when an extreme value is added. Use the **standard deviation** (with the mean) when the data is roughly symmetric, because it uses every value. The **range** is quick but depends on just the two most extreme values, so a single outlier can distort it."
+ },
+ "turn": {
+  "question": "Find the interquartile range of $3, 8, 10, 12, 15, 19, 21$.",
+  "kind": "number",
+  "accept": {
+   "value": 11,
+   "tol": 0
+  },
+  "answer_display": "$\\text{IQR} = 11$",
+  "hint": "The median is the 4th value. Leave it out, then find the median of each half.",
+  "solution": "**Key idea:** Split the ordered data at the median and take the median of each half.\n\n1. There are $7$ values, so the median is the 4th: $12$.\n2. Lower half $3, 8, 10$, so $Q_1 = 8$.\n3. Upper half $15, 19, 21$, so $Q_3 = 19$.\n4. $\\text{IQR} = 19 - 8 = 11$\n\n**Answer:** $\\text{IQR} = 11$"
+ },
+ "turn_checked": {
+  "my_answer": "11",
+  "attempts": 1
+ }
+}

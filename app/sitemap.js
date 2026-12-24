@@ -131,6 +131,7 @@ const STATIC_PAGES = [
   { path: "/maths/surface-area-of-a-prism", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/logarithms", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/density", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/permutations-and-combinations", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/percentage-error", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/straight-line-graphs", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/line-of-best-fit", priority: 0.8, changeFrequency: "monthly" },
