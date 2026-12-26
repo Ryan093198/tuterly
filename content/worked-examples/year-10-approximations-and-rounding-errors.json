@@ -1,0 +1,93 @@
+{
+ "examples": [
+  {
+   "title": "Three values of π",
+   "question": "A circular garden bed has a radius of $20$ m. Find its area exactly, then using $\\pi \\approx 3.14$ and $\\pi \\approx \\dfrac{22}{7}$. Which approximation is closer, and by how much is each one out? Give decimal answers to $2$ decimal places.",
+   "solution": "**Key idea:** Write the exact answer first, in terms of $\\pi$. Every approximation can then be compared against it.\n\n1. Exact area: $$A = \\pi r^2 = \\pi \\times 20^2 = 400\\pi \\text{ m}^2$$\n2. Using the calculator's $\\pi$ key: $400\\pi = 1256.637\\ldots \\approx 1256.64$ m²\n3. Using $3.14$: $400 \\times 3.14 = 1256.00$ m², which is $1256.637\\ldots - 1256 \\approx 0.64$ m² too small.\n4. Using $\\dfrac{22}{7}$: $400 \\times \\dfrac{22}{7} = 1257.142\\ldots \\approx 1257.14$ m², which is $1257.142\\ldots - 1256.637\\ldots \\approx 0.51$ m² too big.\n5. $\\dfrac{22}{7}$ is closer here. Neither is $\\pi$: $3.14$ is a little small and $\\dfrac{22}{7}$ is a little big.\n\n**Answer:** Exact $400\\pi$ m² $\\approx 1256.64$ m². With $3.14$: $1256.00$ m² ($0.64$ m² under). With $\\dfrac{22}{7}$: $1257.14$ m² ($0.51$ m² over), so $\\dfrac{22}{7}$ is closer.",
+   "answer": "$400\\pi \\approx 1256.64$ m²; $3.14$ gives $1256.00$ (under by $0.64$), $\\dfrac{22}{7}$ gives $1257.14$ (over by $0.51$)"
+  },
+  {
+   "title": "Rounding a length before using it again",
+   "question": "A right-angled triangle has shorter sides of $5$ cm and $9$ cm. A square is drawn on its hypotenuse. Find the area of the square (a) exactly, (b) after rounding the hypotenuse to $1$ decimal place first, and (c) after rounding the hypotenuse to the nearest centimetre first.",
+   "solution": "**Key idea:** The area of the square is the hypotenuse **squared**, so you never need the decimal value of the hypotenuse at all. Rounding it and then squaring it adds an error that didn't need to be there.\n\n1. By Pythagoras, $c^2 = 5^2 + 9^2 = 25 + 81 = 106$, so $c = \\sqrt{106}$ cm.\n2. (a) Exact area: $(\\sqrt{106})^2 = 106$ cm².\n3. (b) $\\sqrt{106} = 10.295\\ldots \\approx 10.3$ cm. Then $10.3^2 = 106.09$ cm², which is $0.09$ cm² too big.\n4. (c) Rounded to the nearest centimetre, $c \\approx 10$ cm. Then $10^2 = 100$ cm², which is $6$ cm² too small.\n\n**Answer:** (a) $106$ cm² (b) $106.09$ cm² (c) $100$ cm². Keeping $\\sqrt{106}$ exact gives the true answer with no calculator work at all.",
+   "answer": "(a) $106$ cm² (b) $106.09$ cm² (c) $100$ cm²"
+  },
+  {
+   "title": "A rounded growth factor over many years",
+   "question": "Mia invests $\\$8000$ at $3.75\\%$ p.a., compounding yearly, for $12$ years. Her friend estimates the final amount by rounding the growth factor to $1.04$. Find the true final amount and the estimate, to the nearest cent, and the difference between them.",
+   "solution": "**Key idea:** A small rounding in a number that gets **multiplied in over and over** grows into a big error, because the error is compounded too.\n\n1. Growth factor: $1 + 0.0375 = 1.0375$\n2. True amount: $$A = 8000 \\times 1.0375^{12} = 12\\,443.634\\ldots \\approx \\$12\\,443.63$$\n3. With $1.04$: $$8000 \\times 1.04^{12} = 12\\,808.257\\ldots \\approx \\$12\\,808.26$$\n4. Difference: $12\\,808.257\\ldots - 12\\,443.634\\ldots = 364.62\\ldots$\n5. Rounding $1.0375$ to $1.04$ changed the factor by less than $0.25\\%$, but after $12$ years the answer is out by about $\\$364.62$.\n\n**Answer:** True amount $\\$12\\,443.63$, estimate $\\$12\\,808.26$, out by about $\\$364.62$",
+   "answer": "$\\$12\\,443.63$ versus $\\$12\\,808.26$, a difference of about $\\$364.62$"
+  },
+  {
+   "title": "Rounding at every step",
+   "question": "A $12.5$ cm wide photo is enlarged on a photocopier to $135\\%$ of its width, and the copy is enlarged by $135\\%$ again, five times in total. Find the final width (a) rounding to the nearest whole centimetre after each copy and (b) rounding only once at the end.",
+   "solution": "**Key idea:** Each rounding error is carried into the next step and then multiplied, so rounding at every step lets the errors pile up.\n\n1. (a) Rounding each time:\n   - $12.5 \\times 1.35 = 16.875 \\to 17$\n   - $17 \\times 1.35 = 22.95 \\to 23$\n   - $23 \\times 1.35 = 31.05 \\to 31$\n   - $31 \\times 1.35 = 41.85 \\to 42$\n   - $42 \\times 1.35 = 56.7 \\to 57$ cm\n2. (b) One calculation, rounded at the end: $$12.5 \\times 1.35^5 = 56.050\\ldots \\approx 56 \\text{ cm}$$\n3. Rounding at every step gives an answer $1$ cm too big. The first rounding, $16.875 \\to 17$, did the most damage, because that error was then multiplied by $1.35$ four more times.\n\n**Answer:** (a) $57$ cm (b) $56$ cm",
+   "answer": "(a) $57$ cm (b) $56$ cm"
+  },
+  {
+   "title": "A surd raised to a power",
+   "question": "Find $(\\sqrt{3})^6$ exactly. Then find it using $\\sqrt{3} \\approx 1.73$ and using $\\sqrt{3} \\approx 1.732$, and give the percentage error of each approximation to $2$ decimal places.",
+   "solution": "**Key idea:** Exact surds can often be simplified with the index laws, while decimal approximations of them can only be multiplied out, and the error grows with each multiplication.\n\n1. Exact: $$(\\sqrt{3})^6 = \\left((\\sqrt{3})^2\\right)^3 = 3^3 = 27$$\n2. With $1.73$: $1.73^6 = 26.808\\ldots$. Percentage error: $$\\frac{27 - 26.808\\ldots}{27} \\times 100\\% = 0.708\\ldots\\% \\approx 0.71\\%$$\n3. With $1.732$: $1.732^6 = 26.995\\ldots$. Percentage error: $$\\frac{27 - 26.995\\ldots}{27} \\times 100\\% = 0.0175\\ldots\\% \\approx 0.02\\%$$\n4. $1.73$ is only about $0.12\\%$ below $\\sqrt{3}$, but raising it to the power $6$ makes the result about $0.71\\%$ low, roughly six times as much.\n\n**Answer:** Exactly $27$. With $1.73$: $26.81$ ($0.71\\%$ error). With $1.732$: $27.00$ to $2$ decimal places ($0.02\\%$ error).",
+   "answer": "$27$; $1.73^6 \\approx 26.81$ ($0.71\\%$ error); $1.732^6 \\approx 27.00$ ($0.02\\%$ error)"
+  },
+  {
+   "title": "When is an approximation good enough?",
+   "question": "A cylindrical rainwater tank has a radius of $1.5$ m and a height of $2$ m. Find its capacity exactly in cubic metres, then estimate it using $\\pi \\approx 3$. How many litres is the estimate out by, and what is its percentage error to $1$ decimal place? ($1$ m³ $= 1000$ L)",
+   "solution": "**Key idea:** A rough value like $\\pi \\approx 3$ is fine for a quick estimate, but find the **percentage error** to decide whether it's accurate enough for the job.\n\n1. Exact volume: $$V = \\pi r^2 h = \\pi \\times 1.5^2 \\times 2 = 4.5\\pi \\text{ m}^3$$\n2. As a decimal: $4.5\\pi = 14.137\\ldots$ m³, which is about $14\\,137$ L.\n3. With $\\pi \\approx 3$: $4.5 \\times 3 = 13.5$ m³ $= 13\\,500$ L.\n4. Difference: $(14.137\\ldots - 13.5) \\times 1000 = 637.16\\ldots \\approx 637$ L.\n5. Percentage error: $$\\frac{14.137\\ldots - 13.5}{14.137\\ldots} \\times 100\\% = 4.50\\ldots\\% \\approx 4.5\\%$$\n6. For a quick 'will it fit' estimate, $4.5\\%$ is fine. For ordering a pump or a water bill, use the exact value.\n\n**Answer:** $4.5\\pi$ m³ (about $14\\,137$ L). The estimate is $13\\,500$ L, about $637$ L or $4.5\\%$ too small.",
+   "answer": "$4.5\\pi$ m³ $\\approx 14\\,137$ L; with $\\pi \\approx 3$ it is about $637$ L ($4.5\\%$) under"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Rounding in the middle of the working",
+   "wrong": "\"The hypotenuse is $10.3$ cm, so the square's area is $10.3^2 = 106.09$ cm².\"",
+   "fix": "Keep the exact value, $\\sqrt{106}$, until the last line. Then $(\\sqrt{106})^2 = 106$ cm² exactly. If you must write a decimal partway through, store the full value in the calculator's memory and keep using that."
+  },
+  {
+   "title": "Treating 3.14 or 22/7 as if it were π",
+   "wrong": "\"$\\pi = 3.14$, so the area is exactly $1256$ m².\"",
+   "fix": "$3.14$ and $\\dfrac{22}{7}$ are approximations. $\\pi = 3.14159\\ldots$ never ends or repeats. Use the $\\pi$ key, or leave the answer as $400\\pi$ if the question asks for an exact value."
+  },
+  {
+   "title": "Thinking a small rounding can't matter",
+   "wrong": "\"$1.04$ is basically $1.0375$, so the answer is near enough.\"",
+   "fix": "In a repeated calculation the rounding is multiplied in every time. Over $12$ years the difference in Example 3 is more than $\\$360$. Use the exact growth factor."
+  },
+  {
+   "title": "Calling a decimal an exact answer",
+   "wrong": "\"Exact answer: $25.98$ m.\"",
+   "fix": "$25.98$ is rounded, so it is an approximation. An exact answer keeps the surd or $\\pi$, such as $15\\sqrt{3}$ m or $4.5\\pi$ m³. Give both if the question asks for both."
+  },
+  {
+   "title": "Dividing by the approximate value for the percentage error",
+   "wrong": "\"Percentage error $= \\dfrac{0.637}{13.5} \\times 100\\% \\approx 4.7\\%$.\"",
+   "fix": "Divide by the **exact** (true) value: $\\dfrac{0.637\\ldots}{14.137\\ldots} \\times 100\\% \\approx 4.5\\%$."
+  }
+ ],
+ "practice": {
+  "question": "Give decimal answers to $2$ decimal places unless told otherwise.\n\n(a) Find the area of a circle of radius $9$ cm exactly, then as a decimal.\n\n(b) Find the area in (a) using $\\pi \\approx 3.14$. By how much is it out?\n\n(c) Find $(\\sqrt{2})^8$ exactly, and using $\\sqrt{2} \\approx 1.41$.\n\n(d) A right-angled triangle has shorter sides $3$ and $7$. Round the hypotenuse to $1$ decimal place, then square it. How far is this from the exact value of the hypotenuse squared?\n\n(e) $\\$2000$ is invested at $2.85\\%$ p.a. compounding yearly for $15$ years. Find the final amount with the exact growth factor and with the growth factor rounded to $1.03$, and the difference.\n\n(f) Find the percentage error when $\\dfrac{22}{7}$ is used for $\\pi$, to $3$ decimal places.\n\n(g) Which is the better approximation of $\\pi$, $3.14$ or $\\dfrac{22}{7}$?\n\n(h) Why is it better to round only at the end of a calculation?",
+  "answer": "(a) $81\\pi \\approx 254.47$ cm² (b) $254.34$ cm², out by $0.13$ cm² (c) $16$; $1.41^8 \\approx 15.62$ (d) $57.76$, out by $0.24$ (e) $\\$3048.56$ and $\\$3115.93$, a difference of $\\$67.38$ (f) about $0.040\\%$ (g) $\\dfrac{22}{7}$ (h) Each rounding error is carried into the next step and multiplied, so the errors build up.",
+  "solution": "**Key idea:** Keep exact values ($\\pi$, surds and full growth factors) all the way through, and round once at the end.\n\n1. (a) $A = \\pi \\times 9^2 = 81\\pi = 254.469\\ldots \\approx 254.47$ cm²\n2. (b) $81 \\times 3.14 = 254.34$ cm². The difference is $254.469\\ldots - 254.34 = 0.129\\ldots \\approx 0.13$ cm².\n3. (c) $(\\sqrt{2})^8 = \\left((\\sqrt{2})^2\\right)^4 = 2^4 = 16$. With $1.41$: $1.41^8 = 15.622\\ldots \\approx 15.62$\n4. (d) Exact: $c^2 = 3^2 + 7^2 = 58$. $c = \\sqrt{58} = 7.615\\ldots \\approx 7.6$, and $7.6^2 = 57.76$. The difference is $58 - 57.76 = 0.24$.\n5. (e) $2000 \\times 1.0285^{15} = 3048.557\\ldots \\approx \\$3048.56$. $2000 \\times 1.03^{15} = 3115.934\\ldots \\approx \\$3115.93$. Difference: $3115.934\\ldots - 3048.557\\ldots = 67.377\\ldots \\approx \\$67.38$\n6. (f) $\\dfrac{\\frac{22}{7} - \\pi}{\\pi} \\times 100\\% = 0.0402\\ldots\\% \\approx 0.040\\%$\n7. (g) The percentage error for $3.14$ is about $0.051\\%$ and for $\\dfrac{22}{7}$ about $0.040\\%$, so $\\dfrac{22}{7}$ is slightly better.\n8. (h) A rounded value is slightly wrong. Using it in the next step carries that error forward, and multiplying or squaring makes it bigger, so the errors build up. Rounding once at the end means only one small error."
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "Why does rounding too early cause errors?",
+  "a": "A rounded number is slightly wrong. When it is used again, especially when it is **multiplied**, **squared** or **raised to a power**, that small error is carried forward and grows. Keeping exact values such as $\\pi$, $\\sqrt{106}$ or $1.0375$ until the final line, then rounding once, gives the most accurate answer."
+ },
+ "turn": {
+  "question": "A circle has a radius of $10$ cm. Its exact area is $100\\pi$ cm². Using $\\pi \\approx 3.14$ gives $314$ cm². By how many square centimetres is the approximate area too small? Give your answer to $2$ decimal places.",
+  "kind": "number",
+  "accept": {
+   "value": 0.16,
+   "tol": 0.005
+  },
+  "answer_display": "$0.16$ cm²",
+  "hint": "Work out $100\\pi$ on your calculator using the $\\pi$ key, then subtract $314$.",
+  "solution": "**Key idea:** Compare the approximation with the exact value, worked out with the calculator's $\\pi$ key.\n\n1. Exact area: $100\\pi = 314.159\\ldots$ cm²\n2. Difference: $314.159\\ldots - 314 = 0.159\\ldots$\n3. Round to $2$ decimal places: $0.16$\n\n**Answer:** $0.16$ cm²"
+ },
+ "turn_checked": {
+  "my_answer": "0.16",
+  "attempts": 1
+ }
+}

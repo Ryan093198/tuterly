@@ -132,6 +132,7 @@ const STATIC_PAGES = [
   { path: "/maths/logarithms", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/density", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/permutations-and-combinations", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/exact-trig-values", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/improper-fractions-and-mixed-numbers", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/gst", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/percentage-error", priority: 0.8, changeFrequency: "monthly" },
