@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Comparing proportions from five samples of the same size",
+   "question": "A school has $600$ students. Five random samples of $40$ students are each asked whether they ride a bike to school. The number who said yes in each sample was:\n\n| Sample | A | B | C | D | E |\n|---|---|---|---|---|---|\n| Ride a bike | $9$ | $12$ | $7$ | $10$ | $12$ |\n\n(a) Find the proportion who ride a bike in each sample. (b) Find the range of the sample proportions. (c) Combine all five samples to estimate the proportion for the whole school. (d) Estimate how many students at the school ride a bike.",
+   "solution": "**Key idea:** Every sample is the same size, so the proportions can be compared fairly. They won't all agree, because each random sample contains different students. That spread is called **sample variation**.\n\n1. (a) Divide each count by the sample size, $40$:\n$$\\frac{9}{40} = 0.225, \\quad \\frac{12}{40} = 0.3, \\quad \\frac{7}{40} = 0.175, \\quad \\frac{10}{40} = 0.25, \\quad \\frac{12}{40} = 0.3$$\n2. (b) Range of the proportions, largest minus smallest:\n$$0.3 - 0.175 = 0.125$$\n3. (c) Combine the samples: $9 + 12 + 7 + 10 + 12 = 50$ yes answers out of $5 \\times 40 = 200$ students.\n$$\\frac{50}{200} = 0.25$$\n4. (d) Apply the estimate to the whole school:\n$$0.25 \\times 600 = 150$$\n\n**Answer:** (a) $0.225, 0.3, 0.175, 0.25, 0.3$ (b) $0.125$ (c) $0.25$ (d) about $150$ students",
+   "answer": "(a) $0.225, 0.3, 0.175, 0.25, 0.3$ (b) $0.125$ (c) $0.25$ (d) about $150$"
+  },
+  {
+   "title": "Comparing the means of three samples",
+   "question": "Three random samples of $6$ students from a Year 8 cohort recorded how many minutes it takes them to get to school.\n\n| Sample | Travel times (minutes) |\n|---|---|\n| P | $12, 25, 8, 30, 15, 18$ |\n| Q | $20, 10, 35, 14, 22, 19$ |\n| R | $9, 16, 28, 11, 24, 8$ |\n\n(a) Find the mean of each sample. (b) Find the range of the three means. (c) Why are the means different? (d) Give the best estimate of the mean travel time for the cohort.",
+   "solution": "**Key idea:** A sample mean is an estimate of the population mean. Different random samples give different means, and combining samples uses more data, so it usually gives a better estimate.\n\n1. (a) Add each sample and divide by $6$:\n$$\\text{P: } \\frac{108}{6} = 18, \\quad \\text{Q: } \\frac{120}{6} = 20, \\quad \\text{R: } \\frac{96}{6} = 16$$\n2. (b) Range of the means:\n$$20 - 16 = 4 \\text{ minutes}$$\n3. (c) Each sample is a different random group of $6$ students. A sample happens to include a few longer or shorter trips just by chance, which pulls its mean up or down. Nothing went wrong: this is normal sample variation.\n4. (d) Use all $18$ values together. The total is $108 + 120 + 96 = 324$:\n$$\\frac{324}{18} = 18 \\text{ minutes}$$\n\n**Answer:** (a) $18$, $20$ and $16$ minutes (b) $4$ minutes (c) chance differences between random samples (d) about $18$ minutes",
+   "answer": "(a) $18, 20, 16$ (b) $4$ (d) $18$ minutes"
+  },
+  {
+   "title": "Why bigger samples vary less",
+   "question": "A bag holds $1000$ counters and $120$ of them are red, so the true proportion of red is $0.12$. Ten random samples of $20$ counters were taken, then ten random samples of $100$ counters. The proportions of red in the samples were:\n\n| Sample size | Sample proportions of red |\n|---|---|\n| $20$ | $0.05, 0.15, 0.10, 0.25, 0.10, 0.05, 0.20, 0.15, 0.10, 0.15$ |\n| $100$ | $0.11, 0.13, 0.09, 0.12, 0.15, 0.12, 0.10, 0.14, 0.11, 0.13$ |\n\n(a) Find the range of the proportions for each sample size. (b) Find the mean of the ten proportions for each sample size. (c) Which sample size gives more reliable estimates? Explain.",
+   "solution": "**Key idea:** Small samples are easily swayed by a few lucky or unlucky picks. Larger samples of the same population cluster more tightly around the true value.\n\n1. (a) Size $20$: $0.25 - 0.05 = 0.20$. Size $100$: $0.15 - 0.09 = 0.06$.\n2. (b) Size $20$: the ten proportions add to $1.30$, so the mean is\n$$\\frac{1.30}{10} = 0.13$$\nSize $100$: the ten proportions add to $1.20$, so the mean is\n$$\\frac{1.20}{10} = 0.12$$\n3. (c) Samples of $100$. Their range is $0.06$ compared with $0.20$, so any one sample of $100$ is likely to land close to the true $0.12$. A single sample of $20$ could have said anything from $0.05$ to $0.25$, which is from $5\\%$ to $25\\%$ red.\n\n**Answer:** (a) $0.20$ and $0.06$ (b) $0.13$ and $0.12$ (c) samples of $100$, because they vary much less",
+   "answer": "(a) $0.20$ and $0.06$ (b) $0.13$ and $0.12$ (c) size $100$"
+  },
+  {
+   "title": "Making a careful inference from two samples",
+   "question": "A council asks residents whether they support a new skate park. Two random samples of $50$ residents are surveyed. In the first sample, $31$ support it. In the second, $27$ support it. The suburb has $8000$ residents.\n\n(a) Find each sample proportion as a percentage. (b) Combine the samples to estimate the percentage of residents who support the skate park. (c) Estimate the number of residents who support it. (d) Can the council say that more than half the residents support it?",
+   "solution": "**Key idea:** Two samples of the same size that disagree a little are expected. If they agree on the big picture, you can make a conclusion, but word it as an estimate, not a certainty.\n\n1. (a) First sample:\n$$\\frac{31}{50} = 0.62 = 62\\%$$\nSecond sample:\n$$\\frac{27}{50} = 0.54 = 54\\%$$\n2. (b) Combined: $31 + 27 = 58$ out of $100$, so $58\\%$.\n3. (c) Estimated number:\n$$0.58 \\times 8000 = 4640 \\text{ residents}$$\n4. (d) Both samples are above $50\\%$ and the combined estimate is $58\\%$, so the data suggest that more than half support it. The two samples differ by $8$ percentage points, so the true figure could easily be a few points either side of $58\\%$. A fair statement is: \"It is likely that more than half of residents support the skate park.\"\n\n**Answer:** (a) $62\\%$ and $54\\%$ (b) $58\\%$ (c) about $4640$ (d) likely, but it is an estimate, not a certainty",
+   "answer": "(a) $62\\%$ and $54\\%$ (b) $58\\%$ (c) about $4640$"
+  },
+  {
+   "title": "Spotting an unusual sample",
+   "question": "A factory fills chip packets labelled $45$ g. Each day a quality checker takes a random sample of $25$ packets and finds the mean mass. Over five days the sample means were:\n\n| Day | Mean mass (g) |\n|---|---|\n| Mon | $45.2$ |\n| Tue | $44.8$ |\n| Wed | $45.5$ |\n| Thu | $39.6$ |\n| Fri | $45.1$ |\n\n(a) Find the range of the five sample means. (b) Which result looks unusual compared with normal sample variation? (c) Find the mean of the other four sample means. (d) Suggest what the checker should do next.",
+   "solution": "**Key idea:** Samples of the same size from the same process should give results that are close together. One result far outside the usual spread is a signal that something may have changed.\n\n1. (a) Range including every day:\n$$45.5 - 39.6 = 5.9 \\text{ g}$$\n2. (b) The other four means are all between $44.8$ g and $45.5$ g, a range of only $0.7$ g. The $39.6$ g result is more than $5$ g below the rest, far more than chance variation would explain.\n3. (c) Mean of the other four:\n$$\\frac{45.2 + 44.8 + 45.5 + 45.1}{4} = \\frac{180.6}{4} = 45.15 \\text{ g}$$\n4. (d) Don't just average it in. Check that day's sample: was it really random, or were all $25$ packets taken from one machine? Was a scale faulty? If the sample was fair, the machine may need adjusting.\n\n**Answer:** (a) $5.9$ g (b) $39.6$ g (c) $45.15$ g (d) investigate that day's sample and machine before using the result",
+   "answer": "(a) $5.9$ g (b) $39.6$ g (c) $45.15$ g"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Expecting every sample to give the same answer",
+   "wrong": "Sample A had $9$ bike riders out of $40$ and sample B had $12$ out of $40$, so one of the samples must have been done wrong.",
+   "fix": "Random samples contain different people, so their results vary. A difference of a few is normal **sample variation**. Compare the proportions, $0.225$ and $0.3$, and combine them for a better estimate."
+  },
+  {
+   "title": "Comparing counts from samples of different sizes",
+   "wrong": "$15$ out of $60$ students is more than $12$ out of $40$, so the first group has a higher proportion.",
+   "fix": "Turn counts into proportions before comparing: $\\frac{15}{60} = 0.25$ and $\\frac{12}{40} = 0.3$. The second group is higher. This is why investigations compare samples of the **same size**."
+  },
+  {
+   "title": "Treating one sample as the exact population value",
+   "wrong": "In one sample of $20$ counters, $25\\%$ were red, so exactly $25\\%$ of the bag is red.",
+   "fix": "One sample is an estimate. Small samples vary a lot: here, samples of $20$ ranged from $5\\%$ to $25\\%$ while the true value was $12\\%$. Say \"about\", and use a larger sample or several samples."
+  },
+  {
+   "title": "Scaling up by the wrong number",
+   "wrong": "$0.25$ of the sample ride bikes, so $0.25 \\times 40 = 10$ students at the school ride bikes.",
+   "fix": "To estimate for the population, multiply by the **population** size, not the sample size: $0.25 \\times 600 = 150$ students."
+  },
+  {
+   "title": "Averaging in a result that clearly doesn't belong",
+   "wrong": "The five sample means were $45.2, 44.8, 45.5, 39.6$ and $45.1$ g, so the packets average $44.04$ g and are underfilled.",
+   "fix": "First check whether one result is far outside the usual spread. The $39.6$ g sample needs investigating. The other four average $45.15$ g, which matches the label."
+  }
+ ],
+ "practice": {
+  "question": "A Year 8 cohort has $240$ students. Three random samples of $25$ students are asked whether they play a musical instrument. The numbers who said yes were $6$, $9$ and $8$.\n\n(a) Find the proportion in each sample. (b) Find the range of the proportions. (c) Combine the samples to estimate the proportion for the cohort, correct to two decimal places. (d) Estimate how many students in the cohort play an instrument, to the nearest whole number.",
+  "answer": "(a) $0.24$, $0.36$, $0.32$ (b) $0.12$ (c) $0.31$ (d) about $74$ students",
+  "solution": "**Key idea:** Divide each count by the sample size, then combine all the samples for the best estimate.\n\n1. (a) $\\frac{6}{25} = 0.24$, $\\frac{9}{25} = 0.36$, $\\frac{8}{25} = 0.32$\n2. (b) $0.36 - 0.24 = 0.12$\n3. (c) Combined: $6 + 9 + 8 = 23$ out of $75$:\n$$\\frac{23}{75} = 0.3066\\ldots \\approx 0.31$$\n4. (d) Use the unrounded value:\n$$\\frac{23}{75} \\times 240 = 73.6 \\approx 74$$\n\n**Answer:** (a) $0.24$, $0.36$, $0.32$ (b) $0.12$ (c) $0.31$ (d) about $74$ students"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What is sample variation?",
+  "a": "Sample variation is the natural difference between results from different random samples of the same population. If five random groups of $40$ students are asked the same question, each group gives a slightly different proportion or mean, just by chance. Comparing samples of the same size shows how big that variation is. Larger samples vary less, and combining samples gives a better estimate of the population."
+ },
+ "turn": {
+  "question": "A suburb has $3500$ households. Four random samples of $50$ households were asked whether they own a dog, and the numbers who said yes were $19$, $22$, $17$ and $22$. Combine the samples to estimate how many households in the suburb own a dog.",
+  "kind": "number",
+  "accept": {
+   "value": 1400,
+   "tol": 0,
+   "unit": "households"
+  },
+  "answer_display": "$1400$ households",
+  "hint": "Add the yes answers and divide by the total number of households surveyed ($4 \\times 50$). Then multiply that proportion by $3500$.",
+  "solution": "**Key idea:** Combining samples of the same size uses all the data at once, which gives a more reliable estimate than any one sample.\n\n1. Total yes answers: $19 + 22 + 17 + 22 = 80$\n2. Total surveyed: $4 \\times 50 = 200$\n3. Combined proportion:\n$$\\frac{80}{200} = 0.4$$\n4. Estimate for the suburb:\n$$0.4 \\times 3500 = 1400$$\n\n**Answer:** about $1400$ households"
+ },
+ "turn_checked": {
+  "my_answer": "1400",
+  "attempts": 1
+ }
+}
