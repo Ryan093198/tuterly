@@ -1,0 +1,87 @@
+{
+ "examples": [
+  {
+   "title": "Changing the gradient and the y-intercept of a line",
+   "question": "A graphing tool shows the line $y = 2x + 1$. Three more lines are added:\n\n(i) $y = 2x - 3$ (ii) $y = 4x + 1$ (iii) $y = -2x + 1$\n\nFor each line, state the gradient and the $y$-intercept, then describe how its graph compares with $y = 2x + 1$.",
+   "solution": "**Key idea:** In $y = mx + c$, the parameter $m$ is the gradient (how steep the line is and which way it slopes) and $c$ is the $y$-intercept (where it crosses the $y$-axis). Changing $c$ slides the line up or down. Changing $m$ turns the line about its $y$-intercept.\n\n1. The original line $y = 2x + 1$ has $m = 2$ and $c = 1$, so it crosses the $y$-axis at $(0, 1)$.\n2. (i) $y = 2x - 3$: $m = 2$, $c = -3$. The gradient is the same, so the lines are **parallel**. The $y$-intercept has moved from $1$ to $-3$, so the line is **4 units lower**.\n3. (ii) $y = 4x + 1$: $m = 4$, $c = 1$. Same $y$-intercept $(0, 1)$, but it rises $4$ for every $1$ across instead of $2$, so it is **steeper**.\n4. (iii) $y = -2x + 1$: $m = -2$, $c = 1$. Same $y$-intercept and the same steepness, but the negative gradient means it **slopes down** from left to right. It is the reflection of $y = 2x + 1$ in the $y$-axis.\n\n**Answer:** (i) $m = 2$, $c = -3$: parallel, 4 units down (ii) $m = 4$, $c = 1$: same intercept, steeper (iii) $m = -2$, $c = 1$: same intercept, slopes down",
+   "answer": "(i) parallel, 4 units down (ii) steeper, same $y$-intercept (iii) slopes down, same $y$-intercept"
+  },
+  {
+   "title": "How a changes the graph of y = ax²",
+   "question": "(a) Complete a table of values for $x = -2, -1, 0, 1, 2$ for $y = x^2$, $y = 3x^2$ and $y = \\frac{1}{2}x^2$.\n\n(b) Use the table to describe how the value of $a$ in $y = ax^2$ changes the parabola.\n\n(c) Describe the graph of $y = -3x^2$.",
+   "solution": "**Key idea:** In $y = ax^2$, every $y$-value of $y = x^2$ is multiplied by $a$. This stretches or squashes the parabola, but the turning point stays at $(0, 0)$.\n\n1. (a) Square each $x$-value, then multiply by $a$:\n\n| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |\n|---|---|---|---|---|---|\n| $y = x^2$ | $4$ | $1$ | $0$ | $1$ | $4$ |\n| $y = 3x^2$ | $12$ | $3$ | $0$ | $3$ | $12$ |\n| $y = \\frac{1}{2}x^2$ | $2$ | $0.5$ | $0$ | $0.5$ | $2$ |\n\n2. (b) For $y = 3x^2$ the $y$-values are $3$ times as big, so the graph rises faster and looks **narrower**. For $y = \\frac{1}{2}x^2$ they are half as big, so the graph looks **wider**. All three have the turning point $(0, 0)$ and the axis of symmetry $x = 0$.\n3. (c) For $y = -3x^2$ every $y$-value of $y = 3x^2$ changes sign: $-12, -3, 0, -3, -12$. The graph is $y = 3x^2$ **reflected in the $x$-axis**. It opens downwards, and $(0, 0)$ is now a maximum turning point.\n\n**Answer:** (b) $a > 1$ makes the parabola narrower and $0 < a < 1$ makes it wider (c) $y = -3x^2$ is narrow and opens downwards, with a maximum at $(0, 0)$",
+   "answer": "(b) bigger $a$, narrower; $a$ between $0$ and $1$, wider (c) reflected in the $x$-axis, maximum at $(0, 0)$"
+  },
+  {
+   "title": "Moving a parabola up and down: y = x² + k",
+   "question": "Describe how the graphs of (a) $y = x^2 + 3$ and (b) $y = x^2 - 4$ compare with $y = x^2$. For each one, give the turning point and any $x$-intercepts.",
+   "solution": "**Key idea:** Adding $k$ adds the same amount to every $y$-value, so $y = x^2 + k$ is $y = x^2$ moved **up** $k$ units (or down if $k$ is negative). The shape doesn't change, and the turning point moves to $(0, k)$.\n\n1. (a) $y = x^2 + 3$ is $y = x^2$ moved **up 3 units**. Turning point: $(0, 3)$.\n2. For $x$-intercepts, put $y = 0$: $x^2 + 3 = 0$, so $x^2 = -3$. No real number squares to a negative, so there are **no $x$-intercepts**. That matches the graph: its lowest point is already above the $x$-axis.\n3. (b) $y = x^2 - 4$ is $y = x^2$ moved **down 4 units**. Turning point: $(0, -4)$.\n4. Put $y = 0$: $x^2 - 4 = 0$, so $x^2 = 4$ and\n$$x = 2 \\text{ or } x = -2$$\n\n**Answer:** (a) up 3, turning point $(0, 3)$, no $x$-intercepts (b) down 4, turning point $(0, -4)$, $x$-intercepts $-2$ and $2$",
+   "answer": "(a) up 3, $(0, 3)$, none (b) down 4, $(0, -4)$, $x = \\pm 2$"
+  },
+  {
+   "title": "Moving a parabola left and right: y = (x − h)²",
+   "question": "For (a) $y = (x - 3)^2$ and (b) $y = (x + 2)^2$, find the turning point, the axis of symmetry and the $y$-intercept, and describe how each graph compares with $y = x^2$.",
+   "solution": "**Key idea:** The lowest value of a square is $0$, and it happens when the bracket is $0$. For $y = (x - h)^2$ the bracket is $0$ when $x = h$, so the turning point is $(h, 0)$. The graph of $y = x^2$ moves **sideways** $h$ units, which feels backwards: a minus sign in the bracket moves it right.\n\n1. (a) $x - 3 = 0$ when $x = 3$. Turning point $(3, 0)$, axis of symmetry $x = 3$. This is $y = x^2$ moved **3 units right**.\n2. $y$-intercept: put $x = 0$:\n$$y = (0 - 3)^2 = 9$$\n3. (b) $x + 2 = 0$ when $x = -2$. Turning point $(-2, 0)$, axis of symmetry $x = -2$. This is $y = x^2$ moved **2 units left**.\n4. $y$-intercept:\n$$y = (0 + 2)^2 = 4$$\n\n**Answer:** (a) turning point $(3, 0)$, axis $x = 3$, $y$-intercept $9$, 3 units right (b) turning point $(-2, 0)$, axis $x = -2$, $y$-intercept $4$, 2 units left",
+   "answer": "(a) $(3, 0)$, $x = 3$, $9$ (b) $(-2, 0)$, $x = -2$, $4$"
+  },
+  {
+   "title": "Working backwards to find a parameter",
+   "question": "(a) The parabola $y = ax^2$ passes through $(2, 12)$. Find $a$.\n\n(b) The parabola $y = x^2 + k$ passes through $(3, 5)$. Find $k$.\n\n(c) The graph of $y = x^2$ is translated so that its turning point is at $(4, 0)$. Write its equation, then find $y$ when $x = 1$.",
+   "solution": "**Key idea:** A point on a graph makes its equation true. Substitute the coordinates and solve for the missing parameter.\n\n1. (a) Substitute $x = 2$, $y = 12$ into $y = ax^2$:\n$$12 = a \\times 2^2 = 4a, \\quad a = 3$$\nSo the parabola is $y = 3x^2$.\n2. (b) Substitute $x = 3$, $y = 5$ into $y = x^2 + k$:\n$$5 = 9 + k, \\quad k = -4$$\nSo the parabola is $y = x^2 - 4$.\n3. (c) A turning point at $(4, 0)$ means a move of 4 units right, so the bracket is $x - 4$:\n$$y = (x - 4)^2$$\nWhen $x = 1$:\n$$y = (1 - 4)^2 = (-3)^2 = 9$$\n\n**Answer:** (a) $a = 3$ (b) $k = -4$ (c) $y = (x - 4)^2$, and $y = 9$ when $x = 1$",
+   "answer": "(a) $a = 3$ (b) $k = -4$ (c) $y = (x - 4)^2$, $y = 9$"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Moving y = (x − 3)² the wrong way",
+   "wrong": "$y = (x - 3)^2$ has a minus sign, so the parabola moves 3 units left.",
+   "fix": "Find where the bracket is $0$: $x - 3 = 0$ when $x = 3$, so the turning point is $(3, 0)$ and the graph moves **3 units right**. $y = (x + 3)^2$ moves 3 units left."
+  },
+  {
+   "title": "Moving y = x² + 3 sideways",
+   "wrong": "$y = x^2 + 3$ is $y = x^2$ moved 3 units to the right.",
+   "fix": "A number added **outside** the square adds to every $y$-value, so the graph moves **up 3 units** and the turning point is $(0, 3)$. Only a number inside the bracket, as in $(x - 3)^2$, moves it sideways."
+  },
+  {
+   "title": "Thinking a bigger a makes a wider parabola",
+   "wrong": "$y = 3x^2$ is wider than $y = x^2$ because $3$ is bigger.",
+   "fix": "Bigger $y$-values make the graph climb faster, so $y = 3x^2$ is **narrower**. At $x = 2$, $y = x^2$ gives $4$ but $y = 3x^2$ gives $12$. Values of $a$ between $0$ and $1$ make it wider."
+  },
+  {
+   "title": "Thinking c changes the steepness of a line",
+   "wrong": "$y = 2x + 5$ is steeper than $y = 2x + 1$ because $5$ is bigger than $1$.",
+   "fix": "Only $m$ controls steepness. Both lines have $m = 2$, so they are **parallel**. Changing $c$ from $1$ to $5$ moves the line **up 4 units**."
+  },
+  {
+   "title": "Mixing up −x² and (−x)²",
+   "wrong": "$y = -x^2$ is the same graph as $y = x^2$, because $(-2)^2 = 4$.",
+   "fix": "In $-x^2$ you square first, then take the negative: at $x = 2$, $y = -(2^2) = -4$. So $y = -x^2$ is $y = x^2$ **reflected in the $x$-axis**. It is $(-x)^2$ that equals $x^2$."
+  }
+ ],
+ "practice": {
+  "question": "The graph of $y = x^2$ is translated so that its turning point is at $(-5, 0)$.\n\n(a) Write the equation of the new graph. (b) Find its $y$-intercept. (c) Find the values of $x$ where $y = 4$.",
+  "answer": "(a) $y = (x + 5)^2$ (b) $25$ (c) $x = -3$ or $x = -7$",
+  "solution": "**Key idea:** A turning point at $(h, 0)$ gives $y = (x - h)^2$. Here $h = -5$, so the bracket is $x - (-5) = x + 5$.\n\n1. (a) $y = (x + 5)^2$, which is $y = x^2$ moved 5 units left.\n2. (b) Put $x = 0$: $y = (0 + 5)^2 = 25$\n3. (c) Put $y = 4$: $(x + 5)^2 = 4$, so $x + 5 = 2$ or $x + 5 = -2$\n$$x = -3 \\text{ or } x = -7$$\nBoth points are $2$ units either side of the axis of symmetry $x = -5$, as they should be.\n\n**Answer:** (a) $y = (x + 5)^2$ (b) $25$ (c) $x = -3$ or $x = -7$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How does changing a parameter change a graph?",
+  "a": "In $y = mx + c$, changing $c$ moves the line up or down and changing $m$ makes it steeper, flatter or slope the other way. For parabolas, $y = ax^2$ is narrower when $a$ is bigger than $1$, wider when $a$ is between $0$ and $1$, and upside down when $a$ is negative. $y = x^2 + k$ moves the parabola up $k$ units, and $y = (x - h)^2$ moves it $h$ units right, so $y = (x + 2)^2$ moves 2 units left."
+ },
+ "turn": {
+  "question": "The parabola $y = ax^2$ passes through the point $(3, 18)$. Find $a$.",
+  "kind": "number",
+  "accept": {
+   "value": 2,
+   "tol": 0
+  },
+  "answer_display": "$2$",
+  "hint": "Substitute $x = 3$ and $y = 18$ into $y = ax^2$, then solve for $a$.",
+  "solution": "**Key idea:** A point on the graph makes the equation true.\n\n1. $18 = a \\times 3^2$\n2. $18 = 9a$\n3. $a = 2$\n\n**Answer:** $a = 2$, so the parabola is $y = 2x^2$"
+ },
+ "turn_checked": {
+  "my_answer": "2",
+  "attempts": 1
+ }
+}
