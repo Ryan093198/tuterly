@@ -62,6 +62,14 @@
 .mx-plot .mx-plot__mlabel { fill: var(--brand); }
 .mx-calc__eq { margin: 0 0 12px; font-size: 18px; }
 .mx-calc__exact { margin: 0 0 8px; font-size: 17px; }
+.mx-tree { display: block; margin: 6px auto 14px; max-width: 470px; width: 100%; height: auto; }
+.mx-tree text { font-family: inherit; font-size: 14px; fill: var(--foreground); }
+.mx-tree .mx-tree__head { font-size: 12px; font-weight: 800; fill: var(--muted); }
+.mx-tree .mx-tree__l { font-weight: 800; }
+.mx-tree .mx-tree__p { font-weight: 700; fill: var(--brand-text, #0a7f99); }
+.mx-tree .mx-tree__r { font-weight: 800; }
+.mx-tree__b { stroke: var(--foreground); stroke-width: 1.6; }
+.mx-tree__dot { fill: var(--foreground); }
 
 /* Chapter practice test pages */
 .ct-subs li { font-weight: 600; }

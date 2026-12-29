@@ -135,6 +135,8 @@ const STATIC_PAGES = [
   { path: "/maths/permutations-and-combinations", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/exact-trig-values", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/polynomial-long-division", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/tree-diagrams", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/perimeter", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/improper-fractions-and-mixed-numbers", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/gst", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/percentage-error", priority: 0.8, changeFrequency: "monthly" },
