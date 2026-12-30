@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "Discrete or continuous, and sharpening the question",
+   "question": "A Year 7 class is planning an investigation into how students get to school.\n\n(a) Classify each variable as discrete or continuous numerical data: the number of siblings a student has, the time it takes to walk to school, the number of bus stops passed, the mass of a school bag, the number of times a student was late this term.\n\n(b) The first question the class wrote was \"Do students like walking to school?\" Explain why this is a weak question for a numerical investigation, and rewrite it.",
+   "solution": "**Key idea:** **Discrete** data is counted, so it can only take separate values such as $0, 1, 2, 3$. **Continuous** data is measured, so it can take any value in a range, such as $12.4$ minutes or $6.35$ kg, depending on how accurately you measure.\n\n1. (a) Number of siblings: counted, so **discrete**.\n2. Time to walk to school: measured, so **continuous**. A stopwatch might show $14.27$ minutes, and a more accurate one could show more digits.\n3. Number of bus stops passed: counted, so **discrete**.\n4. Mass of a school bag: measured, so **continuous**.\n5. Number of times late this term: counted, so **discrete**.\n6. (b) \"Do students like walking?\" gives yes or no answers, which are categories, not numbers. It also doesn't say which students. A sharper question names the group and a numerical variable, for example: **\"How many minutes does it take Year 7 students at our school to travel to school on a typical morning?\"** That gives continuous data that can be displayed and summarised with a mean, median and range.\n\n**Answer:** (a) discrete, continuous, discrete, continuous, discrete (b) it gives categories and names no group; ask for a number, such as travel time in minutes for Year 7 students at the school",
+   "answer": "(a) discrete, continuous, discrete, continuous, discrete"
+  },
+  {
+   "title": "Planning how to collect the data fairly",
+   "question": "There are $220$ students in Year 7 at a school. A group wants to know how many hours of sleep Year 7 students get on a school night.\n\n(a) Lily suggests asking the $25$ students at the Monday morning swimming training session. What is the problem with this sample?\n\n(b) Ben suggests taking the Year 7 roll in alphabetical order and choosing every 5th student. How many students would be in his sample?\n\n(c) Write two things the group should decide before collecting any data.",
+   "solution": "**Key idea:** A sample should represent the whole population. If some kinds of students are more likely to be picked than others, the sample is **biased** and the results can be misleading.\n\n1. (a) Students at early morning swimming training get up earlier than most, so they may sleep less (or go to bed earlier) than a typical Year 7 student. They are not chosen fairly from all of Year 7, so the sample is **biased**.\n2. (b) Every 5th student out of $220$:\n$$220 \\div 5 = 44 \\text{ students}$$\nThe alphabetical roll has nothing to do with sleep, so this is a much fairer sample.\n3. (c) For example: **how sleep will be measured** (bedtime and wake-up time on one stated night, recorded to the nearest quarter of an hour, so everyone answers the same way) and **how the data will be recorded** (a short form with the same question for every student). They could also decide which night to ask about, so a holiday or late event doesn't skew the results.\n\n**Answer:** (a) biased, because swimmers are not typical of Year 7 (b) $44$ students (c) how sleep is measured and recorded, and which night is used",
+   "answer": "(a) biased sample (b) $44$ students"
+  },
+  {
+   "title": "Analysing discrete data with an outlier",
+   "question": "$15$ students were asked how many books they read over the summer holidays. The results were: $2, 0, 3, 1, 4, 2, 3, 5, 3, 1, 3, 2, 6, 4, 18$.\n\n(a) Find the mean, median, mode and range. (b) Which value is an outlier? (c) Find the mean, median and range without the outlier. (d) Which measure of centre best describes a typical student? Explain.",
+   "solution": "**Key idea:** An outlier is a value far away from the rest of the data. It pulls the mean and the range a long way, but barely moves the median.\n\n1. (a) Put the data in order: $0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 18$. The total is $57$, so the mean is\n$$\\frac{57}{15} = 3.8 \\text{ books}$$\nThere are $15$ values, so the median is the $8$th value: $3$ books. The mode is $3$ (it appears $4$ times). The range is $18 - 0 = 18$.\n2. (b) $18$ is an outlier: every other student read $6$ books or fewer.\n3. (c) Without $18$, there are $14$ values with a total of $57 - 18 = 39$:\n$$\\text{mean} = \\frac{39}{14} = 2.785\\ldots \\approx 2.8$$\nThe median is halfway between the $7$th and $8$th values, $3$ and $3$, so it is still $3$. The range is $6 - 0 = 6$.\n4. (d) The **median**, $3$ books. One keen reader lifted the mean from about $2.8$ to $3.8$, but the median stayed at $3$ either way. A report should mention the outlier rather than quietly delete it.\n\n**Answer:** (a) mean $3.8$, median $3$, mode $3$, range $18$ (b) $18$ (c) mean $\\approx 2.8$, median $3$, range $6$ (d) the median",
+   "answer": "(a) $3.8$, $3$, $3$, $18$ (c) $2.8$, $3$, $6$"
+  },
+  {
+   "title": "Comparing two groups of continuous data",
+   "question": "A class investigated whether bean plants grow taller in full sun than in shade. After three weeks they measured $8$ plants from each spot, in centimetres:\n\n| Spot | Heights (cm) |\n|---|---|\n| Sun | $14.2, 15.8, 13.5, 16.1, 15.0, 14.7, 17.3, 15.4$ |\n| Shade | $11.6, 12.9, 10.8, 13.4, 12.2, 11.9, 14.0, 12.4$ |\n\n(a) Find the mean, median and range for each group. (b) Write a conclusion that answers the question. (c) Give one reason to be careful with the conclusion.",
+   "solution": "**Key idea:** To compare two groups, find the same statistics for each one: a measure of centre (mean or median) to compare typical values, and the range to compare spread.\n\n1. (a) Sun: the total is $122.0$, so the mean is\n$$\\frac{122.0}{8} = 15.25 \\text{ cm}$$\nIn order: $13.5, 14.2, 14.7, 15.0, 15.4, 15.8, 16.1, 17.3$. The median is halfway between the $4$th and $5$th values:\n$$\\frac{15.0 + 15.4}{2} = 15.2 \\text{ cm}$$\nRange: $17.3 - 13.5 = 3.8$ cm.\n2. Shade: the total is $99.2$, so the mean is\n$$\\frac{99.2}{8} = 12.4 \\text{ cm}$$\nIn order: $10.8, 11.6, 11.9, 12.2, 12.4, 12.9, 13.4, 14.0$. The median is\n$$\\frac{12.2 + 12.4}{2} = 12.3 \\text{ cm}$$\nRange: $14.0 - 10.8 = 3.2$ cm.\n3. (b) The plants in full sun were taller on average: their mean was $15.25$ cm compared with $12.4$ cm in shade, about $2.85$ cm more, and the medians tell the same story ($15.2$ cm and $12.3$ cm). The spreads were similar ($3.8$ cm and $3.2$ cm). In this experiment, bean plants grew taller in full sun.\n4. (c) Only $8$ plants per group were measured, at one school, over three weeks. Other things, such as watering or soil, may have differed between the two spots. Repeating the experiment with more plants would make the conclusion stronger.\n\n**Answer:** (a) sun: mean $15.25$, median $15.2$, range $3.8$; shade: mean $12.4$, median $12.3$, range $3.2$ (b) the sun plants were taller on average (c) small sample, and other conditions may have differed",
+   "answer": "Sun: $15.25$, $15.2$, $3.8$. Shade: $12.4$, $12.3$, $3.2$"
+  },
+  {
+   "title": "Displaying, summarising and reporting",
+   "question": "In a ruler-drop reaction test, a partner drops a ruler and the student catches it as fast as possible. The distance the ruler falls (in cm) measures reaction time. The results for $12$ students were: $14, 9, 21, 17, 12, 25, 16, 11, 19, 15, 23, 18$.\n\n(a) Show the data in an ordered stem-and-leaf plot. (b) Find the median, mean and range. (c) Write two sentences that report the findings.",
+   "solution": "**Key idea:** A display shows the shape of the data at a glance. The statistics then give exact values for the centre and spread, and the report puts both into words that answer the question.\n\n**(a)** Use the tens digit as the stem and the units digit as the leaf, in order:\n\n| Stem | Leaf |\n|---|---|\n| $0$ | $9$ |\n| $1$ | $1\\ 2\\ 4\\ 5\\ 6\\ 7\\ 8\\ 9$ |\n| $2$ | $1\\ 3\\ 5$ |\n\nKey: $1 \\mid 4$ means $14$ cm.\n\n**(b)** In order: $9, 11, 12, 14, 15, 16, 17, 18, 19, 21, 23, 25$. With $12$ values, the median is halfway between the $6$th and $7$th values:\n\n$$\\frac{16 + 17}{2} = 16.5 \\text{ cm}$$\n\nThe total is $200$, so the mean is\n\n$$\\frac{200}{12} = 16.66\\ldots \\approx 16.7 \\text{ cm}$$\n\nThe range is $25 - 9 = 16$ cm.\n\n**(c)** For example: \"Most students caught the ruler after it had fallen between $10$ and $19$ cm, with a median of $16.5$ cm and a mean of about $16.7$ cm. The results varied quite a lot, from $9$ cm to $25$ cm, a range of $16$ cm, so reaction times differ noticeably between students.\"\n\n**Answer:** (b) median $16.5$ cm, mean $\\approx 16.7$ cm, range $16$ cm",
+   "answer": "median $16.5$ cm, mean $\\approx 16.7$ cm, range $16$ cm"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Asking a yes or no question",
+   "wrong": "Our question is \"Do Year 7 students like sport?\"",
+   "fix": "Yes or no answers are categories, so you can't find a mean or median. Ask for a numerical variable and name the group: \"How many minutes of sport do Year 7 students at our school play in a week?\""
+  },
+  {
+   "title": "Mixing up discrete and continuous",
+   "wrong": "Running time is discrete, because the stopwatch shows exactly $14.27$ seconds.",
+   "fix": "Time is **measured**, so it is continuous: it can take any value, and the stopwatch only rounds it. Discrete data is **counted**, such as the number of laps."
+  },
+  {
+   "title": "Choosing a biased sample",
+   "wrong": "To find out how much Year 7 students exercise, we surveyed the basketball team.",
+   "fix": "The basketball team probably exercises more than most students. Choose the sample fairly from the whole group, for example every 5th name on the roll."
+  },
+  {
+   "title": "Reporting only the mean when there is an outlier",
+   "wrong": "The mean number of books read was $3.8$, so a typical student read almost $4$ books.",
+   "fix": "One student read $18$ books, which pulls the mean up. The median, $3$, describes a typical student better. Report both, and mention the outlier."
+  },
+  {
+   "title": "A conclusion that goes beyond the data",
+   "wrong": "We measured $8$ plants in sun and $8$ in shade, so all plants grow faster in the sun.",
+   "fix": "Stick to what was investigated: \"In our experiment, bean plants in full sun were taller on average.\" Mention the small sample and suggest repeating it."
+  }
+ ],
+ "practice": {
+  "question": "Two Year 7 classes did a standing long jump. Six students from each class jumped, and the distances in metres were:\n\n| Class | Distances (m) |\n|---|---|\n| 7A | $1.62, 1.75, 1.48, 1.90, 1.55, 1.70$ |\n| 7B | $1.80, 1.35, 2.05, 1.60, 1.45, 1.95$ |\n\n(a) Find the mean and range for each class. (b) Which class jumped further on average? (c) Which class was more consistent? Explain.",
+  "answer": "(a) 7A: mean $\\approx 1.67$ m, range $0.42$ m; 7B: mean $1.70$ m, range $0.70$ m (b) 7B (c) 7A, because its range is smaller",
+  "solution": "**Key idea:** Compare a measure of centre for \"further on average\" and a measure of spread for \"more consistent\".\n\n1. (a) 7A: the total is $10.00$, so the mean is\n$$\\frac{10.00}{6} = 1.666\\ldots \\approx 1.67 \\text{ m}$$\nRange: $1.90 - 1.48 = 0.42$ m.\n2. 7B: the total is $10.20$, so the mean is\n$$\\frac{10.20}{6} = 1.70 \\text{ m}$$\nRange: $2.05 - 1.35 = 0.70$ m.\n3. (b) 7B, with a mean of $1.70$ m compared with about $1.67$ m.\n4. (c) 7A. Its range of $0.42$ m is much smaller than 7B's $0.70$ m, so its jumps were closer together.\n\n**Answer:** (a) 7A: $\\approx 1.67$ m and $0.42$ m; 7B: $1.70$ m and $0.70$ m (b) 7B (c) 7A"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "What is a statistical investigation?",
+  "a": "A statistical investigation answers a question using data. In Year 7 it has four stages: pose a question about a numerical variable for a clear group, plan and collect the data fairly, analyse it with a display such as a dot plot or stem-and-leaf plot and statistics such as the mean, median and range, then write a conclusion that answers the question and says how confident you can be."
+ },
+ "turn": {
+  "question": "Nine students recorded how many minutes they spent reading last night: $20, 35, 0, 15, 40, 25, 30, 10, 105$. Find the median.",
+  "kind": "number",
+  "accept": {
+   "value": 25,
+   "tol": 0,
+   "unit": "minutes"
+  },
+  "answer_display": "$25$ minutes",
+  "hint": "Put the nine values in order first. With an odd number of values, the median is the middle one, the $5$th.",
+  "solution": "**Key idea:** The median is the middle value once the data is in order, so the outlier $105$ doesn't drag it up the way it drags the mean.\n\n1. In order: $0, 10, 15, 20, 25, 30, 35, 40, 105$\n2. There are $9$ values, so the median is the $5$th: $25$\n\n**Answer:** $25$ minutes"
+ },
+ "turn_checked": {
+  "my_answer": "25",
+  "attempts": 1
+ }
+}
