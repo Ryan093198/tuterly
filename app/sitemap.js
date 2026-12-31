@@ -129,6 +129,7 @@ const STATIC_PAGES = [
   { path: "/maths/surface-area-of-a-cone", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/converting-units-of-length", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/converting-units-of-mass", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/maths/converting-units-of-volume-and-capacity", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/surface-area-of-a-prism", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/logarithms", priority: 0.8, changeFrequency: "monthly" },
   { path: "/maths/density", priority: 0.8, changeFrequency: "monthly" },
