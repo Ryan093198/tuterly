@@ -1,0 +1,88 @@
+{
+ "examples": [
+  {
+   "title": "A weekly budget: surplus and the share spent on rent",
+   "question": "Priya's take-home pay is \\$1240 a week. Her weekly expenses are rent \\$420, groceries \\$165, transport \\$58, electricity and gas \\$42, and entertainment \\$80. (a) Find her weekly surplus. (b) What percentage of her take-home pay goes on rent, to one decimal place?",
+   "solution": "**Key idea:** A budget compares income with expenses over the same period. Everything here is already weekly, so add the expenses and subtract.\n\n1. **(a)** Total expenses: $420 + 165 + 58 + 42 + 80 = 765$, so \\$765 a week.\n2. Surplus: $1240 - 765 = 475$, so \\$475 a week.\n3. **(b)** Rent as a percentage of income: $\\dfrac{420}{1240} \\times 100\\% = 33.870...\\%$\n4. To one decimal place, that is $33.9\\%$.\n5. Check: the question asks for a percentage of **take-home pay**, so divide by \\$1240, not by the \\$765 of expenses.\n\n**Answer:** (a) \\$475 a week (b) $33.9\\%$",
+   "answer": "(a) \\$475 a week (b) $33.9\\%$"
+  },
+  {
+   "title": "Bills on different cycles, changed to weekly amounts",
+   "question": "Jack is working out his weekly costs. Electricity is \\$468 a quarter, car insurance is \\$1092 a year, his phone plan is \\$65 a month and his gym membership is \\$39 a fortnight. Change each to a weekly amount and find the total. Use $52$ weeks in a year and $13$ weeks in a quarter.",
+   "solution": "**Key idea:** Bring every amount to the same period. For a monthly amount, go through the year: multiply by $12$, then divide by $52$.\n\n1. Electricity: $468 \\div 13 = 36$, so \\$36 a week.\n2. Insurance: $1092 \\div 52 = 21$, so \\$21 a week.\n3. Phone: $65 \\times 12 = 780$ a year, and $780 \\div 52 = 15$, so \\$15 a week.\n4. Gym: a fortnight is $2$ weeks, so $39 \\div 2 = 19.50$, or \\$19.50 a week.\n5. Total: $36 + 21 + 15 + 19.50 = 91.50$\n6. Check on the phone: $65 \\div 4 = 16.25$ would be too high, because $12$ months of $4$ weeks is only $48$ weeks.\n\n**Answer:** \\$36, \\$21, \\$15 and \\$19.50 a week, a total of \\$91.50 a week",
+   "answer": "\\$91.50 a week"
+  },
+  {
+   "title": "How many weeks to reach a savings goal",
+   "question": "Josh earns \\$186 a week from a part-time job. Each week he spends \\$62 on food and transport and \\$34 on other things, and saves the rest. He wants a laptop that costs \\$1350 and has already saved \\$210. How many more weeks will it take to save enough?",
+   "solution": "**Key idea:** Find the amount still needed and the amount saved each week, then divide. Round **up**, because the goal isn't reached until the total is at least the price.\n\n1. Weekly spending: $62 + 34 = 96$\n2. Weekly saving: $186 - 96 = 90$, so \\$90 a week.\n3. Still needed: $1350 - 210 = 1140$\n4. Weeks: $1140 \\div 90 = 12.67$ (to two decimal places)\n5. After $12$ weeks he has $210 + 12 \\times 90 = 1290$, which is not enough. After $13$ weeks he has $210 + 13 \\times 90 = 1380$ ✓\n\n**Answer:** $13$ more weeks",
+   "answer": "$13$ weeks"
+  },
+  {
+   "title": "Splitting a monthly income by percentages",
+   "question": "Lena's take-home pay is \\$4850 a month. She plans to spend $50\\%$ on needs, $30\\%$ on wants and save $20\\%$. (a) How much goes to each part? (b) How many months will it take her to save \\$6000?",
+   "solution": "**Key idea:** Each part is a percentage of the **same** total, the take-home pay. The three percentages add to $100\\%$, so the three amounts should add to \\$4850.\n\n1. **(a)** Needs: $0.5 \\times 4850 = 2425$\n2. Wants: $0.3 \\times 4850 = 1455$\n3. Savings: $0.2 \\times 4850 = 970$\n4. Check: $2425 + 1455 + 970 = 4850$ ✓\n5. **(b)** $6000 \\div 970 = 6.19$ (to two decimal places), so $6$ months is not quite enough: $6 \\times 970 = 5820$.\n6. After $7$ months she has $7 \\times 970 = 6790$ ✓\n\n**Answer:** (a) needs \\$2425, wants \\$1455, savings \\$970 (b) $7$ months",
+   "answer": "(a) \\$2425, \\$1455, \\$970 (b) $7$ months"
+  },
+  {
+   "title": "A budget in deficit, and the cut needed to balance it",
+   "question": "A household's take-home income is \\$58 500 a year. Its expenses average \\$5120 a month. (a) Find the yearly surplus or deficit. (b) By what percentage would spending need to fall to balance the budget? Give your answer to one decimal place.",
+   "solution": "**Key idea:** Put income and expenses in the same period first. Here, change the monthly expenses to a yearly amount.\n\n1. **(a)** Yearly expenses: $5120 \\times 12 = 61\\,440$\n2. Income minus expenses: $58\\,500 - 61\\,440 = -2940$. The answer is negative, so it is a **deficit** of \\$2940 a year.\n3. **(b)** Spending must fall by \\$2940, as a percentage of the current spending of \\$61 440: $\\dfrac{2940}{61\\,440} \\times 100\\% = 4.785...\\%$\n4. To one decimal place, $4.8\\%$.\n5. Check: $61\\,440 \\times (1 - 0.04785) \\approx 58\\,500$ ✓\n\n**Answer:** (a) a deficit of \\$2940 a year (b) about $4.8\\%$",
+   "answer": "(a) deficit of \\$2940 a year (b) $4.8\\%$"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Treating every month as 4 weeks",
+   "wrong": "A \\$65 monthly phone bill is $65 \\div 4 = 16.25$, so \\$16.25 a week.",
+   "fix": "A year has $52$ weeks but $12$ months of $4$ weeks is only $48$. Go through the year: $65 \\times 12 = 780$, then $780 \\div 52 = 15$, so \\$15 a week."
+  },
+  {
+   "title": "Rounding a savings time down",
+   "wrong": "Saving \\$90 a week towards \\$1140 takes $1140 \\div 90 = 12.67$ weeks, so the answer is $12$ weeks.",
+   "fix": "After $12$ weeks only $12 \\times 90 = 1080$ dollars is saved, which is short of \\$1140. A savings time always rounds **up**: $13$ weeks."
+  },
+  {
+   "title": "Finding a percentage of the wrong total",
+   "wrong": "Rent is \\$420 out of \\$765 of expenses, so rent is $\\dfrac{420}{765} \\times 100\\% = 54.9\\%$ of income.",
+   "fix": "That is rent as a share of **expenses**. As a share of income, divide by the take-home pay: $\\dfrac{420}{1240} \\times 100\\% = 33.9\\%$. Read the question for what the percentage is \"of\"."
+  },
+  {
+   "title": "Adding amounts from different periods",
+   "wrong": "Weekly rent \\$420 plus monthly phone \\$65 plus yearly insurance \\$1092 is \\$1577 of expenses.",
+   "fix": "Those are a week, a month and a year mixed together. Convert first: $420 + 15 + 21 = 456$, so \\$456 a week."
+  },
+  {
+   "title": "Budgeting from gross pay",
+   "wrong": "Gross pay is \\$1500 a week and expenses are \\$1300, so there is \\$200 left over.",
+   "fix": "Tax comes out before the pay arrives. If \\$280 tax is taken out, the net pay is $1500 - 280 = 1220$, and $1220 - 1300 = -80$: a deficit of \\$80 a week, not a surplus."
+  }
+ ],
+ "practice": {
+  "question": "(a) Weekly take-home pay is \\$980 and weekly expenses are \\$615. Find the weekly surplus.\n\n(b) Car registration is \\$1560 a year. Write it as a weekly amount.\n\n(c) A phone and internet bundle costs \\$84 a month. Write it as a weekly amount, to the nearest cent.\n\n(d) An electricity bill is \\$520 a quarter. Write it as a weekly amount, using $13$ weeks in a quarter.\n\n(e) Mei saves \\$75 a week for a \\$1200 bike and has already saved \\$180. How many more weeks until she can buy it?\n\n(f) Weekly rent is \\$455 and weekly take-home pay is \\$1300. What percentage of the pay goes on rent?",
+  "answer": "(a) \\$365 (b) \\$30 a week (c) \\$19.38 a week (d) \\$40 a week (e) $14$ weeks (f) $35\\%$",
+  "solution": "**Key idea:** Put every amount in the same period before comparing, and read what each percentage is \"of\".\n\n1. (a) $980 - 615 = 365$\n2. (b) $1560 \\div 52 = 30$\n3. (c) $84 \\times 12 = 1008$ a year, and $1008 \\div 52 = 19.384...$, which is \\$19.38.\n4. (d) $520 \\div 13 = 40$\n5. (e) Still needed: $1200 - 180 = 1020$. $1020 \\div 75 = 13.6$, so round up to $14$ weeks. Check: $180 + 13 \\times 75 = 1155$ is short, and $180 + 14 \\times 75 = 1230$ is enough.\n6. (f) $\\dfrac{455}{1300} \\times 100\\% = 35\\%$\n\n**Answer:** (a) \\$365 (b) \\$30 a week (c) \\$19.38 a week (d) \\$40 a week (e) $14$ weeks (f) $35\\%$"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you make a budget?",
+  "a": "List your take-home income and every expense, then change them all to the same period, such as weekly. Subtract total expenses from income: a positive answer is a surplus, a negative one a deficit. A \\$65 monthly bill is $65 \\times 12 \\div 52 = 15$ dollars a week, and \\$1240 income less \\$765 expenses leaves \\$475."
+ },
+ "turn": {
+  "question": "Mai's take-home pay is \\$1150 a week. Her expenses are rent of \\$390 a week, food of \\$175 a week, transport of \\$64 a week and a phone plan of \\$52 a month. What is her weekly surplus, in dollars? Use $52$ weeks in a year.",
+  "kind": "number",
+  "accept": {
+   "value": 509,
+   "tol": 0.005,
+   "unit": "dollars"
+  },
+  "answer_display": "\\$509",
+  "hint": "Change the monthly phone plan to a weekly amount first: multiply by $12$, then divide by $52$.",
+  "solution": "**Key idea:** Every amount must be weekly before you subtract.\n\n1. Phone plan: $52 \\times 12 = 624$ a year, and $624 \\div 52 = 12$, so \\$12 a week.\n2. Weekly expenses: $390 + 175 + 64 + 12 = 641$\n3. Surplus: $1150 - 641 = 509$\n4. Check: $641 + 509 = 1150$ ✓\n\n**Answer:** \\$509"
+ },
+ "turn_checked": {
+  "my_answer": "509",
+  "attempts": 1
+ }
+}
