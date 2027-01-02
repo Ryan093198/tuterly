@@ -1,0 +1,99 @@
+{
+ "examples": [
+  {
+   "title": "Drawing a pie chart from a frequency table",
+   "question": "A survey asked $60$ Year 9 students how they usually get to school.\n\n| Transport | Frequency |\n|---|---|\n| Walk | $12$ |\n| Bus | $21$ |\n| Car | $18$ |\n| Bike | $6$ |\n| Train | $3$ |\n\nCalculate the sector angle for each category so the data can be drawn as a pie chart.",
+   "solution": "**Key idea:** A pie chart is a whole circle of $360^\\circ$. Each category gets the same fraction of $360^\\circ$ as it has of the total.\n\n$$\\text{sector angle} = \\frac{\\text{frequency}}{\\text{total}} \\times 360^\\circ$$\n\n1. Total: $12 + 21 + 18 + 6 + 3 = 60$\n2. Each student is worth $360^\\circ \\div 60 = 6^\\circ$.\n3. Walk: $12 \\times 6^\\circ = 72^\\circ$\n4. Bus: $21 \\times 6^\\circ = 126^\\circ$\n5. Car: $18 \\times 6^\\circ = 108^\\circ$\n6. Bike: $6 \\times 6^\\circ = 36^\\circ$\n7. Train: $3 \\times 6^\\circ = 18^\\circ$\n8. Check: $72 + 126 + 108 + 36 + 18 = 360$ ✓\n\nTo draw it, mark the centre, draw one radius, and measure each angle with a protractor from the last line drawn. Label every sector or add a key.\n\n**Answer:** Walk $72^\\circ$, Bus $126^\\circ$, Car $108^\\circ$, Bike $36^\\circ$, Train $18^\\circ$",
+   "answer": "Walk $72^\\circ$, Bus $126^\\circ$, Car $108^\\circ$, Bike $36^\\circ$, Train $18^\\circ$"
+  },
+  {
+   "title": "Sector angles that don't come out whole",
+   "question": "A council surveyed $136$ households about their main form of heating: gas $58$, electric $47$, wood $19$ and none $12$. Find each sector angle to the nearest degree, and check that the pie chart still closes.",
+   "solution": "**Key idea:** Use the same formula, round each angle for drawing, then check the rounded angles still total $360^\\circ$.\n\n1. Gas: $\\dfrac{58}{136} \\times 360^\\circ = 153.5...^\\circ \\approx 154^\\circ$\n2. Electric: $\\dfrac{47}{136} \\times 360^\\circ = 124.4...^\\circ \\approx 124^\\circ$\n3. Wood: $\\dfrac{19}{136} \\times 360^\\circ = 50.2...^\\circ \\approx 50^\\circ$\n4. None: $\\dfrac{12}{136} \\times 360^\\circ = 31.7...^\\circ \\approx 32^\\circ$\n5. Check: $154 + 124 + 50 + 32 = 360$ ✓\n\nIf rounding ever leaves a total of $359^\\circ$ or $361^\\circ$, adjust the sector whose unrounded angle was closest to halfway, so the circle closes.\n\n**Answer:** Gas $154^\\circ$, electric $124^\\circ$, wood $50^\\circ$, none $32^\\circ$",
+   "answer": "$154^\\circ$, $124^\\circ$, $50^\\circ$, $32^\\circ$"
+  },
+  {
+   "title": "Reading a pie chart back to numbers and percentages",
+   "question": "A pie chart shows the favourite winter sport of $480$ people. The AFL sector is $105^\\circ$, the netball sector is $75^\\circ$ and the soccer sector is $60^\\circ$. (a) How many people chose AFL? (b) What percentage chose netball, to one decimal place? (c) How many chose soccer?",
+   "solution": "**Key idea:** Reverse the sector angle formula. The sector is $\\dfrac{\\text{angle}}{360^\\circ}$ of the whole.\n\n1. **(a)** $\\dfrac{105}{360} \\times 480 = 140$ people.\n2. **(b)** $\\dfrac{75}{360} \\times 100\\% = 20.83...\\%$, which is $20.8\\%$ to one decimal place.\n3. **(c)** $\\dfrac{60}{360} \\times 480 = \\dfrac{1}{6} \\times 480 = 80$ people.\n4. Check on (b): $\\dfrac{75}{360} \\times 480 = 100$ people, and $\\dfrac{100}{480} = 20.8\\%$ ✓\n\n**Answer:** (a) $140$ people (b) $20.8\\%$ (c) $80$ people",
+   "answer": "(a) $140$ (b) $20.8\\%$ (c) $80$"
+  },
+  {
+   "title": "Working back from one sector to the whole survey",
+   "question": "In a pie chart of students' favourite sports, the netball sector has an angle of $48^\\circ$ and stands for $32$ students. (a) How many students were surveyed? (b) The soccer sector is $117^\\circ$. How many students chose soccer?",
+   "solution": "**Key idea:** Find how many degrees one student is worth, then scale up to the full $360^\\circ$.\n\n1. **(a)** $48^\\circ$ stands for $32$ students, so each student is $48^\\circ \\div 32 = 1.5^\\circ$.\n2. The whole circle is $360^\\circ \\div 1.5^\\circ = 240$ students.\n3. Another way: $32 \\times \\dfrac{360}{48} = 32 \\times 7.5 = 240$.\n4. **(b)** $117^\\circ \\div 1.5^\\circ = 78$ students.\n5. Check: $\\dfrac{78}{240} \\times 360^\\circ = 117^\\circ$ ✓\n\n**Answer:** (a) $240$ students (b) $78$ students",
+   "answer": "(a) $240$ (b) $78$"
+  },
+  {
+   "title": "Comparing two groups of different sizes with a side-by-side column graph",
+   "question": "Two Year 9 classes chose a sport for a carnival.\n\n| Sport | 9A | 9B |\n|---|---|---|\n| Swimming | $10$ | $12$ |\n| Athletics | $8$ | $14$ |\n| Tennis | $7$ | $6$ |\n| Total | $25$ | $32$ |\n\nMo says more students in 9B prefer swimming, so swimming is more popular in 9B. Use percentages to decide whether he is right, and say how a side-by-side column graph should show this.",
+   "solution": "**Key idea:** When two groups are different sizes, compare percentages, not counts.\n\n1. 9A swimming: $\\dfrac{10}{25} \\times 100\\% = 40\\%$\n2. 9B swimming: $\\dfrac{12}{32} \\times 100\\% = 37.5\\%$\n3. 9B has more swimmers ($12$ against $10$) only because it has more students. As a share of the class, swimming is slightly **more** popular in 9A.\n4. The other sports: athletics is $\\dfrac{8}{25} = 32\\%$ in 9A and $\\dfrac{14}{32} = 43.75\\%$ in 9B; tennis is $\\dfrac{7}{25} = 28\\%$ in 9A and $\\dfrac{6}{32} = 18.75\\%$ in 9B. Each class totals $100\\%$ ✓\n5. On a side-by-side column graph, put the sports on the horizontal axis, draw a 9A column and a 9B column next to each other for each sport, with a key. Use percentage on the vertical axis starting at $0$, and leave gaps between the sports because the categories are separate.\n\n**Answer:** Mo is wrong: $40\\%$ of 9A chose swimming against $37.5\\%$ of 9B",
+   "answer": "9A $40\\%$, 9B $37.5\\%$: swimming is more popular in 9A"
+  },
+  {
+   "title": "Choosing and justifying a display",
+   "question": "Choose a suitable display for each data set and give a reason. (a) The type of pet owned by each of $80$ households. (b) The heights of $50$ Year 9 students, in centimetres. (c) A family's spending, split into rent, food, transport and other, as a share of their total budget. (d) The maximum temperature in Melbourne each day for a month.",
+   "solution": "**Key idea:** First decide whether the data is **categorical** (groups with names) or **numerical** (measured or counted numbers), and what the display needs to show.\n\n1. **(a)** Categorical. A **column graph** compares how many households own each type of pet. A pie chart only works if each household is counted once, so a household with a dog and a cat would break it.\n2. **(b)** Numerical and continuous, with many different values. Group into class intervals such as 150 to less than 155 cm and draw a **histogram**, with the bars touching.\n3. **(c)** Categorical parts of one whole that add to $100\\%$. A **pie chart** shows each share of the budget at a glance.\n4. **(d)** Numerical data recorded over time. A **line graph** (time series) with the days on the horizontal axis shows the rises and falls in order.\n\n**Answer:** (a) column graph (b) histogram (c) pie chart (d) line graph",
+   "answer": "(a) column graph (b) histogram (c) pie chart (d) line graph"
+  }
+ ],
+ "mistakes": [
+  {
+   "title": "Using 100 instead of 360",
+   "wrong": "Walk is $12$ out of $60$, so its sector angle is $\\dfrac{12}{60} \\times 100 = 20^\\circ$.",
+   "fix": "That is the percentage, $20\\%$. A pie chart is a full turn of $360^\\circ$: $\\dfrac{12}{60} \\times 360^\\circ = 72^\\circ$."
+  },
+  {
+   "title": "Rounding too early, so the angles no longer total 360°",
+   "wrong": "Three groups of $5$ out of $15$ are each $33\\%$, so each sector is $0.33 \\times 360^\\circ = 118.8^\\circ \\approx 119^\\circ$. The angles total $357^\\circ$.",
+   "fix": "Work from the frequencies: $\\dfrac{5}{15} \\times 360^\\circ = 120^\\circ$ each, a total of $360^\\circ$. Round only at the end, and always check the sector angles add to $360^\\circ$."
+  },
+  {
+   "title": "Comparing counts from groups of different sizes",
+   "wrong": "$12$ students in 9B chose swimming and only $10$ in 9A, so swimming is more popular in 9B.",
+   "fix": "9B has $32$ students and 9A has $25$. Compare percentages: $\\dfrac{10}{25} = 40\\%$ against $\\dfrac{12}{32} = 37.5\\%$, so swimming is more popular in 9A."
+  },
+  {
+   "title": "Reading the angle as the number of people",
+   "wrong": "The AFL sector is $105^\\circ$, so $105$ of the $480$ people chose AFL.",
+   "fix": "The angle is a share of $360^\\circ$, not a count. $\\dfrac{105}{360} \\times 480 = 140$ people, which is $\\dfrac{105}{360} \\times 100\\% = 29.2\\%$ of the survey."
+  },
+  {
+   "title": "Bars touching on a column graph of categories",
+   "wrong": "The columns for walk, bus, car, bike and train are drawn touching, like a histogram.",
+   "fix": "Categories are separate groups, so leave equal gaps between the columns. Bars touch only in a histogram, where the classes of numerical data run on from each other."
+  },
+  {
+   "title": "A pie chart for data that isn't one whole",
+   "wrong": "A survey let each person tick every streaming service they use, and the ticks are drawn as a pie chart.",
+   "fix": "People who ticked two services are counted twice, so the parts don't make one whole and the percentages add to more than $100\\%$. Use a column graph instead."
+  }
+ ],
+ "practice": {
+  "question": "(a) $27$ of $90$ people surveyed chose tea as their favourite hot drink. Find the sector angle for tea.\n\n(b) A pie chart shows the results of a survey of $200$ people. One sector has an angle of $54^\\circ$. How many people does it stand for?\n\n(c) $35\\%$ of a budget is spent on rent. What sector angle should rent have in a pie chart?\n\n(d) In a pie chart of car colours, the white sector is $72^\\circ$ and stands for $18$ cars. How many cars were counted?\n\n(e) In class A, $14$ of $28$ students walk to school. In class B, $15$ of $36$ walk. In which class is walking more common?\n\n(f) Which display suits the heights of $40$ sunflowers, and why?",
+  "answer": "(a) $108^\\circ$ (b) $30$ people (c) $126^\\circ$ (d) $90$ cars (e) class A, $50\\%$ against about $41.7\\%$ (f) a histogram",
+  "solution": "**Key idea:** A sector is its fraction of the total, times $360^\\circ$. To go back from an angle, divide by $360^\\circ$.\n\n1. (a) $\\dfrac{27}{90} \\times 360^\\circ = 108^\\circ$\n2. (b) $\\dfrac{54}{360} \\times 200 = 30$\n3. (c) $0.35 \\times 360^\\circ = 126^\\circ$\n4. (d) Each car is $72^\\circ \\div 18 = 4^\\circ$, so the total is $360 \\div 4 = 90$ cars.\n5. (e) Class A: $\\dfrac{14}{28} = 50\\%$. Class B: $\\dfrac{15}{36} = 41.66...\\%$, about $41.7\\%$. Walking is more common in class A, even though more students walk in class B.\n6. (f) Height is continuous numerical data, so group it into class intervals and draw a histogram with touching bars. A pie chart or column graph of every height would not show the distribution.\n\n**Answer:** (a) $108^\\circ$ (b) $30$ people (c) $126^\\circ$ (d) $90$ cars (e) class A (f) a histogram"
+ },
+ "checked": true,
+ "attempts": 1,
+ "summary": {
+  "q": "How do you work out the angles for a pie chart?",
+  "a": "Divide each frequency by the total and multiply by $360^\\circ$. If $21$ of $60$ students catch the bus, the bus sector is $\\dfrac{21}{60} \\times 360^\\circ = 126^\\circ$. Check that all the sector angles add to $360^\\circ$. To read a pie chart, reverse it: a $105^\\circ$ sector of a $480$ person survey is $\\dfrac{105}{360} \\times 480 = 140$ people."
+ },
+ "turn": {
+  "question": "A survey of $72$ students asked which elective they would choose. $20$ students chose drama. What is the sector angle for drama in a pie chart, in degrees?",
+  "kind": "number",
+  "accept": {
+   "value": 100,
+   "tol": 0,
+   "unit": "degrees"
+  },
+  "answer_display": "$100^\\circ$",
+  "hint": "Each student is worth $360^\\circ \\div 72$ of the circle.",
+  "solution": "**Key idea:** Sector angle $= \\dfrac{\\text{frequency}}{\\text{total}} \\times 360^\\circ$.\n\n1. Each student is worth $360^\\circ \\div 72 = 5^\\circ$.\n2. Drama: $20 \\times 5^\\circ = 100^\\circ$\n3. Check: $\\dfrac{100}{360} \\times 72 = 20$ ✓\n\n**Answer:** $100^\\circ$"
+ },
+ "turn_checked": {
+  "my_answer": "100",
+  "attempts": 1
+ }
+}
